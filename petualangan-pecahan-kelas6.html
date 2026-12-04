@@ -1,0 +1,2605 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petualangan Pecahan — Matematika Kelas 6</title>
+<style>
+:root{
+  --bg1:#120b2e; --bg2:#2a1660; --bg3:#1b1046;
+  --card:rgba(255,255,255,.07); --card2:rgba(255,255,255,.11);
+  --line:rgba(167,139,250,.35); --line2:rgba(196,181,253,.55);
+  --txt:#ece9ff; --txt-dim:#b9b0e8;
+  --vio:#a78bfa; --vio2:#c4b5fd; --blue:#60a5fa; --pink:#f472b6;
+  --ok:#34d399; --warn:#fbbf24; --bad:#f87171; --mint:#2dd4bf;
+  --r:20px;
+  --disp:'Comic Sans MS','Chalkboard SE','Comic Neue','Trebuchet MS','Segoe UI',sans-serif;
+  --body:'Segoe UI','Trebuchet MS',Verdana,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:var(--body); color:var(--txt);
+  background:linear-gradient(160deg,var(--bg1) 0%,var(--bg2) 48%,var(--bg3) 100%) fixed;
+  overflow:hidden; -webkit-tap-highlight-color:transparent;
+}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;border-radius:50%;background:#fff;opacity:.7;animation:twinkle 3.4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.85;transform:scale(1.15)}}
+.nova{position:fixed;z-index:0;pointer-events:none;border-radius:50%;filter:blur(60px);opacity:.35}
+.nova.a{width:44vmax;height:44vmax;left:-14vmax;top:-16vmax;background:#5b2bd6}
+.nova.b{width:38vmax;height:38vmax;right:-12vmax;bottom:-14vmax;background:#b13fd1}
+
+#app{position:relative;z-index:2;height:100dvh;display:flex;flex-direction:column}
+
+/* ===== top bar ===== */
+.topbar{display:flex;align-items:center;gap:10px;padding:8px clamp(10px,2vw,22px);border-bottom:1px solid var(--line);background:rgba(18,11,46,.6);backdrop-filter:blur(10px);flex-wrap:wrap}
+.brand{font-family:var(--disp);font-weight:700;font-size:clamp(14px,2.2vw,18px);white-space:nowrap;
+  background:linear-gradient(90deg,#c4b5fd,#f0abfc,#93c5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.topbar .sp{flex:1}
+#menu{max-width:270px;background:rgba(255,255,255,.09);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:7px 10px;font-size:13px;outline:none}
+#menu option{background:#241457;color:#ece9ff}
+.progwrap{width:clamp(90px,16vw,220px);height:8px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
+#prog{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--vio),var(--pink));transition:width .4s}
+#cnt{font-size:12.5px;color:var(--txt-dim);min-width:56px;text-align:center}
+.ibtn{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--txt);
+  font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;flex:0 0 auto}
+.ibtn:hover{background:rgba(167,139,250,.3);transform:translateY(-1px)}
+
+/* ===== deck & slides ===== */
+#deck{flex:1;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;transform:translateX(46px) scale(.985);
+  pointer-events:none;transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;transform:none;pointer-events:auto}
+.slide-scroll{flex:1;overflow-y:auto;padding:clamp(14px,2.6vw,32px);padding-bottom:24px;scrollbar-width:thin;scrollbar-color:rgba(167,139,250,.5) transparent}
+.slide-scroll::-webkit-scrollbar{width:8px}
+.slide-scroll::-webkit-scrollbar-thumb{background:rgba(167,139,250,.45);border-radius:99px}
+.wrap{max-width:1120px;margin:0 auto}
+
+/* ===== typography ===== */
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:clamp(11px,1.6vw,13px);letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--vio2);background:rgba(167,139,250,.13);border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-weight:600}
+h1.display{font-family:var(--disp);font-size:clamp(30px,6.4vw,62px);line-height:1.12;
+  background:linear-gradient(92deg,#e9d5ff 0%,#f0abfc 45%,#93c5fd 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 18px rgba(167,139,250,.35))}
+h2.stitle{font-family:var(--disp);font-size:clamp(21px,3.6vw,34px);color:#f3f0ff;margin-bottom:4px}
+.ssub{color:var(--txt-dim);font-size:clamp(13px,1.9vw,15.5px);line-height:1.55;max-width:820px}
+.shead{margin-bottom:clamp(12px,2.2vw,20px)}
+.shead .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h3.ct{font-family:var(--disp);font-size:clamp(15px,2.3vw,19px);color:#efeaff}
+p,li{line-height:1.65}
+.dim{color:var(--txt-dim)}
+.small{font-size:12.5px}
+b, strong{color:#fff}
+
+/* ===== cards & grids ===== */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(14px,2.4vw,22px);
+  backdrop-filter:blur(8px);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(90,50,200,.25)}
+.card.hl{background:rgba(167,139,250,.14);border-color:var(--line2)}
+.card.okc{background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.5)}
+.card.badc{background:rgba(248,113,113,.12);border-color:rgba(248,113,113,.5)}
+.card.warc{background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.5)}
+.card-h{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.icon{font-size:clamp(20px,3vw,26px)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.8vw,18px)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.8vw,16px)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.8vw,16px)}
+@media(max-width:860px){.grid3,.grid4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+
+/* ===== buttons / chips / inputs ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--disp);font-weight:700;
+  font-size:clamp(13px,1.9vw,15.5px);color:var(--txt);background:rgba(255,255,255,.1);border:1.5px solid var(--line2);
+  border-radius:14px;padding:10px 20px;cursor:pointer;transition:.2s;user-select:none}
+.btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.16)}
+.btn:active{transform:scale(.96)}
+.btn.primary{background:linear-gradient(95deg,#7c3aed,#a855f7);border-color:rgba(233,213,255,.6);box-shadow:0 6px 22px rgba(124,58,237,.45)}
+.btn.primary:hover{background:linear-gradient(95deg,#8b46f6,#b569f9)}
+.btn.amber{background:linear-gradient(95deg,#d97706,#f59e0b);border-color:rgba(254,243,199,.55);box-shadow:0 6px 20px rgba(217,119,6,.4)}
+.btn.green{background:linear-gradient(95deg,#059669,#10b981);border-color:rgba(209,250,229,.5)}
+.btn.red{background:linear-gradient(95deg,#dc2626,#ef4444);border-color:rgba(254,226,226,.5)}
+.btn.pink{background:linear-gradient(95deg,#db2777,#ec4899);border-color:rgba(251,207,232,.5)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.big{padding:13px 30px;font-size:clamp(15px,2.3vw,18px);border-radius:17px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:99px;border:1.5px solid var(--line);
+  background:rgba(255,255,255,.07);color:var(--txt);font-size:clamp(12.5px,1.8vw,14px);cursor:pointer;transition:.18s;user-select:none;font-weight:600}
+.chip:hover{background:rgba(167,139,250,.22);transform:translateY(-1px)}
+.chip.sel{background:rgba(96,165,250,.28);border-color:var(--blue);box-shadow:0 0 0 3px rgba(96,165,250,.18)}
+.chip.ok{background:rgba(52,211,153,.3);border-color:var(--ok)}
+.chip.bad{background:rgba(248,113,113,.3);border-color:var(--bad);animation:shake .4s}
+.chip:disabled{cursor:default;opacity:.85}
+.chiprow{display:flex;flex-wrap:wrap;gap:9px}
+.stepper{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.08);border:1.5px solid var(--line);border-radius:14px;padding:4px}
+.stepper button{width:34px;height:34px;border-radius:10px;border:none;background:rgba(167,139,250,.25);color:#fff;font-size:18px;font-weight:700;cursor:pointer;transition:.15s}
+.stepper button:hover{background:rgba(167,139,250,.5)}
+.stepper .val{min-width:44px;text-align:center;font-family:var(--disp);font-weight:700;font-size:17px;color:#fff}
+.stepper.small button{width:27px;height:27px;font-size:14px}
+.stepper.small .val{min-width:32px;font-size:15px}
+.f-in{background:rgba(255,255,255,.1);border:1.5px solid var(--line2);border-radius:12px;color:#fff;
+  font-size:clamp(14px,2vw,16px);padding:9px 14px;outline:none;font-family:var(--disp);font-weight:700;text-align:center}
+.f-in:focus{border-color:var(--vio);box-shadow:0 0 0 3px rgba(167,139,250,.2)}
+.f-in::placeholder{color:rgba(236,233,255,.4);font-weight:400}
+input[type=number].f-in{appearance:textfield;-moz-appearance:textfield}
+input[type=number].f-in::-webkit-outer-spin-button,input[type=number].f-in::-webkit-inner-spin-button{-webkit-appearance:none}
+.t-in{background:rgba(255,255,255,.1);border:1.5px solid var(--line2);border-radius:12px;color:#fff;font-size:14px;padding:8px 12px;outline:none;width:100%}
+.t-in:focus{border-color:var(--vio)}
+.lbl{font-size:12.5px;color:var(--txt-dim);font-weight:600;letter-spacing:.4px;margin-bottom:6px;display:block}
+
+/* ===== fraction display ===== */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;
+  margin:0 3px;transform:translateY(-2px)}
+.frac .fn{padding:1px 7px 2px;font-weight:800}
+.frac .fd{padding:2px 7px 1px;font-weight:800;border-top:2.5px solid currentColor}
+.frac.s{font-size:1em}
+.frac.m{font-size:1.35em}
+.frac.l{font-size:1.9em}
+.frac.xl{font-size:2.6em}
+.mixw{font-weight:800;margin-right:2px}
+.inline-frac{display:inline-flex;align-items:center;gap:2px;vertical-align:middle}
+
+/* ===== svg figures ===== */
+.figwrap{display:flex;gap:clamp(12px,2.4vw,26px);flex-wrap:wrap;align-items:center;justify-content:center}
+.figbox{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:flex;align-items:center;justify-content:center}
+svg text{font-family:var(--body)}
+
+/* ===== steps / pembahasan ===== */
+.steps{counter-reset:st}
+.step{display:flex;gap:12px;align-items:flex-start;padding:9px 0}
+.step::before{counter-increment:st;content:counter(st);flex:0 0 27px;height:27px;border-radius:50%;
+  background:linear-gradient(135deg,#7c3aed,#c026d3);display:flex;align-items:center;justify-content:center;
+  font-family:var(--disp);font-weight:700;font-size:14px;box-shadow:0 3px 10px rgba(124,58,237,.4)}
+.step .sb{flex:1}
+.bahas{background:rgba(45,212,191,.08);border:1.5px dashed rgba(45,212,191,.45);border-radius:14px;padding:12px 16px;margin-top:10px;font-size:14px;line-height:1.7}
+.bahas.hide{display:none}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:99px;font-size:12.5px;font-weight:700;letter-spacing:.3px}
+.badge.v{background:rgba(167,139,250,.2);color:var(--vio2);border:1px solid var(--line2)}
+.badge.g{background:rgba(52,211,153,.18);color:#6ee7b7;border:1px solid rgba(52,211,153,.45)}
+.badge.r{background:rgba(248,113,113,.18);color:#fca5a5;border:1px solid rgba(248,113,113,.45)}
+.badge.y{background:rgba(251,191,36,.18);color:#fcd34d;border:1px solid rgba(251,191,36,.45)}
+
+/* ===== latihan ===== */
+.extabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.extab{padding:8px 17px;border-radius:99px;border:1.5px solid var(--line);background:rgba(255,255,255,.07);
+  color:var(--txt);font-family:var(--disp);font-weight:700;font-size:13.5px;cursor:pointer;transition:.2s}
+.extab:hover{background:rgba(167,139,250,.2)}
+.extab.cur{background:linear-gradient(95deg,#7c3aed,#a855f7);border-color:rgba(233,213,255,.6)}
+.extab.done-ok{border-color:var(--ok);background:rgba(52,211,153,.16)}
+.extab.done-bad{border-color:var(--bad);background:rgba(248,113,113,.14)}
+.exq{font-size:clamp(14.5px,2.1vw,17px);line-height:1.75;margin-bottom:14px}
+.exctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.verdict{font-family:var(--disp);font-weight:700;font-size:15px;display:none;align-items:center;gap:8px}
+.verdict.show{display:inline-flex;animation:pop .35s}
+.verdict.good{color:#6ee7b7}
+.verdict.no{color:#fca5a5}
+
+/* ===== quiz ===== */
+.qopt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 16px;border-radius:14px;
+  border:1.5px solid var(--line);background:rgba(255,255,255,.07);color:var(--txt);font-size:clamp(13.5px,1.9vw,15.5px);
+  cursor:pointer;transition:.18s;line-height:1.5}
+.qopt:hover{background:rgba(167,139,250,.16);transform:translateX(3px)}
+.qopt .abc{flex:0 0 32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--disp);font-weight:800;background:rgba(167,139,250,.3);font-size:15px}
+.qopt.sel{border-color:var(--blue);background:rgba(96,165,250,.22);box-shadow:0 0 0 3px rgba(96,165,250,.15)}
+.qopt.sel .abc{background:var(--blue);color:#0b1c4d}
+.qopt.correct{border-color:var(--ok);background:rgba(52,211,153,.2)}
+.qopt.correct .abc{background:var(--ok);color:#052e1c}
+.qopt.wrong{border-color:var(--bad);background:rgba(248,113,113,.16)}
+.qopt.wrong .abc{background:var(--bad);color:#450a0a}
+.qopt.dimopt{opacity:.5}
+.qopt:disabled{cursor:default;transform:none}
+.stucard{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:13px 15px;min-width:190px}
+.stucard .nm{font-family:var(--disp);font-weight:700;font-size:15px;margin-bottom:9px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.stucard .abcd{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.abcbtn{height:40px;border-radius:11px;border:1.5px solid var(--line);background:rgba(255,255,255,.08);color:var(--txt);
+  font-family:var(--disp);font-weight:800;font-size:15px;cursor:pointer;transition:.15s}
+.abcbtn:hover{background:rgba(167,139,250,.3)}
+.abcbtn.sel{background:linear-gradient(95deg,#2563eb,#3b82f6);border-color:#93c5fd;color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.45)}
+.abcbtn:disabled{cursor:default;opacity:.75}
+.abcbtn.clr{grid-column:span 4;height:28px;font-size:11px;font-weight:600;font-family:var(--body);opacity:.7}
+.timerbig{display:flex;align-items:center;gap:14px}
+.tnum{font-family:var(--disp);font-weight:800;font-size:clamp(26px,4.4vw,40px);letter-spacing:2px;color:#fff}
+.timerbig.hurry .tnum{color:#fca5a5;animation:pulse 1s infinite}
+.timerbig .ring{position:relative;width:74px;height:74px;flex:0 0 auto}
+.timerbig svg{transform:rotate(-90deg)}
+.timerbig .rtxt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:19px}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+
+/* ===== tables ===== */
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.05)}
+table.tbl{border-collapse:collapse;width:100%;min-width:640px;font-size:13.5px}
+.tbl th{background:rgba(167,139,250,.18);color:var(--vio2);padding:10px 12px;text-align:left;font-family:var(--disp);font-size:13px;letter-spacing:.3px;white-space:nowrap}
+.tbl td{padding:9px 12px;border-top:1px solid rgba(167,139,250,.18);white-space:nowrap}
+.tbl tr:hover td{background:rgba(255,255,255,.05)}
+.rescell{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:8px;font-weight:800;font-size:12px}
+.rescell.ok{background:rgba(52,211,153,.25);color:#6ee7b7;border:1px solid rgba(52,211,153,.5)}
+.rescell.no{background:rgba(248,113,113,.22);color:#fca5a5;border:1px solid rgba(248,113,113,.5)}
+.rescell.em{background:rgba(255,255,255,.08);color:var(--txt-dim);border:1px solid var(--line)}
+
+/* ===== bahas quiz ===== */
+.qrev{margin-bottom:16px}
+.qrev .qline{font-size:15px;line-height:1.7;margin-bottom:10px}
+.qrev .picked{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pk{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;font-size:12.5px;font-weight:700;border:1px solid}
+.pk.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.5);color:#6ee7b7}
+.pk.no{background:rgba(248,113,113,.15);border-color:rgba(248,113,113,.5);color:#fca5a5}
+.pk.em{background:rgba(255,255,255,.07);border-color:var(--line);color:var(--txt-dim)}
+
+/* ===== modal / toast ===== */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(8,4,25,.72);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal .mbox{background:linear-gradient(150deg,#2c1a68,#1d1148);border:1.5px solid var(--line2);border-radius:24px;
+  padding:clamp(20px,4vw,34px);max-width:480px;width:100%;text-align:center;animation:pop .35s;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-20px);z-index:70;opacity:0;
+  background:linear-gradient(95deg,#5b21b6,#7c3aed);border:1px solid var(--line2);color:#fff;
+  padding:11px 22px;border-radius:99px;font-size:14px;font-weight:600;pointer-events:none;transition:.3s;max-width:92vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ===== bottom nav ===== */
+.botbar{display:flex;align-items:center;gap:12px;padding:9px clamp(10px,2vw,22px);border-top:1px solid var(--line);
+  background:rgba(18,11,46,.66);backdrop-filter:blur(10px)}
+.botbar .sp{flex:1}
+.dots{display:flex;gap:4px;flex-wrap:wrap;max-width:46vw}
+.dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.22);cursor:pointer;transition:.2s;border:none;padding:0}
+.dot.on{background:linear-gradient(90deg,var(--vio),var(--pink));transform:scale(1.35)}
+.dot.zone2{background:rgba(96,165,250,.5)}
+.dot.zone3{background:rgba(45,212,191,.5)}
+
+/* ===== cover ===== */
+.hero{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px}
+.hero .math-float{position:absolute;font-family:var(--disp);font-weight:800;opacity:.16;color:#e9d5ff;animation:floaty 7s ease-in-out infinite;pointer-events:none;user-select:none}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-22px) rotate(6deg)}}
+.namebox{background:rgba(255,255,255,.07);border:1.5px solid var(--line2);border-radius:22px;padding:clamp(16px,3vw,26px);
+  width:min(560px,94vw);text-align:left;backdrop-filter:blur(8px)}
+.nrow{display:flex;align-items:center;gap:10px;margin:9px 0}
+.nrow .tag{flex:0 0 auto;font-size:13px;color:var(--vio2);font-weight:700}
+.nrow input{flex:1}
+
+/* ===== objectives ===== */
+.objcard{cursor:pointer;position:relative}
+.objcard .chk{position:absolute;top:12px;right:14px;font-size:20px;opacity:0;transform:scale(.4);transition:.25s}
+.objcard.on{border-color:var(--ok);background:rgba(52,211,153,.1)}
+.objcard.on .chk{opacity:1;transform:scale(1)}
+
+/* ===== misc ===== */
+.center{text-align:center}
+.mt{margin-top:14px}.mt2{margin-top:22px}.mb{margin-bottom:14px}
+.flex{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.eqrow{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;font-family:var(--disp);font-size:clamp(18px,3vw,26px);font-weight:700}
+.eqbox{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.bigverdict{font-family:var(--disp);font-weight:800;font-size:clamp(19px,3vw,26px);display:none;animation:pop .4s}
+.bigverdict.show{display:block}
+.bigverdict.good{color:#6ee7b7;text-shadow:0 0 18px rgba(52,211,153,.5)}
+.bigverdict.no{color:#fca5a5;text-shadow:0 0 18px rgba(248,113,113,.4)}
+.slotrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;min-height:58px;align-items:center;
+  border:2px dashed var(--line);border-radius:16px;padding:9px}
+.slotph{color:var(--txt-dim);font-size:13px}
+.ordcard{display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;border-radius:14px;cursor:pointer;
+  background:rgba(255,255,255,.09);border:1.5px solid var(--line2);font-family:var(--disp);font-weight:800;font-size:18px;transition:.18s;user-select:none}
+.ordcard:hover{background:rgba(167,139,250,.3);transform:translateY(-2px)}
+.ordcard.mini{font-size:15px;padding:8px 14px}
+.lcmrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.lcmcell{background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:14.5px;text-align:center}
+.starbtn{font-size:30px;cursor:pointer;background:none;border:none;filter:grayscale(1);opacity:.45;transition:.15s;padding:0 2px}
+.starbtn.on{filter:none;opacity:1;transform:scale(1.15)}
+.reflarea{width:100%;min-height:74px;resize:vertical}
+.cf{position:fixed;top:-14px;z-index:80;border-radius:3px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+@keyframes pop{0%{transform:scale(.55);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.anim{animation:fadeUp .5s both}
+.d1{animation-delay:.06s}.d2{animation-delay:.14s}.d3{animation-delay:.22s}.d4{animation-delay:.3s}.d5{animation-delay:.38s}.d6{animation-delay:.46s}
+.hide{display:none!important}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line2),transparent);margin:18px 0}
+.tip{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--txt-dim);line-height:1.6}
+.tip .ti{font-size:18px}
+@media(max-width:640px){
+  .topbar{gap:7px}
+  #menu{max-width:150px}
+  .progwrap{display:none}
+  .botbar{gap:8px}
+  .dots{max-width:40vw}
+  .btn{padding:9px 14px}
+}
+</style>
+</head>
+<body>
+<noscript><div style="padding:40px;text-align:center;font-size:18px">Aktifkan JavaScript untuk membuka presentasi ini.</div></noscript>
+<div class="nova a"></div><div class="nova b"></div>
+<div id="stars"></div>
+<div id="app">
+<header class="topbar">
+  <span class="brand">🌌 Petualangan Pecahan · Kelas 6</span>
+  <span class="sp"></span>
+  <select id="menu" aria-label="Lompat ke slide"></select>
+  <div class="progwrap"><div id="prog"></div></div>
+  <span id="cnt">1 / 1</span>
+  <button class="ibtn" id="btnSound" title="Suara nyala/mati">🔊</button>
+  <button class="ibtn" id="btnFS" title="Layar penuh">⛶</button>
+</header>
+<main id="deck">
+<!-- ============ SLIDE 1 : COVER ============ -->
+<section class="slide" id="s-cover" data-title="Cover &amp; Nama Siswa">
+  <div class="slide-scroll">
+    <div class="hero wrap" style="position:relative">
+      <span class="math-float" style="top:6%;left:5%;font-size:46px;animation-delay:0s">½</span>
+      <span class="math-float" style="top:14%;right:8%;font-size:40px;animation-delay:1.2s">¾</span>
+      <span class="math-float" style="bottom:16%;left:9%;font-size:38px;animation-delay:2.1s">⅔</span>
+      <span class="math-float" style="bottom:9%;right:6%;font-size:44px;animation-delay:0.6s">⅚</span>
+      <span class="math-float" style="top:44%;left:2%;font-size:30px;animation-delay:1.7s">⅜</span>
+      <span class="math-float" style="top:40%;right:3%;font-size:32px;animation-delay:2.6s">⅝</span>
+      <div class="kicker anim">✨ Matematika · Kelas 6 SD</div>
+      <h1 class="display anim d1">Petualangan Pecahan</h1>
+      <p class="ssub center anim d2" style="max-width:640px">Belajar pembilang, penyebut, pecahan senilai, campuran,
+      sampai membandingkan &amp; mengurutkan — lewat gambar, permainan, latihan, dan kuis seru! 🚀</p>
+      <div class="namebox anim d3">
+        <div class="flex" style="justify-content:space-between">
+          <h3 class="ct">👤 Nama Siswa</h3>
+          <span class="flex" style="gap:8px">
+            <span class="small dim">Jumlah siswa (1–4):</span>
+            <span class="stepper small">
+              <button type="button" data-step="nsis" data-d="-1" aria-label="kurangi siswa">−</button>
+              <span class="val" id="nsis" data-lim="1,4">2</span>
+              <button type="button" data-step="nsis" data-d="1" aria-label="tambah siswa">+</button>
+            </span>
+          </span>
+        </div>
+        <div id="nameInputs"></div>
+        <p class="small dim mt">💡 Isi nama siswa — nama akan dipakai pada tombol jawaban kuis, hasil, dan refleksi.
+        Kosongkan untuk memakai nama default "Siswa 1", dst.</p>
+      </div>
+      <button class="btn primary big anim d4" id="btnStart">🚀 Mulai Belajar</button>
+      <p class="small dim center anim d5" style="max-width:520px">Navigasi: tombol <b>⬅ ➡</b> di bawah, panah keyboard,
+      atau pilih slide lewat menu 📋 di atas. Klik ⛶ untuk layar penuh.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 2 : APERSEPSI ============ -->
+<section class="slide" id="s-apersepsi" data-title="Apersepsi">
+  <div class="slide-scroll"><div class="wrap">
+    <div class="shead">
+      <div class="row"><span class="kicker">🌊 Apersepsi</span><span class="badge y">pemanasan otak</span></div>
+      <h2 class="stitle">🍕 Pizza untuk Semua!</h2>
+      <p class="ssub">Setiap hari kita membagi sesuatu: pizza dibagi-bagi, cokelat dipecah, kelas dibagi kelompok.
+      Membagi sama besar itulah inti dari <b>pecahan</b>. Coba hangatkan otakmu dengan cerita dan dua soal pembuka berikut!</p>
+    </div>
+    <div class="grid2">
+      <div class="card anim d1">
+        <div class="card-h"><span class="icon">📖</span><h3 class="ct">Cerita Pembuka</h3></div>
+        <p>Bu Guru membawa <b>1 pizza besar</b> ke kelas. Pizza dipotong menjadi <b>8 potong sama besar</b>
+        untuk 8 siswa. Rara mendapat 3 potong, Beni mendapat 2 potong, sisanya dibagikan sama rata kepada teman lain.</p>
+        <div class="divider"></div>
+        <p class="small dim"><b>Pertanyaan pemantik:</b> Berapa banyak potong yang tersisa? Bagaimana cara menuliskan
+        "3 potong dari 8 potong" dengan simbol matematika? Itulah yang akan kita kuasai hari ini! 💪</p>
+      </div>
+      <div class="card anim d2" id="aper1"></div>
+    </div>
+    <div class="card mt anim d3" id="aper2"></div>
+    <div class="card hl mt anim d4">
+      <div class="tip"><span class="ti">🔮</span><div><b>Pratinjau petualangan hari ini:</b> kita akan membaca pecahan,
+      menggambar pecahan dari pizza &amp; cokelat, mengubah bilangan bulat dan pecahan campuran, mencari kembaran pecahan
+      (senilai), lalu membandingkan dan mengurutkan — ditutup kuis 20 soal berhadiah skor! 🏆</div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ SLIDE 3 : TUJUAN ============ -->
+<section class="slide" id="s-tujuan" data-title="Tujuan Pembelajaran">
+  <div class="slide-scroll"><div class="wrap">
+    <div class="shead">
+      <div class="row"><span class="kicker">🎯 Tujuan Pembelajaran</span></div>
+      <h2 class="stitle">Setelah Belajar Hari Ini, Kamu Bisa...</h2>
+      <p class="ssub">Klik setiap kartu untuk mencentang tujuan yang menurutmu sudah kamu kuasai. Centang lagi nanti
+      di akhir pelajaran untuk melihat perkembanganmu! ✅</p>
+    </div>
+    <div class="grid3">
+      <div class="card objcard anim d1"><span class="chk">✅</span>
+        <div class="card-h"><span class="icon">🔢</span><h3 class="ct">Mengenal Pecahan</h3></div>
+        <p class="small dim">Menentukan <b>pembilang</b> dan <b>penyebut</b> pada suatu pecahan, dan menjelaskan artinya.</p></div>
+      <div class="card objcard anim d2"><span class="chk">✅</span>
+        <div class="card-h"><span class="icon">🍕</span><h3 class="ct">Membentuk Pecahan</h3></div>
+        <p class="small dim">Menuliskan pecahan dari <b>gambar</b> (lingkaran/batang) dan dari <b>masalah cerita</b>.</p></div>
+      <div class="card objcard anim d3"><span class="chk">✅</span>
+        <div class="card-h"><span class="icon">1️⃣</span><h3 class="ct">Mengubah Bentuk</h3></div>
+        <p class="small dim">Mengubah <b>bilangan bulat</b> menjadi pecahan dan <b>pecahan campuran ⇄ biasa</b>.</p></div>
+      <div class="card objcard anim d4"><span class="chk">✅</span>
+        <div class="card-h"><span class="icon">⚖️</span><h3 class="ct">Menentukan Senilai</h3></div>
+        <p class="small dim">Menemukan pasangan <b>pecahan senilai</b> dan menyederhanakan pecahan.</p></div>
+      <div class="card objcard anim d5"><span class="chk">✅</span>
+        <div class="card-h"><span class="icon">🔍</span><h3 class="ct">Membandingkan</h3></div>
+        <p class="small dim">Menggunakan tanda <b>&lt;, =, &gt;</b> untuk membandingkan dua pecahan.</p></div>
+      <div class="card objcard anim d6"><span class="chk">✅</span>
+        <div class="card-h"><span class="icon">📊</span><h3 class="ct">Mengurutkan</h3></div>
+        <p class="small dim">Mengurutkan beberapa pecahan dari <b>terkecil</b> ke <b>terbesar</b> atau sebaliknya.</p></div>
+    </div>
+    <div class="card hl mt anim d6">
+      <div class="tip"><span class="ti">🗺️</span><div><b>Rencana belajar:</b> 8 stasiun materi interaktif →
+      8 set latihan (5 soal per stasiun) → kuis 20 soal pilihan ganda bersama teman → hasil &amp; refleksi. Siap? Gas! 🚀</div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ SLIDE 4 : MATERI 1 — PEMBILANG & PENYEBUT ============ -->
+<section class="slide" id="s-m1" data-title="Materi 1 · Pembilang &amp; Penyebut">
+  <div class="slide-scroll"><div class="wrap">
+    <div class="shead">
+      <div class="row"><span class="kicker">🔢 Stasiun 1 dari 8</span><span class="badge v">materi inti</span></div>
+      <h2 class="stitle">Mengenal Pembilang dan Penyebut</h2>
+      <p class="ssub">Pecahan menuliskan <b>"bagian dari keseluruhan"</b>. Ada dua angka penting: yang di atas dan yang di bawah.
+      Geser steppernya dan lihat bagaimana pecahan berubah! 🎛️</p>
+    </div>
+    <div class="grid2">
+      <div class="card anim d1">
+        <div class="card-h"><span class="icon">🧬</span><h3 class="ct">Anatomi Sebuah Pecahan</h3></div>
+        <div class="center" style="margin:6px 0 2px">
+          <span class="frac xl"><span class="fn" style="color:var(--pink)">3</span><span class="fd" style="color:var(--blue)">4</span></span>
+        </div>
+        <div class="grid2 mt" style="gap:10px">
+          <div class="card badc"><p class="small"><b style="color:var(--pink)">Pembilang (atas) = 3</b><br>
+            banyak bagian yang <b>diambil/diarsir</b></p></div>
+          <div class="card warc"><p class="small"><b style="color:var(--warn)">Penyebut (bawah) = 4</b><br>
+            banyak <b>seluruh bagian</b> sama besar</p></div>
+        </div>
+        <p class="small dim mt">Dibaca: <b>"tiga per empat"</b>. Garis tengahnya bernama <b>garis pecahan</b>.
+        Ingat urutannya: <b>P</b>enyebut di <b>P</b>osisi bawah! 😄</p>
+      </div>
+      <div class="card anim d2">
+        <div class="card-h"><span class="icon">🎛️</span><h3 class="ct">Lab Pecahan (coba geser!)</h3></div>
+        <div class="flex mb" style="gap:16px">
+          <span class="flex" style="gap:8px"><span class="small dim">Pembilang:</span>
+            <span class="stepper small"><button type="button" data-step="m1p" data-d="-1">−</button><span class="val" id="m1p" data-lim="0,12">3</span><button type="button" data-step="m1p" data-d="1">+</button></span></span>
+          <span class="flex" style="gap:8px"><span class="small dim">Penyebut:</span>
+            <span class="stepper small"><button type="button" data-step="m1d" data-d="-1">−</button><span class="val" id="m1d" data-lim="2,12">4</span><button type="button" data-step="m1d" data-d="1">+</button></span></span>
+        </div>
+        <div class="figwrap"><div class="figbox" id="m1fig"></div>
+          <div id="m1frac" style="font-size:1.4em;text-align:center"></div></div>
+        <p class="small mt" id="m1sent"></p>
+      </div>
+    </div>
+    <div class="grid2 mt">
+      <div class="card anim d3" id="m1qc1"></div>
+      <div class="card anim d4" id="m1qc2"></div>
+    </div>
+    <div class="card hl mt anim d5">
+      <div class="tip"><span class="ti">💡</span><div><b>Inti materi 1:</b> Penyebut memberi tahu <b>berapa banyak potongan</b>
+      seluruhnya — makin besar penyebut, makin halus potongannya. Pembilang memberi tahu <b>berapa potongan yang kita punya</b>.
+      Contoh nyata: [[5/12]] artinya 5 potong dari 12 potong sama besar.</div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ SLIDE 5 : MATERI 2 — PECAHAN DARI GAMBAR ============ -->
+<section class="slide" id="s-m2" data-title="Materi 2 · Pecahan dari Gambar">
+  <div class="slide-scroll"><div class="wrap">
+    <div class="shead">
+      <div class="row"><span class="kicker">🍕 Stasiun 2 dari 8</span><span class="badge v">interaktif tutor</span></div>
+      <h2 class="stitle">Membentuk Pecahan dari Gambar</h2>
+      <p class="ssub">Pecahan bisa "digambar"! Tutor dapat memilih bentuk <b>lingkaran</b> (pizza 🍕) atau <b>batang</b>
+      (cokelat 🍫), mengatur banyak potongan dan bagian diarsir — siswa membaca pecahannya.</p>
+    </div>
+    <div class="grid2">
+      <div class="card anim d1">
+        <div class="card-h"><span class="icon">🎛️</span><h3 class="ct">Panel Tutor</h3></div>
+        <p class="lbl">Bentuk gambar</p>
+        <div class="chiprow mb" id="m2mode">
+          <button class="chip sel" data-mode="pie">🔵 Lingkaran</button>
+          <button class="chip" data-mode="bar">🍫 Batang</button>
+        </div>
+        <p class="lbl">Banyak potongan sama besar (penyebut)</p>
+        <div class="chiprow mb" id="m2den">
+          <button class="chip" data-den="2">2</button><button class="chip" data-den="3">3</button>
+          <button class="chip sel" data-den="4">4</button><button class="chip" data-den="5">5</button>
+          <button class="chip" data-den="6">6</button><button class="chip" data-den="8">8</button>
+          <button class="chip" data-den="10">10</button><button class="chip" data-den="12">12</button>
+        </div>
+        <p class="lbl">Banyak bagian diarsir (pembilang)</p>
+        <div class="flex mb" style="gap:12px">
+          <span class="stepper small"><button type="button" data-step="m2num" data-d="-1">−</button><span class="val" id="m2num" data-lim="0,12">3</span><button type="button" data-step="m2num" data-d="1">+</button></span>
+          <label class="flex small dim" style="gap:6px;cursor:pointer"><input type="checkbox" id="m2lbl"> tampilkan nomor bagian</label>
+        </div>
+        <div class="figwrap" id="m2fig"></div>
+      </div>
+      <div class="card anim d2">
+        <div class="card-h"><span class="icon">✍️</span><h3 class="ct">Membaca Pecahannya</h3></div>
+        <div class="center" id="m2frac" style="font-size:1.5em;margin:4px 0"></div>
+        <p class="small" id="m2sent"></p>
+        <div class="divider"></div>
+        <div class="steps small dim">
+          <div class="step"><div class="sb">Hitung <b>seluruh potongan sama besar</b> → itulah <b style="color:var(--warn)">penyebut</b> (bawah).</div></div>
+          <div class="step"><div class="sb">Hitung <b>bagian yang diarsir</b> → itulah <b style="color:var(--pink)">pembilang</b> (atas).</div></div>
+          <div class="step"><div class="sb">Tuliskan: <b>pembilang di atas garis, penyebut di bawah</b>.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card mt anim d3">
+      <div class="card-h"><span class="icon">🎲</span><h3 class="ct">Mode Tebak — siapa berani?</h3>
+        <button class="btn amber" id="m2btnTebak" style="margin-left:auto">🎲 Buat Soal Tebakan</button></div>
+      <div id="m2quiz"><p class="small dim">Klik tombol di atas — gambar acak muncul, tebak pecahannya!
+      Cocok untuk latihan bersama di depan kelas.</p></div>
+    </div>
+    <div class="card hl mt anim d4">
+      <div class="tip"><span class="ti">💡</span><div><b>Inti materi 2:</b> Gambar yang sama besar tiap bagian itu wajib!
+      Jika potongannya tidak sama besar, itu bukan pecahan yang benar. Pizza 8 potong diambil 3 = [[3/8]], cokelat 6 batang diambil 1 = [[1/6]].</div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ SLIDE 6 : MATERI 3 — PECAHAN DARI PERMASALAHAN ============ -->
+<section class="slide" id="s-m3" data-title="Materi 3 · Pecahan dari Permasalahan">
+  <div class="slide-scroll"><div class="wrap">
+    <div class="shead">
+      <div class="row"><span class="kicker">📖 Stasiun 3 dari 8</span><span class="badge v">soal cerita</span></div>
+      <h2 class="stitle">Membentuk Pecahan dari Permasalahan</h2>
+      <p class="ssub">Soal cerita = teka-teki. Kuncinya 3 langkah: cari <b>seluruh bagian</b> (penyebut),
+      cari <b>bagian yang ditanya</b> (pembilang), tulis pecahannya. Kerjakan 3 langkah di bawah sampai hijau! 🟢</p>
+    </div>
+    <div class="grid4 mb">
+      <div class="card center anim d1"><p class="small"><b>Langkah 1</b><br><span class="dim">Baca &amp; pahami masalah<br>apa "1 utuh"-nya?</span></p></div>
+      <div class="card center anim d2"><p class="small"><b>Langkah 2</b><br><span class="dim">Seluruh bagian sama besar<br>= <b style="color:var(--warn)">penyebut</b></span></p></div>
+      <div class="card center anim d3"><p class="small"><b>Langkah 3</b><br><span class="dim">Bagian yang ditanya<br>= <b style="color:var(--pink)">pembilang</b></span></p></div>
+      <div class="card center anim d4"><p class="small"><b>Langkah 4</b><br><span class="dim">Tulis pecahan &amp; baca<br>dengan benar!</span></p></div>
+    </div>
+    <div class="card anim d5">
+      <div class="card-h"><span class="icon">🧩</span><h3 class="ct">Pecahkan Teka-Teki</h3>
+        <button class="btn" id="m3next" style="margin-left:auto">🔄 Cerita Berikutnya</button></div>
+      <div id="m3box"></div>
+    </div>
+    <div class="card hl mt anim d6">
+      <div class="tip"><span class="ti">⚠️</span><div><b>Hati-hati jebakan:</b> "Ibu membagi kue <b>kepada 4 anak</b>" ≠ kue terbagi 4 bagian!
+      Yang menjadi penyebut adalah banyak <b>bagian sama besar</b>, bukan jumlah orang — kecuali tiap orang mendapat 1 bagian sama besar.</div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ SLIDE 7 : MATERI 4 — BILANGAN BULAT → PECAHAN ============ -->
+<section class="slide" id="s-m4" data-title="Materi 4 · Bilangan Bulat → Pecahan">
+  <div class="slide-scroll"><div class="wrap">
+    <div class="shead">
+      <div class="row"><span class="kicker">1️⃣ Stasiun 4 dari 8</span><span class="badge v">transformasi</span></div>
+      <h2 class="stitle">Mengubah Bilangan Bulat menjadi Pecahan</h2>
+      <p class="ssub">Trik sakti: bilangan bulat bisa menyamar jadi pecahan dengan banyak wajah!
+      <b>2 = [[2/1]] = [[4/2]] = [[6/3]] = [[8/4]]</b> ... semuanya senilai. Geser labnya! 🎛️</p>
+    </div>
+    <div class="grid2">
+      <div class="card anim d1">
+        <div class="card-h"><span class="icon">🪄</span><h3 class="ct">Dua Trik Utama</h3></div>
+        <div class="card hl center mb" style="font-size:1.15em">Trik 1 — beri penyebut 1:<br><b>n = [[n/1]]</b><span class="small dim"> (mis. 7 = [[7/1]] )</span></div>
+        <div class="card hl center" style="font-size:1.15em">Trik 2 — kalikan atas &amp; bawah dengan bilangan yang sama:<br>
+          <b>n = [[n×k/k]]</b><span class="small dim"> (mis. 7 = [[14/2]] = [[21/3]] )</span></div>
+        <p class="small dim mt">Karena mengali atas &amp; bawah dengan bilangan yang sama <b>tidak mengubah nilai</b>
+        (seperti memotong potongan yang sama menjadi lebih halus), nilainya tetap bilangan aslinya.</p>
+      </div>
+      <div class="card anim d2">
+        <div class="card-h"><span class="icon">🎛️</span><h3 class="ct">Lab Bilangan Bulat</h3></div>
+        <div class="flex mb" style="gap:16px">
+          <span class="flex" style="gap:8px"><span class="small dim">Bilangan:</span>
+            <span class="stepper small"><button type="button" data-step="m4n" data-d="-1">−</button><span class="val" id="m4n" data-lim="1,6">2</span><button type="button" data-step="m4n" data-d="1">+</button></span></span>
+          <span class="flex" style="gap:8px"><span class="small dim">Potongan per utuh (k):</span>
+            <span class="stepper small"><button type="button" data-step="m4k" data-d="-1">−</button><span class="val" id="m4k" data-lim="1,8">2</span><button type="button" data-step="m4k" data-d="1">+</button></span></span>
+        </div>
+        <div class="eqrow mb" id="m4chain"></div>
+        <div id="m4bars" class="figwrap"></div>
+        <p class="small mt" id="m4sent"></p>
+      </div>
+    </div>
+    <div class="grid2 mt">
+      <div class="card anim d3" id="m4qc1"></div>
+      <div class="card anim d4" id="m4qc2"></div>
+    </div>
+    <div class="card hl mt anim d5">
+      <div class="tip"><span class="ti">💡</span><div><b>Inti materi 4:</b> Untuk mengisi <b>pembilang</b>: kalikan
+      bilangan bulat × penyebut. Untuk mengisi <b>penyebut</b>: bagi pembilang ÷ bilangan bulat. Contoh: 4 = [[8/2]] =
+      [[12/3]] = [[40/10]] .</div></div>
+    </div>
+  </div></div>
+</section>
+<!-- ============ SLIDE 8 : MATERI 5 — PECAHAN SENILAI ============ -->
+<section class="slide" id="s-m5" data-title="Materi 5 · Pecahan Senilai">
+  <div class="slide-scroll"><div class="wrap">
+    <div class="shead">
+      <div class="row"><span class="kicker">⚖️ Stasiun 5 dari 8</span><span class="badge v">pecahan kembar</span></div>
+      <h2 class="stitle">Pecahan Senilai dan Tidak Senilai</h2>
+      <p class="ssub">Dua pecahan berbeda wajah bisa punya <b>nilai sama</b> — seperti [[1/2]] dan [[2/4]] , keduanya setengah!
+      Pecahan kembar ini disebut <b>pecahan senilai</b>. Cek pembuktian visualnya di bawah. 👀</p>
+    </div>
+    <div class="grid2">
+      <div class="card anim d1">
+        <div class="card-h"><span class="icon">🛠️</span><h3 class="ct">Dua Jalan Membuat Senilai</h3></div>
+        <div class="card hl mb"><p class="small"><b>1. Mengali</b> — kalikan pembilang &amp; penyebut dengan bilangan yang sama:<br>
+        [[1/2]] × 2 atas-bawah = <b>[[2/4]]</b> ✓ &nbsp;·&nbsp; [[2/3]] × 3 = <b>[[6/9]]</b> ✓</p></div>
+        <div class="card hl mb"><p class="small"><b>2. Membagi</b> — bagi pembilang &amp; penyebut dengan bilangan yang sama (menyederhanakan):<br>
+        [[6/8]] ÷ 2 = <b>[[3/4]]</b> ✓ &nbsp;·&nbsp; [[10/20]] ÷ 10 = <b>[[1/2]]</b> ✓</p></div>
+        <div class="card warc"><p class="small"><b>Uji Kali Silang:</b> a/b senilai c/d jika <b>a × d = b × c</b>.<br>
+        Contoh: [[2/5]] vs [[4/10]] → 2×10 = 20 dan 5×4 = 20 → sama → <b>senilai!</b> ✓</p></div>
+      </div>
+      <div class="card anim d2">
+        <div class="card-h"><span class="icon">🧪</span><h3 class="ct">Lab Senilai — apakah kembar?</h3></div>
+        <p class="lbl">Pecahan A (pilih)</p>
+        <div class="chiprow mb" id="m5setA">
+          <button class="chip sel" data-va="1" data-vb="2">[[1/2]]</button>
+          <button class="chip" data-va="1" data-vb="3">[[1/3]]</button>
+          <button class="chip" data-va="2" data-vb="5">[[2/5]]</button>
+          <button class="chip" data-va="3" data-vb="4">[[3/4]]</button>
+        </div>
+        <p class="lbl">Pecahan B (geser)</p>
+        <div class="flex mb" style="gap:16px">
+          <span class="flex" style="gap:8px"><span class="small dim">Pembilang:</span>
+            <span class="stepper small"><button type="button" data-step="m5n" data-d="-1">−</button><span class="val" id="m5n" data-lim="0,12">2</span><button type="button" data-step="m5n" data-d="1">+</button></span></span>
+          <span class="flex" style="gap:8px"><span class="small dim">Penyebut:</span>
+            <span class="stepper small"><button type="button" data-step="m5d" data-d="-1">−</button><span class="val" id="m5d" data-lim="2,12">4</span><button type="button" data-step="m5d" data-d="1">+</button></span></span>
+        </div>
+        <div class="figwrap" id="m5figs"></div>
+        <div class="center mt"><span class="bigverdict" id="m5verdict"></span></div>
+        <p class="small center" id="m5work"></p>
+      </div>
+    </div>
+    <div class="card mt anim d3">
+      <div class="card-h"><span class="icon">🔗</span><h3 class="ct">Rantai Senilai — keluarga besar [[1/2]]</h3></div>
+      <div class="eqrow" style="font-size:clamp(15px,2.6vw,22px)">
+        <span class="eqbox">[[1/2]]</span><span>=</span>
+        <span class="eqbox">[[2/4]]</span><span>=</span>
+        <span class="eqbox">[[3/6]]</span><span>=</span>
+        <span class="eqbox">[[4/8]]</span><span>=</span>
+        <span class="eqbox">[[5/10]]</span><span>=</span>
+        <span class="eqbox">[[6/12]]</span>
+      </div>
+      <p class="small dim center mt">Semua diarsirnya <b>setengah lingkaran</b> — jumlah potongan beda, nilai sama! Coba bayangkan pizza.</p>
+    </div>
+    <div class="grid2 mt">
+      <div class="card anim d4" id="m5qc1"></div>
+      <div class="card anim d5" id="m5qc2"></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ SLIDE 9 : MATERI 6 — CAMPURAN ⇄ BIASA ============ -->
+<section class="slide" id="s-m6" data-title="Materi 6 · Campuran ⇄ Biasa">
+  <div class="slide-scroll"><div class="wrap">
+    <div class="shead">
+      <div class="row"><span class="kicker">🍰 Stasiun 6 dari 8</span><span class="badge v">dua arah</span></div>
+      <h2 class="stitle">Pecahan Campuran ⇄ Pecahan Biasa</h2>
+      <p class="ssub"><b>Pecahan campuran</b> = bilangan utuh + pecahan (mis. [[2 3/4]] ).
+      <b>Pecahan biasa</b> dengan pembilang lebih besar dari penyebut disebut <b>pecahan tidak murni</b> (mis. [[11/4]] ).
+      Keduanya bisa saling diubah! 🔄</p>
+    </div>
+    <div class="grid2">
+      <div class="card anim d1">
+        <div class="card-h"><span class="icon">➡️</span><h3 class="ct">Campuran → Biasa</h3></div>
+        <div class="flex mb" style="gap:16px">
+          <span class="flex" style="gap:8px"><span class="small dim">Bagian utuh:</span>
+            <span class="stepper small"><button type="button" data-step="m6w" data-d="-1">−</button><span class="val" id="m6w" data-lim="0,3">2</span><button type="button" data-step="m6w" data-d="1">+</button></span></span>
+          <span class="flex" style="gap:8px"><span class="small dim">Penyebut:</span>
+            <span class="stepper small"><button type="button" data-step="m6d" data-d="-1">−</button><span class="val" id="m6d" data-lim="2,8">4</span><button type="button" data-step="m6d" data-d="1">+</button></span></span>
+          <span class="flex" style="gap:8px"><span class="small dim">Sisa:</span>
+            <span class="stepper small"><button type="button" data-step="m6s" data-d="-1">−</button><span class="val" id="m6s" data-lim="0,8">3</span><button type="button" data-step="m6s" data-d="1">+</button></span></span>
+        </div>
+        <div class="figwrap mb" id="m6fig"></div>
+        <div class="eqrow" id="m6eq"></div>
+        <p class="small center mt" id="m6work"></p>
+        <div class="card hl mt"><p class="small"><b>Rumus:</b> pecahan biasa = <b>(utuh × penyebut + sisa) / penyebut</b>.<br>
+        Contoh [[2 3/4]] → (2×4)+3 = 11 → <b>[[11/4]]</b>.</p></div>
+      </div>
+      <div class="card anim d2">
+        <div class="card-h"><span class="icon">⬅️</span><h3 class="ct">Biasa (tidak murni) → Campuran</h3></div>
+        <div class="flex mb" style="gap:16px">
+          <span class="flex" style="gap:8px"><span class="small dim">Pembilang:</span>
+            <span class="stepper small"><button type="button" data-step="m6pn" data-d="-1">−</button><span class="val" id="m6pn" data-lim="1,40">17</span><button type="button" data-step="m6pn" data-d="1">+</button></span></span>
+          <span class="flex" style="gap:8px"><span class="small dim">Penyebut:</span>
+            <span class="stepper small"><button type="button" data-step="m6pd" data-d="-1">−</button><span class="val" id="m6pd" data-lim="2,10">5</span><button type="button" data-step="m6pd" data-d="1">+</button></span></span>
+        </div>
+        <div id="m6rev" class="center"></div>
+        <div class="card hl mt"><p class="small"><b>Rumus:</b> bagi pembilang ÷ penyebut → hasil bagi = <b>utuh</b>, sisa = <b>pembilang baru</b>, penyebut tetap.<br>
+        Contoh [[17/5]] → 17 ÷ 5 = 3 sisa 2 → <b>[[3 2/5]]</b>.</p></div>
+      </div>
+    </div>
+    <div class="grid2 mt">
+      <div class="card anim d3" id="m6qc1"></div>
+      <div class="card anim d4" id="m6qc2"></div>
+    </div>
+    <div class="card hl mt anim d5">
+      <div class="tip"><span class="ti">💡</span><div><b>Inti materi 6:</b> Miskonsepsi umum — mengubah [[3 1/4]] menjadi [[31/4]] ?
+      <b>Salah!</b> Utuh dikalikan penyebut dulu: (3×4)+1 = 13 → [[13/4]] . Angka utuh dan pembilang tidak tinggal ditempel.</div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ SLIDE 10 : MATERI 7 — MEMBANDINGKAN ============ -->
+<section class="slide" id="s-m7" data-title="Materi 7 · Membandingkan Pecahan">
+  <div class="slide-scroll"><div class="wrap">
+    <div class="shead">
+      <div class="row"><span class="kicker">🔍 Stasiun 7 dari 8</span><span class="badge v">adu nilai</span></div>
+      <h2 class="stitle">Membandingkan Pecahan</h2>
+      <p class="ssub">Siapa lebih besar: [[2/3]] atau [[3/5]] ? Penyebutnya beda, jadi tidak bisa langsung dibandingkan!
+      Ada 3 jalan — pilih yang paling nyaman. Geser lab di bawah dan lihat adu potongannya. ⚔️</p>
+    </div>
+    <div class="grid3 mb">
+      <div class="card anim d1"><p class="small"><b>🥇 Samakan penyebut (KPK)</b><br>
+        <span class="dim">[[2/3]] = [[10/15]] , [[3/5]] = [[9/15]] → bandingkan pembilang: 10 &gt; 9 → [[2/3]] &gt; [[3/5]]</span></p></div>
+      <div class="card anim d2"><p class="small"><b>🥈 Kali silang</b><br>
+        <span class="dim">2 × 5 = 10 &nbsp;·&nbsp; 3 × 3 = 9 → 10 &gt; 9 → yang atas kiri menang: [[2/3]] &gt; [[3/5]]</span></p></div>
+      <div class="card anim d3"><p class="small"><b>🥉 Patokan ½ dan 1</b><br>
+        <span class="dim">[[3/8]] &lt; ½ sedangkan [[5/6]] &gt; ½ → langsung tahu [[5/6]] lebih besar tanpa hitung lama!</span></p></div>
+    </div>
+    <div class="card anim d4">
+      <div class="card-h"><span class="icon">⚔️</span><h3 class="ct">Lab Perbandingan</h3></div>
+      <div class="flex mb" style="gap:20px">
+        <span class="flex" style="gap:8px"><span class="small dim">Pecahan A:</span>
+          <span class="stepper small"><button type="button" data-step="m7an" data-d="-1">−</button><span class="val" id="m7an" data-lim="0,12">2</span><button type="button" data-step="m7an" data-d="1">+</button></span>
+          <span style="color:var(--txt-dim)">/</span>
+          <span class="stepper small"><button type="button" data-step="m7ad" data-d="-1">−</button><span class="val" id="m7ad" data-lim="2,12">3</span><button type="button" data-step="m7ad" data-d="1">+</button></span></span>
+        <span class="flex" style="gap:8px"><span class="small dim">Pecahan B:</span>
+          <span class="stepper small"><button type="button" data-step="m7bn" data-d="-1">−</button><span class="val" id="m7bn" data-lim="0,12">3</span><button type="button" data-step="m7bn" data-d="1">+</button></span>
+          <span style="color:var(--txt-dim)">/</span>
+          <span class="stepper small"><button type="button" data-step="m7bd" data-d="-1">−</button><span class="val" id="m7bd" data-lim="2,12">5</span><button type="button" data-step="m7bd" data-d="1">+</button></span></span>
+      </div>
+      <div class="figwrap mb" id="m7fig"></div>
+      <div id="m7line" class="mb"></div>
+      <div class="center"><span class="bigverdict" id="m7verdict"></span></div>
+      <p class="small center" id="m7work"></p>
+    </div>
+    <div class="grid2 mt">
+      <div class="card anim d5" id="m7qc1"></div>
+      <div class="card anim d6" id="m7qc2"></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ SLIDE 11 : MATERI 8 — MENGURUTKAN ============ -->
+<section class="slide" id="s-m8" data-title="Materi 8 · Mengurutkan Pecahan">
+  <div class="slide-scroll"><div class="wrap">
+    <div class="shead">
+      <div class="row"><span class="kicker">📊 Stasiun 8 dari 8</span><span class="badge v">game antre</span></div>
+      <h2 class="stitle">Mengurutkan Pecahan</h2>
+      <p class="ssub">Untuk mengurutkan, <b>samakan dulu penyebutnya</b> (pakai KPK), lalu bandingkan pembilangnya — seperti
+      membuat semua peserta pakai ukuran sepatu sama sebelum dibandingkan tinggi! Klik pecahan sesuai urutan yang benar. 🎮</p>
+    </div>
+    <div class="card anim d1">
+      <div class="card-h"><span class="icon">🎮</span><h3 class="ct">Game Antre Pecahan</h3>
+        <span class="flex" style="gap:8px;margin-left:auto">
+          <button class="chip sel" id="m8asc">⬆ Kecil → Besar</button>
+          <button class="chip" id="m8desc">⬇ Besar → Kecil</button>
+          <button class="btn amber" id="m8new">🔄 Set Baru</button>
+        </span></div>
+      <p class="small dim mb">Klik pecahan dari kumpulan di bawah sesuai urutan <b id="m8dir">terkecil ke terbesar</b>:</p>
+      <div class="chiprow mb" id="m8pool"></div>
+      <p class="lbl">Urutan jawabanmu:</p>
+      <div class="slotrow mb" id="m8slots"><span class="slotph">klik pecahan di atas untuk mengisi slot…</span></div>
+      <div class="exctl">
+        <button class="btn primary" id="m8check">✅ Periksa Urutan</button>
+        <button class="btn" id="m8undo">↩️ Batalkan Terakhir</button>
+        <button class="btn" id="m8showSteps">🧮 Tampilkan Langkah KPK</button>
+        <span class="verdict" id="m8verdict"></span>
+      </div>
+      <div class="bahas hide" id="m8stepbox"></div>
+    </div>
+    <div class="grid2 mt">
+      <div class="card anim d2">
+        <div class="card-h"><span class="icon">🧮</span><h3 class="ct">Resep 4 Langkah Mengurutkan</h3></div>
+        <div class="steps small">
+          <div class="step"><div class="sb">Cari <b>KPK semua penyebut</b> (penyebut bersama).</div></div>
+          <div class="step"><div class="sb">Ubah semua pecahan menjadi <b>senilai berpenyebut sama</b>.</div></div>
+          <div class="step"><div class="sb">Bandingkan <b>pembilangnya</b> — makin besar pembilang, makin besar nilai.</div></div>
+          <div class="step"><div class="sb">Susun urutan sesuai permintaan: naik (terkecil dulu) atau turun (terbesar dulu).</div></div>
+        </div>
+      </div>
+      <div class="card anim d3">
+        <div class="card-h"><span class="icon">🧠</span><h3 class="ct">Contoh Cepat</h3></div>
+        <p class="small">Urutkan [[2/3]] , [[5/6]] , [[1/2]] dari terkecil:<br>
+        KPK(3,6,2) = 6 → [[4/6]] , [[5/6]] , [[3/6]]<br>
+        Pembilang: 3 &lt; 4 &lt; 5 → <b>[[1/2]] , [[2/3]] , [[5/6]]</b> ✅</p>
+        <div class="divider"></div>
+        <p class="small dim">Cek cepat dengan patokan: [[1/2]] di bawah ½? Tepat ½. [[2/3]] di atas ½. [[5/6]] paling dekat ke 1 → paling besar. Cocok! 😉</p>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ SLIDE 12-19 : LATIHAN PER STASIUN ============ -->
+<section class="slide" id="s-lat1" data-title="Latihan 1 · Pembilang &amp; Penyebut">
+  <div class="slide-scroll"><div class="wrap">
+    <div class="shead">
+      <div class="row"><span class="kicker">✏️ Latihan Stasiun 1</span><span class="badge g" id="latScore1">0 / 5 benar</span></div>
+      <h2 class="stitle">✏️ Latihan: Pembilang dan Penyebut</h2>
+      <p class="ssub">5 soal untuk menguji pemahamanmu. Ketik jawaban atau pilih opsi, lalu klik <b>Cek Jawaban</b>.
+      Salah? Coba lagi — dan buka <b>Pembahasan</b> kapan saja. 💪</p>
+    </div>
+    <div class="card" id="ex1"></div>
+  </div></div>
+</section>
+<section class="slide" id="s-lat2" data-title="Latihan 2 · Pecahan dari Gambar">
+  <div class="slide-scroll"><div class="wrap">
+    <div class="shead">
+      <div class="row"><span class="kicker">✏️ Latihan Stasiun 2</span><span class="badge g" id="latScore2">0 / 5 benar</span></div>
+      <h2 class="stitle">✏️ Latihan: Membentuk Pecahan dari Gambar</h2>
+      <p class="ssub">Bayangkan gambar pada setiap soal, tentukan penyebut &amp; pembilangnya, lalu cek jawabanmu!</p>
+    </div>
+    <div class="card" id="ex2"></div>
+  </div></div>
+</section>
+<section class="slide" id="s-lat3" data-title="Latihan 3 · Pecahan dari Permasalahan">
+  <div class="slide-scroll"><div class="wrap">
+    <div class="shead">
+      <div class="row"><span class="kicker">✏️ Latihan Stasiun 3</span><span class="badge g" id="latScore3">0 / 5 benar</span></div>
+      <h2 class="stitle">✏️ Latihan: Pecahan dari Permasalahan</h2>
+      <p class="ssub">Soal cerita! Temukan "1 utuh"-nya, hitung seluruh bagian (penyebut) dan bagian yang ditanya (pembilang).</p>
+    </div>
+    <div class="card" id="ex3"></div>
+  </div></div>
+</section>
+<section class="slide" id="s-lat4" data-title="Latihan 4 · Bilangan Bulat → Pecahan">
+  <div class="slide-scroll"><div class="wrap">
+    <div class="shead">
+      <div class="row"><span class="kicker">✏️ Latihan Stasiun 4</span><span class="badge g" id="latScore4">0 / 5 benar</span></div>
+      <h2 class="stitle">✏️ Latihan: Bilangan Bulat menjadi Pecahan</h2>
+      <p class="ssub">Ingat dua triknya: beri penyebut 1, atau kalikan atas-bawah dengan bilangan yang sama.</p>
+    </div>
+    <div class="card" id="ex4"></div>
+  </div></div>
+</section>
+<section class="slide" id="s-lat5" data-title="Latihan 5 · Pecahan Senilai">
+  <div class="slide-scroll"><div class="wrap">
+    <div class="shead">
+      <div class="row"><span class="kicker">✏️ Latihan Stasiun 5</span><span class="badge g" id="latScore5">0 / 5 benar</span></div>
+      <h2 class="stitle">✏️ Latihan: Pecahan Senilai</h2>
+      <p class="ssub">Gunakan kali-silang (a×d = b×c) atau kalikan/bagi atas-bawah dengan bilangan yang sama.</p>
+    </div>
+    <div class="card" id="ex5"></div>
+  </div></div>
+</section>
+<section class="slide" id="s-lat6" data-title="Latihan 6 · Campuran ⇄ Biasa">
+  <div class="slide-scroll"><div class="wrap">
+    <div class="shead">
+      <div class="row"><span class="kicker">✏️ Latihan Stasiun 6</span><span class="badge g" id="latScore6">0 / 5 benar</span></div>
+      <h2 class="stitle">✏️ Latihan: Pecahan Campuran ⇄ Pecahan Biasa</h2>
+      <p class="ssub">Tulis campuran dengan spasi, contoh: <b>2 3/4</b>. Utuh × penyebut + sisa untuk ke kanan, bagi untuk ke kiri!</p>
+    </div>
+    <div class="card" id="ex6"></div>
+  </div></div>
+</section>
+<section class="slide" id="s-lat7" data-title="Latihan 7 · Membandingkan">
+  <div class="slide-scroll"><div class="wrap">
+    <div class="shead">
+      <div class="row"><span class="kicker">✏️ Latihan Stasiun 7</span><span class="badge g" id="latScore7">0 / 5 benar</span></div>
+      <h2 class="stitle">✏️ Latihan: Membandingkan Pecahan</h2>
+      <p class="ssub">Samakan penyebut dengan KPK, atau kali silang, atau gunakan patokan ½ dan 1.</p>
+    </div>
+    <div class="card" id="ex7"></div>
+  </div></div>
+</section>
+<section class="slide" id="s-lat8" data-title="Latihan 8 · Mengurutkan">
+  <div class="slide-scroll"><div class="wrap">
+    <div class="shead">
+      <div class="row"><span class="kicker">✏️ Latihan Stasiun 8</span><span class="badge g" id="latScore8">0 / 5 benar</span></div>
+      <h2 class="stitle">✏️ Latihan: Mengurutkan Pecahan</h2>
+      <p class="ssub">Ubah semua ke penyebut sama dulu, baru susun urutannya. Pilih jawaban urutan yang benar!</p>
+    </div>
+    <div class="card" id="ex8"></div>
+  </div></div>
+</section>
+<!-- ============ SLIDE 20 : KUIS (SETUP + PENGERJAAN) ============ -->
+<section class="slide" id="s-kuis" data-title="Kuis · 20 Soal Pilihan Ganda">
+  <div class="slide-scroll"><div class="wrap">
+    <div class="shead">
+      <div class="row"><span class="kicker">🏆 Kuis Kelas</span><span class="badge y">bersama &amp; seru</span></div>
+      <h2 class="stitle">Kuis Petualangan Pecahan</h2>
+      <p class="ssub">20 soal pilihan ganda (A–D) dari semua materi. Setiap siswa menekan tombol jawabannya sendiri;
+      tutor klik <b>Simpan Jawaban</b> per soal. Jika semua siswa sudah menjawab atau waktu habis → pembahasan → hasil!</p>
+    </div>
+
+    <!-- SETUP -->
+    <div class="card anim d1" id="qSetup">
+      <div class="card-h"><span class="icon">⚙️</span><h3 class="ct">Pengaturan Kuis (oleh Tutor)</h3></div>
+      <div class="grid2" style="gap:14px">
+        <div>
+          <p class="lbl">👨‍🎓 Siswa yang ikut kuis</p>
+          <div class="flex" id="qNames"></div>
+          <p class="small dim mt">Nama diatur di slide Cover (klik jumlah siswa 1–4 &amp; ketik nama). Siswa 1–4 yang ikut kuis ini:</p>
+          <p class="small" id="qNamesList" style="color:var(--vio2);font-weight:700"></p>
+        </div>
+        <div>
+          <p class="lbl">⏱️ Waktu pengerjaan (tutor mengatur)</p>
+          <div class="flex" style="gap:10px;align-items:center">
+            <input class="f-in" type="number" id="qMin" min="1" max="60" value="10" style="width:84px" aria-label="menit">
+            <span class="small dim">menit</span>
+            <input class="f-in" type="number" id="qSec" min="0" max="59" value="0" style="width:84px" aria-label="detik">
+            <span class="small dim">detik</span>
+          </div>
+          <p class="small dim mt">Saat waktu habis, kuis otomatis ditutup dan langsung ke pembahasan.
+          Tersedia tombol <b>+15 detik</b> jika siswa butuh waktu ekstra.</p>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="flex">
+        <button class="btn primary big" id="qStart">🏁 Mulai Kuis Sekarang</button>
+        <span class="small dim">20 soal · pilih 1 jawaban per siswa per soal · klik Simpan Jawaban untuk lanjut</span>
+      </div>
+    </div>
+
+    <!-- RUN -->
+    <div class="hide" id="qRun">
+      <div class="card anim d1 mb" style="border-color:var(--line2)">
+        <div class="flex" style="justify-content:space-between">
+          <div class="timerbig" id="qTimerWrap">
+            <div class="ring">
+              <svg width="74" height="74" viewBox="0 0 74 74" aria-hidden="true">
+                <circle cx="37" cy="37" r="32" stroke="rgba(255,255,255,.15)" stroke-width="7" fill="none"/>
+                <circle id="qRing" cx="37" cy="37" r="32" stroke="#a78bfa" stroke-width="7" fill="none"
+                        stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="0" style="transition:stroke-dashoffset .5s"/>
+              </svg>
+              <span class="rtxt" id="qIcon">⏱️</span>
+            </div>
+            <div>
+              <div class="tnum" id="qTnum">10:00</div>
+              <span class="small dim" id="qTimerState">waktu tersisa</span>
+            </div>
+          </div>
+          <div class="flex" style="gap:9px">
+            <button class="btn green" id="qAdd">➕ 15 Detik</button>
+            <button class="btn" id="qPause">⏸️ Jeda</button>
+            <span class="badge v" id="qProgress">Soal 1 / 20</span>
+          </div>
+        </div>
+        <div class="progwrap mt" style="width:100%"><div id="qBar" style="height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--mint));transition:width .3s"></div></div>
+      </div>
+
+      <div class="card mb">
+        <div class="card-h"><span class="badge y" id="qQnum">Soal 1</span>
+          <span class="small dim" id="qSavedInfo"></span>
+          <span class="sp" style="flex:1"></span>
+          <button class="btn" id="qPrev" style="padding:7px 14px">‹ Sebelumnya</button>
+          <button class="btn" id="qNext" style="padding:7px 14px">Berikutnya ›</button>
+        </div>
+        <p class="exq" id="qQtext"></p>
+        <div class="grid2" id="qOpts" style="gap:10px"></div>
+      </div>
+
+      <div class="card mb">
+        <div class="card-h"><span class="icon">🙋</span><h3 class="ct">Tombol Jawaban Siswa</h3>
+          <span class="small dim">setiap siswa klik satu pilihan</span></div>
+        <div class="grid2" id="qStu" style="gap:12px"></div>
+        <div class="exctl">
+          <button class="btn primary big" id="qSave">💾 Simpan Jawaban Soal Ini</button>
+          <button class="btn red" id="qEnd">🏁 Akhiri Kuis</button>
+          <span class="small dim" id="qHint"></span>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ SLIDE 21 : PEMBAHASAN KUIS ============ -->
+<section class="slide" id="s-bahas" data-title="Konfirmasi &amp; Pembahasan Kuis">
+  <div class="slide-scroll"><div class="wrap">
+    <div class="shead">
+      <div class="row"><span class="kicker">📋 Pembahasan Kuis</span><span class="badge g" id="bStatus"></span></div>
+      <h2 class="stitle">Konfirmasi Jawaban &amp; Pembahasan</h2>
+      <p class="ssub" id="bIntro"></p>
+    </div>
+    <div class="card hl mb" id="bSummary"></div>
+    <div id="bList"></div>
+    <div class="flex mt2" style="justify-content:center;gap:14px">
+      <button class="btn" id="bBack">‹ Kembali ke Kuis</button>
+      <button class="btn primary big" id="bEnd">🏁 Akhiri Kuis &amp; Lihat Hasil</button>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ SLIDE 22 : HASIL KUIS ============ -->
+<section class="slide" id="s-hasil" data-title="Hasil Pengerjaan Siswa">
+  <div class="slide-scroll"><div class="wrap">
+    <div class="shead">
+      <div class="row"><span class="kicker">🏆 Hasil Kuis</span><span class="badge v" id="hDate"></span></div>
+      <h2 class="stitle">Hasil Pengerjaan Siswa</h2>
+      <p class="ssub">Rekap lengkap: nilai, jumlah benar/salah/kosong, rincian per soal, dan statistik kelas.</p>
+    </div>
+    <div class="grid4 mb" id="hCards"></div>
+    <div class="card mb" id="hStats"></div>
+    <div class="card mb">
+      <div class="card-h"><span class="icon">🗂️</span><h3 class="ct">Rincian Jawaban per Soal</h3>
+        <span class="small dim">hijau = benar · merah = salah · abu-abu = tidak dijawab</span></div>
+      <div class="tblwrap" id="hTable"></div>
+    </div>
+    <div class="flex" style="justify-content:center;gap:14px">
+      <button class="btn" id="hToBahas">📋 Lihat Pembahasan Lagi</button>
+      <button class="btn amber big" id="hRetry">🔄 Ulangi Kuis dari Awal</button>
+    </div>
+  </div></div>
+</section>
+<!-- ============ SLIDE 23 : KESIMPULAN ============ -->
+<section class="slide" id="s-simpul" data-title="Kesimpulan">
+  <div class="slide-scroll"><div class="wrap">
+    <div class="shead">
+      <div class="row"><span class="kicker">🧠 Kesimpulan</span></div>
+      <h2 class="stitle">Peta Harta Karun Pecahan</h2>
+      <p class="ssub">Delapan stasiun sudah kamu jelajahi! Ini rangkuman harta karun yang harusnya sekarang ada di kepalamu. 💎</p>
+    </div>
+    <div class="grid4" id="simpGrid"></div>
+    <div class="card hl mt">
+      <div class="card-h"><span class="icon">📌</span><h3 class="ct">Empat Kalimat Emas</h3></div>
+      <div class="steps small">
+        <div class="step"><div class="sb"><b>Penyebut di bawah</b> = banyak seluruh bagian sama besar; <b>pembilang di atas</b> = bagian yang diambil.</div></div>
+        <div class="step"><div class="sb"><b>Bilangan bulat</b> bisa jadi pecahan: kalikan dengan penyebut yang diinginkan (5 = [[10/2]] ).</div></div>
+        <div class="step"><div class="sb"><b>Pecahan senilai</b> = atas &amp; bawah dikali/dibagi bilangan sama, atau uji dengan kali silang.</div></div>
+        <div class="step"><div class="sb"><b>Campuran ⇄ biasa</b> pakai (utuh × penyebut + sisa); <b>membandingkan &amp; mengurutkan</b> dengan menyamakan penyebut via KPK.</div></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ SLIDE 24 : REFLEKSI ============ -->
+<section class="slide" id="s-refleksi" data-title="Refleksi">
+  <div class="slide-scroll"><div class="wrap">
+    <div class="shead">
+      <div class="row"><span class="kicker">🪞 Refleksi</span></div>
+      <h2 class="stitle">Cermin Diri Setelah Petualangan</h2>
+      <p class="ssub">Sebelum pulang, yuk merenung sejenak. Bintangi perasaanmu, lalu tulis ceritamu — jawabanmu tersimpan otomatis saat presentasi berjalan.</p>
+    </div>
+    <div class="grid2">
+      <div class="card anim d1">
+        <div class="card-h"><span class="icon">⭐</span><h3 class="ct">Bintang Pemahaman</h3></div>
+        <p class="small dim mb">Klik bintang: <b>1</b> = masih bingung · <b>3</b> = cukup paham · <b>5</b> = jago banget!</p>
+        <div id="reflStars"></div>
+      </div>
+      <div class="card anim d2">
+        <div class="card-h"><span class="icon">📝</span><h3 class="ct">Tulis Refleksimu</h3></div>
+        <p class="lbl">1. Bagian mana yang paling seru atau paling mudah untukmu?</p>
+        <textarea class="t-in reflarea mb" id="reflT1" placeholder="Contoh: Aku suka lab pizza, jadi aku bisa lihat 3/8 itu kayak apa..."></textarea>
+        <p class="lbl">2. Bagian mana yang masih membingungkan, dan mau kamu latihan lagi di mana?</p>
+        <textarea class="t-in reflarea" id="reflT2" placeholder="Contoh: Mengurutkan pecahan masih rancu, aku mau latihan KPK lagi..."></textarea>
+      </div>
+    </div>
+    <div class="card hl mt anim d3">
+      <div class="tip"><span class="ti">🎯</span><div><b>Cek tujuanmu lagi:</b> buka slide <b>Tujuan Pembelajaran</b> dan centang kartu-kartu yang kini sudah kamu kuasai.
+      Berbeda dengan sebelum pelajaran? Itu tanda bertumbuh! 🌱</div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ SLIDE 25 : THANK YOU ============ -->
+<section class="slide" id="s-thanks" data-title="Thank You!">
+  <div class="slide-scroll">
+    <div class="hero wrap" style="position:relative">
+      <span class="math-float" style="top:10%;left:8%;font-size:42px;animation-delay:0s">🎉</span>
+      <span class="math-float" style="top:16%;right:10%;font-size:40px;animation-delay:1s">⭐</span>
+      <span class="math-float" style="bottom:18%;left:10%;font-size:38px;animation-delay:2s">🍕</span>
+      <span class="math-float" style="bottom:12%;right:7%;font-size:42px;animation-delay:1.5s">🏆</span>
+      <div class="kicker anim">🌙 Sampai jumpa di petualangan berikutnya</div>
+      <h1 class="display anim d1">Thank You For Today! 🙏</h1>
+      <p class="ssub center anim d2" style="max-width:620px">Kerja bagus, para penjelajah pecahan! Hari ini kalian belajar membaca,
+      menggambar, mengubah, membandingkan, dan mengurutkan pecahan — dan menyelesaikan kuis 20 soal bersama-sama. Luar biasa! 👏</p>
+      <div class="card hl anim d3" style="max-width:560px">
+        <h3 class="ct mb">🧑‍🚀 Penjelajah Hari Ini</h3>
+        <div class="chiprow" id="tyNames" style="justify-content:center"></div>
+      </div>
+      <div class="flex anim d4" style="justify-content:center;gap:14px">
+        <button class="btn primary big" id="btnRestart">🔄 Mulai Lagi dari Cover</button>
+        <button class="btn" id="btnToResult">🏆 Lihat Hasil Kuis Lagi</button>
+      </div>
+      <p class="small dim center anim d5">Matematika Kelas 6 · Materi Pecahan · Dibuat untuk pembelajaran seru di kelas 💜</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="botbar">
+  <button class="btn" id="btnPrev">⬅ Sebelumnya</button>
+  <div class="dots" id="dots"></div>
+  <span class="sp"></span>
+  <button class="btn primary" id="btnNext">Berikutnya ➡</button>
+</footer>
+
+<div id="toast" role="status"></div>
+<div class="modal" id="modal">
+  <div class="mbox">
+    <h3 class="ct mb" id="mTitle">Konfirmasi</h3>
+    <p id="mText" style="margin-bottom:18px"></p>
+    <div class="flex" style="justify-content:center;gap:12px">
+      <button class="btn" id="mNo">Batal</button>
+      <button class="btn primary" id="mYes">Ya, lanjutkan</button>
+    </div>
+  </div>
+</div>
+<script>
+/* ============================================================
+   P02 — Helpers: state, math, SVG pecahan, audio, toast, modal
+   ============================================================ */
+'use strict';
+
+const $  = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+
+function el(html){
+  const t = document.createElement('template');
+  t.innerHTML = html.trim();
+  return t.content.firstElementChild;
+}
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ---------- state global ---------- */
+const S = {
+  nStudents: 2,
+  names: ['Siswa 1','Siswa 2'],
+  muted: false,
+  exState: {},            // exState[topicIdx][qIdx] = {correct:bool|null, attempts:n}
+  quiz: null,             // diisi saat kuis dimulai
+  refl: { stars:{}, t1:'', t2:'' }
+};
+
+/* ---------- matematika ---------- */
+function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a||1; }
+function lcm(a,b){ return Math.abs(a*b)/gcd(a,b); }
+function fracVal(n,d){ return d===0 ? NaN : n/d; }
+function simp(n,d){ const g=gcd(n,d); return [n/g, d/g]; }
+
+/* Parse input siswa: "3/4", "2 1/3", "0,5", "6" -> angka / null */
+function parseFrac(s){
+  if(s===null || s===undefined) return null;
+  let t = String(s).trim().toLowerCase().replace(/,/g,'.').replace(/\s+/g,' ');
+  if(!t) return null;
+  let m = t.match(/^(\d+)\s+(\d+)\s*\/\s*(\d+)$/);          // pecahan campuran
+  if(m){ const a=+m[1], b=+m[2], c=+m[3]; return c===0 ? null : a + b/c; }
+  m = t.match(/^(\d+)\s*\/\s*(\d+)$/);                       // pecahan biasa
+  if(m){ return +m[2]===0 ? null : (+m[1])/(+m[2]); }
+  m = t.match(/^(\d+)$/);                                    // bilangan bulat
+  if(m) return +m[1];
+  const f = parseFloat(t);
+  return isNaN(f) ? null : f;
+}
+/* cek jawaban: val (angka target). exactForm: string bentuk persis "3/4" atau "2 1/3" yang wajib */
+function checkInput(userRaw, targetVal, exactForm){
+  const v = parseFrac(userRaw);
+  if(v===null || isNaN(v)) return false;
+  if(exactForm){
+    const t = String(userRaw).trim().toLowerCase().replace(/,/g,'.').replace(/\s+/g,' ');
+    const want = exactForm.trim().toLowerCase().replace(/\s+/g,' ');
+    return t === want;
+  }
+  return Math.abs(v - targetVal) < 1e-9;
+}
+
+/* ---------- format tampilan ---------- */
+/* "3/4" atau "2 3/4" -> tampilan pecahan bertingkat. size: s|m|l|xl */
+function fracHTML(f, size){
+  size = size || 'm';
+  const str = String(f).trim();
+  const m = str.match(/^(\d+)\s+(\d+)\/(\d+)$/);   // campuran
+  if(m){
+    return `<span class="inline-frac"><span class="mixw">${m[1]}</span>` +
+      `<span class="frac ${size}"><span class="fn">${m[2]}</span><span class="fd">${m[3]}</span></span></span>`;
+  }
+  const p = str.match(/^(\d+)\/(\d+)$/);
+  if(p){
+    return `<span class="frac ${size}"><span class="fn">${p[1]}</span><span class="fd">${p[2]}</span></span>`;
+  }
+  return `<b>${esc(str)}</b>`;
+}
+/* token [[3/4]] / [[2 1/3]] -> pecahan cantik; **teks** -> tebal */
+function rich(s){
+  let out = esc(String(s))
+    .replace(/\[\[(.+?)\]\]/g, (_,f) => fracHTML(f.trim(),'m'))
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  return out;
+}
+
+/* ---------- SVG pecahan ---------- */
+const PAL = { fill:'#a855f7', fill2:'#ec4899', empty:'rgba(255,255,255,0.10)', line:'rgba(236,233,255,0.85)', txt:'#e9e4ff' };
+
+/* Lingkaran dibagi `den` sektor, `num` sektor diarsir */
+function pieSVG(num, den, size, opt){
+  opt = opt || {};
+  size = size || 170;
+  const c = size/2, r = size/2 - 6, fs = Math.max(11, size*0.075);
+  let inner = `<circle cx="${c}" cy="${c}" r="${r}" fill="${PAL.empty}" stroke="${PAL.line}" stroke-width="2.5"/>`;
+  if(den === 1){
+    if(num >= 1) inner = `<circle cx="${c}" cy="${c}" r="${r}" fill="url(#gradPie)" stroke="${PAL.line}" stroke-width="2.5"/>`;
+  } else {
+    for(let i=0;i<den;i++){
+      const a0 = -Math.PI/2 + i*2*Math.PI/den;
+      const a1 = -Math.PI/2 + (i+1)*2*Math.PI/den;
+      const x0=c+r*Math.cos(a0), y0=c+r*Math.sin(a0);
+      const x1=c+r*Math.cos(a1), y1=c+r*Math.sin(a1);
+      const big = (a1-a0) > Math.PI ? 1 : 0;
+      const filled = i < num;
+      const fill = filled ? 'url(#gradPie)' : PAL.empty;
+      inner += `<path d="M ${c} ${c} L ${x0.toFixed(2)} ${y0.toFixed(2)} A ${r} ${r} 0 ${big} 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z" fill="${fill}" stroke="${PAL.line}" stroke-width="2"/>`;
+      if(opt.numbers){
+        const am=(a0+a1)/2, rm=r*0.62;
+        inner += `<text x="${(c+rm*Math.cos(am)).toFixed(1)}" y="${(c+rm*Math.sin(am)+fs*0.35).toFixed(1)}" text-anchor="middle" font-size="${fs}" fill="${txtFill(filled)}" font-weight="700">${i+1}</text>`;
+      }
+    }
+  }
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="lingkaran ${num}/${den}">
+    <defs><linearGradient id="gradPie" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="${PAL.fill2}"/><stop offset="100%" stop-color="${PAL.fill}"/>
+    </linearGradient></defs>${inner}</svg>`;
+}
+function txtFill(filled){ return filled ? '#fff' : PAL.txt; }
+
+/* Batang dibagi `den` kotak, `num` diarsir */
+function barSVG(num, den, w, h, opt){
+  opt = opt || {};
+  w = w || 340; h = h || 92;
+  const gap = Math.min(5, w/den*0.14);
+  const cw = (w - gap*(den-1))/den;
+  const fs = Math.max(11, Math.min(20, cw*0.42));
+  let inner = `<defs><linearGradient id="gradBar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${PAL.fill2}"/><stop offset="100%" stop-color="${PAL.fill}"/>
+    </linearGradient></defs>`;
+  for(let i=0;i<den;i++){
+    const x = i*(cw+gap);
+    const filled = i < num;
+    inner += `<rect x="${x.toFixed(1)}" y="4" width="${cw.toFixed(1)}" height="${h-8}" rx="${Math.min(9,cw*0.22)}" fill="${filled?'url(#gradBar)':PAL.empty}" stroke="${PAL.line}" stroke-width="2"/>`;
+    if(opt.numbers && cw>26){
+      inner += `<text x="${(x+cw/2).toFixed(1)}" y="${h/2+fs*0.35}" text-anchor="middle" font-size="${fs}" fill="${txtFill(filled)}" font-weight="700">${i+1}</text>`;
+    }
+  }
+  return `<svg width="100%" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="batang ${num}/${den}">${inner}</svg>`;
+}
+
+/* Garis bilangan 0..1 (atau 0..max) dengan penanda titik [{v,label,color}] */
+function numlineSVG(pts, den, w, h){
+  w = w || 560; h = h || 120;
+  const x0=42, x1=w-42, y=h-46;
+  let inner = '';
+  inner += `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${PAL.line}" stroke-width="2.5"/>`;
+  inner += `<path d="M ${x1} ${y} l -10 -5 l 0 10 Z" fill="${PAL.line}"/>`;
+  for(let i=0;i<=den;i++){
+    const x = x0 + (x1-x0)*i/den;
+    inner += `<line x1="${x}" y1="${y-6}" x2="${x}" y2="${y+6}" stroke="${PAL.line}" stroke-width="2"/>`;
+    inner += `<text x="${x}" y="${y+24}" text-anchor="middle" font-size="13" fill="${PAL.txt}">${i===0?0:(i===den?1:'')}${i!==0&&i!==den?'':''}</text>`;
+    if(i!==0 && i!==den){
+      inner += `<text x="${x}" y="${y+24}" text-anchor="middle" font-size="11" fill="rgba(236,233,255,.6)">${i}/${den}</text>`;
+    }
+  }
+  const colors=['#f472b6','#60a5fa','#34d399','#fbbf24'];
+  pts.forEach((p,i)=>{
+    const x = x0 + (x1-x0)*p.v;
+    const col = p.color || colors[i%colors.length];
+    inner += `<line x1="${x}" y1="${y-24}" x2="${x}" y2="${y}" stroke="${col}" stroke-width="2" stroke-dasharray="3 3"/>`;
+    inner += `<circle cx="${x}" cy="${y}" r="9" fill="${col}" stroke="#fff" stroke-width="2"/>`;
+    inner += `<text x="${x}" y="${y-32}" text-anchor="middle" font-size="15" font-weight="800" fill="${col}">${esc(p.label)}</text>`;
+  });
+  return `<svg width="100%" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet">${inner}</svg>`;
+}
+
+/* ---------- audio (Web Audio API) ---------- */
+const FX = {
+  ctx: null,
+  ac(){
+    try{
+      if(!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      if(this.ctx.state === 'suspended') this.ctx.resume();
+      return this.ctx;
+    }catch(e){ return null; }
+  },
+  tone(freq, dur, type, vol, delay){
+    if(S.muted) return;
+    const ctx = this.ac(); if(!ctx) return;
+    const t0 = ctx.currentTime + (delay||0);
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type || 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol||0.18, t0+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0+(dur||0.15));
+    o.connect(g); g.connect(ctx.destination);
+    o.start(t0); o.stop(t0+(dur||0.15)+0.05);
+  },
+  slide(f1, f2, dur, type, vol){
+    if(S.muted) return;
+    const ctx = this.ac(); if(!ctx) return;
+    const t0 = ctx.currentTime;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type||'sine';
+    o.frequency.setValueAtTime(f1, t0);
+    o.frequency.exponentialRampToValueAtTime(f2, t0+dur);
+    g.gain.setValueAtTime(vol||0.12, t0);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0+dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(t0); o.stop(t0+dur+0.05);
+  },
+  click(){ this.tone(660, 0.06, 'triangle', 0.10); },
+  pop(){ this.tone(880, 0.09, 'triangle', 0.12); },
+  ok(){ this.tone(523.25,0.12,'sine',0.16); this.tone(659.25,0.12,'sine',0.16,0.09); this.tone(783.99,0.2,'sine',0.16,0.18); },
+  no(){ this.tone(196,0.22,'sawtooth',0.10); this.tone(155,0.3,'sawtooth',0.09,0.12); },
+  tick(){ this.tone(1200,0.05,'square',0.06); },
+  whoosh(){ this.slide(240, 640, 0.24, 'sine', 0.07); },
+  fanfare(){
+    [523.25,659.25,783.99,1046.5].forEach((f,i)=>this.tone(f,0.22,'triangle',0.16,i*0.13));
+    this.tone(1318.5,0.5,'sine',0.14,0.55);
+  }
+};
+
+/* ---------- toast & modal ---------- */
+let toastTimer = null;
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+function confirmBox(title, text, yesLabel, onYes){
+  const m = $('#modal');
+  $('#mTitle').textContent = title;
+  $('#mText').innerHTML = text;
+  $('#mYes').textContent = yesLabel || 'Ya, lanjutkan';
+  const no = $('#mNo');
+  const yes = $('#mYes');
+  const close = ()=>{ m.classList.remove('show'); yes.onclick=null; no.onclick=null; };
+  no.onclick = close;
+  yes.onclick = ()=>{ close(); onYes && onYes(); };
+  m.classList.add('show');
+}
+
+/* ---------- stepper UI ---------- */
+function stepperHTML(id, val, min, max, small){
+  return `<span class="stepper${small?' small':''}">
+    <button type="button" data-step="${id}" data-d="-1" aria-label="kurangi">−</button>
+    <span class="val" id="${id}">${val}</span>
+    <button type="button" data-step="${id}" data-d="1" aria-label="tambah">+</button>
+  </span>`;
+}
+/* satu listener global untuk semua stepper; cb(id, newVal) */
+function bindSteppers(cb){
+  document.addEventListener('click', e=>{
+    const b = e.target.closest('[data-step]');
+    if(!b) return;
+    const id = b.dataset.step, d = +b.dataset.d;
+    const span = document.getElementById(id);
+    if(!span) return;
+    const lim = span.dataset.lim ? span.dataset.lim.split(',').map(Number) : null;
+    let v = parseInt(span.textContent, 10) || 0;
+    v += d;
+    if(lim){ if(v<lim[0] || v>lim[1]) return; }
+    span.textContent = v;
+    FX.click();
+    cb && cb(id, v);
+  });
+}
+
+/* ---------- konfeti ---------- */
+function confetti(n){
+  n = n || 70;
+  const cols = ['#a78bfa','#f472b6','#60a5fa','#34d399','#fbbf24','#f87171','#e9d5ff'];
+  for(let i=0;i<n;i++){
+    const p = el(`<span class="cf" style="left:${Math.random()*100}vw;width:${7+Math.random()*8}px;height:${9+Math.random()*11}px;
+      background:${cols[i%cols.length]};animation-duration:${2.4+Math.random()*2.4}s;animation-delay:${Math.random()*0.9}s"></span>`);
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(), 6200);
+  }
+}
+/* ============================================================
+   P03 — Data: 8 topik latihan (5 soal each) + 20 soal kuis
+   Token [[3/4]] = tampilan pecahan, **teks** = tebal
+   type input  : ans (angka) atau exact ("3/4"/"3 2/5")
+   type choice : opts + ci (indeks jawaban benar)
+   ============================================================ */
+
+const TOPICS = [
+  { key:'m1', title:'Pembilang dan Penyebut',            icon:'🔢' },
+  { key:'m2', title:'Membentuk Pecahan dari Gambar',     icon:'🍕' },
+  { key:'m3', title:'Pecahan dari Permasalahan',         icon:'📖' },
+  { key:'m4', title:'Bilangan Bulat menjadi Pecahan',    icon:'1️⃣' },
+  { key:'m5', title:'Pecahan Senilai',                   icon:'⚖️' },
+  { key:'m6', title:'Pecahan Campuran ⇄ Biasa',          icon:'🍰' },
+  { key:'m7', title:'Membandingkan Pecahan',             icon:'🔍' },
+  { key:'m8', title:'Mengurutkan Pecahan',               icon:'📊' }
+];
+
+const EX = [
+/* ---------------- T1 : Pembilang & Penyebut ---------------- */
+{ title:'Pembilang dan Penyebut', icon:'🔢', questions:[
+  { q:'Pada pecahan [[3/5]], pembilangnya adalah ...', type:'input', ans:3,
+    bahas:'Pembilang adalah **angka di atas** garis pecahan. Pada [[3/5]], angka di atasnya adalah **3** (banyak bagian yang diambil), sedangkan 5 di bawah adalah penyebut.' },
+  { q:'Pada pecahan [[7/10]], penyebutnya adalah ...', type:'input', ans:10,
+    bahas:'Penyebut adalah **angka di bawah** garis pecahan. Pada [[7/10]], penyebutnya **10**, artinya keseluruhan dibagi menjadi 10 bagian sama besar.' },
+  { q:'Tuliskan pecahan yang memiliki pembilang 2 dan penyebut 9!', type:'input', exact:'2/9', hint:'misal: 3/4',
+    bahas:'Pembilang ditulis **di atas**, penyebut **di bawah** garis pecahan. Jadi jawabannya **[[2/9]]** — 2 bagian diambil dari 9 bagian sama besar.' },
+  { q:'Dalam pecahan [[4/7]], angka 7 menunjukkan ...', type:'choice',
+    opts:['Banyak bagian yang diambil','Banyak seluruh bagian yang sama besar','Nama benda yang dibagi','Hasil penjumlahan 4 dan 7'], ci:1,
+    bahas:'Penyebut (angka 7) menunjukkan **banyak seluruh bagian sama besar** yang terbentuk. Angka 4 (pembilang) menunjukkan banyak bagian yang diambil.' },
+  { q:'Lima bagian dari dua belas bagian sama besar ditulis dengan pecahan ...', type:'input', exact:'5/12', hint:'misal: 3/4',
+    bahas:'"Lima bagian" menjadi pembilang (5) dan "dua belas bagian sama besar" menjadi penyebut (12). Ditulis **[[5/12]]**.' }
+]},
+/* ---------------- T2 : Pecahan dari gambar ---------------- */
+{ title:'Membentuk Pecahan dari Gambar', icon:'🍕', questions:[
+  { q:'Sebuah lingkaran dibagi menjadi **2 bagian sama besar** dan 1 bagian diarsir. Pecahan bagian yang diarsir adalah ...', type:'input', exact:'1/2', hint:'misal: 1/4',
+    bahas:'Seluruh lingkaran dibagi 2 bagian sama besar → **penyebut = 2**. Bagian diarsir 1 → **pembilang = 1**. Jadi pecahannya **[[1/2]]**.' },
+  { q:'Sebuah batang cokelat dibagi menjadi **4 bagian sama besar** dan 3 bagian diarsir. Pecahan bagian yang diarsir adalah ...', type:'input', exact:'3/4', hint:'misal: 1/4',
+    bahas:'Penyebut = jumlah seluruh potong = **4**. Pembilang = potong yang diarsir = **3**. Pecahannya **[[3/4]]**.' },
+  { q:'Sebuah pizza dibagi menjadi **8 bagian sama besar** dan 5 bagian sudah dimakan. Pecahan bagian pizza yang sudah dimakan adalah ...', type:'input', exact:'5/8', hint:'misal: 1/4',
+    bahas:'Pizza dibagi 8 → penyebut **8**. Yang dimakan 5 potong → pembilang **5**. Bagian yang dimakan **[[5/8]]** (sisanya [[3/8]] ).' },
+  { q:'Perhatikan gambar: sebuah lingkaran dibagi **6 bagian sama besar** dan hanya **1 bagian** yang diarsir. Pecahan yang sesuai dengan gambar itu adalah ...', type:'choice',
+    opts:['[[6/1]]','[[1/6]]','[[1/5]]','[[5/6]]'], ci:1,
+    bahas:'Jangan tertukar! Penyebut (6) = seluruh bagian, ditulis **di bawah**. Pembilang (1) = bagian diarsir, di **atas**. Maka **[[1/6]]** , bukan [[6/1]].' },
+  { q:'Sebuah pita digambar terbagi **10 bagian sama besar**. Jika bagian yang diwarnai membentuk pecahan [[7/10]], berapa **banyak bagian** yang diwarnai?', type:'input', ans:7, hint:'angka saja',
+    bahas:'Pembilang menunjukkan banyak bagian yang diwarnai. Pada [[7/10]] pembilangnya **7**, jadi **7 bagian** pita diwarnai dari 10 bagian sama besar.' }
+]},
+/* ---------------- T3 : Pecahan dari permasalahan ---------------- */
+{ title:'Pecahan dari Permasalahan', icon:'📖', questions:[
+  { q:'Ibu memotong kue menjadi **8 potong sama besar**. Ayu memakan 3 potong. Pecahan bagian kue yang dimakan Ayu adalah ...', type:'input', exact:'3/8', hint:'misal: 1/4',
+    bahas:'Keseluruhan potong = 8 → penyebut. Yang dimakan = 3 → pembilang. Jadi **[[3/8]]** bagian kue dimakan Ayu.' },
+  { q:'Sebuah roti dibagi menjadi **9 bagian sama besar**. Budi memakan 4 bagian. Bagian roti yang dimakan Budi ditulis ...', type:'input', exact:'4/9', hint:'misal: 1/4',
+    bahas:'Penyebut = 9 (seluruh bagian roti). Pembilang = 4 (yang dimakan). Jadi **[[4/9]]**.' },
+  { q:'Dari 15 kue, Rara memberikan **5 kue** kepada temannya. Pecahan banyak kue yang diberikan terhadap seluruh kue adalah ...', type:'choice',
+    opts:['[[5/15]]','[[5/10]]','[[15/5]]','[[10/15]]'], ci:0,
+    bahas:'Yang diberikan 5 dari seluruh 15 → **[[5/15]]**. Pecahan ini senilai dengan [[1/3]] karena 5÷5=1 dan 15÷5=3.' },
+  { q:'Buku cerita Dina berisi **100 halaman**. Ia sudah membaca **25 halaman**. Pecahan bagian buku yang sudah dibaca, dalam bentuk **paling sederhana**, adalah ...', type:'input', exact:'1/4', hint:'bentuk paling sederhana',
+    bahas:'Bagian yang dibaca = [[25/100]]. Sederhanakan: 25÷25=1 dan 100÷25=4, jadi **[[1/4]]**. Dina sudah membaca seperempat buku.' },
+  { q:'Di kelas 6 ada **10 siswa**, 7 di antaranya perempuan. Pecahan banyak siswa perempuan terhadap seluruh siswa adalah ...', type:'input', exact:'7/10', hint:'misal: 1/4',
+    bahas:'Perempuan 7 orang dari 10 siswa → **[[7/10]]**. Sisanya [[3/10]] adalah laki-laki. Perhatikan: 7 perempuan + 3 laki-laki = 10 (penyebut).' }
+]},
+/* ---------------- T4 : Bilangan bulat → pecahan ---------------- */
+{ title:'Bilangan Bulat menjadi Pecahan', icon:'1️⃣', questions:[
+  { q:'Bilangan 5 dapat ditulis sebagai pecahan dengan penyebut 1, yaitu ...', type:'input', exact:'5/1', hint:'misal: 3/4',
+    bahas:'Setiap bilangan bulat n dapat ditulis **[[n/1]]** karena n ÷ 1 = n. Jadi 5 = **[[5/1]]**.' },
+  { q:'Lengkapi: 6 = [[18/?]]  (isi penyebutnya)', type:'input', ans:3, hint:'angka saja',
+    bahas:'6 = [[18/?]] → cari pembilang ÷ bilangan: 18 ÷ 6 = **3**. Jadi 6 = [[18/3]]. Cek: 18 ÷ 3 = 6 ✓' },
+  { q:'Lengkapi: 4 = [[?/2]]  (isi pembilangnya)', type:'input', ans:8, hint:'angka saja',
+    bahas:'Kalikan bilangan dengan penyebutnya: 4 × 2 = **8**. Jadi 4 = [[8/2]] karena 8 ÷ 2 = 4 ✓' },
+  { q:'Lengkapi: 10 = [[30/?]]  (isi penyebutnya)', type:'input', ans:3, hint:'angka saja',
+    bahas:'30 ÷ 10 = **3**, maka 10 = [[30/3]]. Cek: 30 ÷ 3 = 10 ✓' },
+  { q:'Lengkapi: 7 = [[?/7]]  (isi pembilangnya)', type:'input', ans:49, hint:'angka saja',
+    bahas:'7 × 7 = **49**, jadi 7 = [[49/7]]. Semakin banyak potongan (penyebut), semakin banyak pula bagian yang membentuk satu utuh.' }
+]},
+/* ---------------- T5 : Pecahan senilai ---------------- */
+{ title:'Pecahan Senilai', icon:'⚖️', questions:[
+  { q:'Lengkapi: [[1/2]] = [[3/?]]  (isi penyebutnya)', type:'input', ans:6, hint:'angka saja',
+    bahas:'Dari [[1/2]] ke [[3/?]] : pembilang 1 → 3 dikali 3, maka penyebut juga dikali 3: 2 × 3 = **6**. Jadi [[1/2]] = [[3/6]].' },
+  { q:'Lengkapi: [[2/3]] = [[?/12]]  (isi pembilangnya)', type:'input', ans:8, hint:'angka saja',
+    bahas:'Penyebut 3 → 12 dikali 4, maka pembilang juga dikali 4: 2 × 4 = **8**. Jadi [[2/3]] = [[8/12]].' },
+  { q:'Lengkapi: [[3/5]] = [[9/?]]  (isi penyebutnya)', type:'input', ans:15, hint:'angka saja',
+    bahas:'Pembilang 3 → 9 dikali 3, maka penyebut ikut dikali 3: 5 × 3 = **15**. Jadi [[3/5]] = [[9/15]].' },
+  { q:'Pasangan pecahan yang **senilai** adalah ...', type:'choice',
+    opts:['[[2/5]] dan [[4/10]]','[[1/3]] dan [[2/5]]','[[3/4]] dan [[5/8]]','[[2/7]] dan [[4/5]]'], ci:0,
+    bahas:'Uji kali silang: 2 × 10 = 20 dan 5 × 4 = 20 → **sama**, berarti [[2/5]] = [[4/10]] senilai ✓. Pasangan lain hasil kalinya tidak sama.' },
+  { q:'Apakah [[3/4]] senilai dengan [[9/12]]?', type:'choice', opts:['Senilai','Tidak senilai'], ci:0,
+    bahas:'Kali silang: 3 × 12 = **36** dan 4 × 9 = **36**. Hasilnya sama → **senilai** ✓. Buktikan juga dengan menyederhanakan [[9/12]] : 9÷3 = 3 dan 12÷3 = 4, hasilnya [[3/4]].' }
+]},
+/* ---------------- T6 : Campuran ⇄ biasa ---------------- */
+{ title:'Pecahan Campuran ⇄ Pecahan Biasa', icon:'🍰', questions:[
+  { q:'Ubah [[2 3/4]] menjadi pecahan biasa!', type:'input', exact:'11/4', hint:'misal: 9/4',
+    bahas:'(utuh × penyebut) + pembilang → (2 × 4) + 3 = 11, penyebut tetap 4. Jadi [[2 3/4]] = **[[11/4]]**.' },
+  { q:'Ubah [[17/5]] menjadi pecahan campuran!', type:'input', exact:'3 2/5', hint:'misal: 2 1/3',
+    bahas:'17 ÷ 5 = 3 sisa 2. Hasil bagi 3 menjadi bagian utuh, sisa 2 menjadi pembilang, penyebut tetap 5 → **[[3 2/5]]**.' },
+  { q:'Lengkapi: [[1 2/3]] = [[?/3]]  (isi pembilangnya)', type:'input', ans:5, hint:'angka saja',
+    bahas:'(1 × 3) + 2 = **5**. Jadi [[1 2/3]] = [[5/3]]. Satu utuh = [[3/3]], ditambah [[2/3]] menjadi [[5/3]].' },
+  { q:'Ubah [[23/6]] menjadi pecahan campuran!', type:'input', exact:'3 5/6', hint:'misal: 2 1/3',
+    bahas:'23 ÷ 6 = 3 sisa 5 (karena 6 × 3 = 18, 23 − 18 = 5). Jadi **[[3 5/6]]**.' },
+  { q:'Lengkapi: [[4 1/2]] = [[?/2]]  (isi pembilangnya)', type:'input', ans:9, hint:'angka saja',
+    bahas:'(4 × 2) + 1 = **9**. Jadi [[4 1/2]] = [[9/2]]. Empat utuh = [[8/2]], ditambah [[1/2]] = [[9/2]].' }
+]},
+/* ---------------- T7 : Membandingkan ---------------- */
+{ title:'Membandingkan Pecahan', icon:'🔍', questions:[
+  { q:'Manakah yang **lebih besar**: [[2/3]] atau [[3/5]]?', type:'choice',
+    opts:['[[2/3]]','[[3/5]]','Sama besar','Tidak dapat dibandingkan'], ci:0,
+    bahas:'Samakan penyebut: KPK(3,5) = 15 → [[2/3]] = [[10/15]] dan [[3/5]] = [[9/15]]. Karena 10 > 9, maka **[[2/3]] lebih besar**.' },
+  { q:'Isi tanda perbandingan: [[3/4]]... [[5/8]]', type:'choice', opts:['>','<','=','≈'], ci:0,
+    bahas:'KPK(4,8) = 8 → [[3/4]] = [[6/8]]. Karena 6 > 5, maka [[3/4]] **>** [[5/8]]. Atau kali silang: 3 × 8 = 24 > 4 × 5 = 20 ✓' },
+  { q:'Manakah yang **lebih kecil**: [[5/8]] atau [[7/12]]?', type:'choice',
+    opts:['[[5/8]]','[[7/12]]','Sama besar','Tidak dapat dibandingkan'], ci:1,
+    bahas:'KPK(8,12) = 24 → [[5/8]] = [[15/24]] dan [[7/12]] = [[14/24]]. Karena 14 < 15, maka **[[7/12]] lebih kecil**.' },
+  { q:'Isi tanda perbandingan: [[2/5]]... [[2/7]]', type:'choice', opts:['<','>','=','≈'], ci:1,
+    bahas:'Pembilangnya sama (2). Penyebut lebih kecil → potongan lebih besar → nilainya lebih besar. Maka [[2/5]] **>** [[2/7]] (contoh: 2 potong dari 5 lebih besar daripada 2 potong dari 7).' },
+  { q:'Manakah yang **terbesar** dari [[1/2]], [[3/5]], [[7/10]]?', type:'choice',
+    opts:['[[1/2]]','[[3/5]]','[[7/10]]','Semua sama besar'], ci:2,
+    bahas:'Samakan penyebut KPK(2,5,10) = 10 → [[5/10]], [[6/10]], [[7/10]]. Terbesar **[[7/10]]** karena pembilangnya paling besar.' }
+]},
+/* ---------------- T8 : Mengurutkan ---------------- */
+{ title:'Mengurutkan Pecahan', icon:'📊', questions:[
+  { q:'Urutkan dari yang **terkecil**: [[1/2]], [[1/4]], [[3/4]]', type:'choice',
+    opts:['[[1/4]] < [[1/2]] < [[3/4]]','[[1/2]] < [[1/4]] < [[3/4]]','[[3/4]] < [[1/2]] < [[1/4]]','[[1/4]] < [[3/4]] < [[1/2]]'], ci:0,
+    bahas:'Penyebut sudah sama-sama berhubungan dengan 4: [[1/2]] = [[2/4]]. Bandingkan pembilang: 1 < 2 < 4 → **[[1/4]] < [[1/2]] < [[3/4]]**.' },
+  { q:'Urutkan dari yang **terbesar**: [[2/3]], [[5/6]], [[1/2]]', type:'choice',
+    opts:['[[5/6]] > [[2/3]] > [[1/2]]','[[2/3]] > [[5/6]] > [[1/2]]','[[1/2]] > [[2/3]] > [[5/6]]','[[5/6]] > [[1/2]] > [[2/3]]'], ci:0,
+    bahas:'KPK(3,6,2) = 6 → [[4/6]], [[5/6]], [[3/6]]. Dari terbesar: 5 > 4 > 3 → **[[5/6]] > [[2/3]] > [[1/2]]**.' },
+  { q:'Urutkan dari yang **terkecil**: [[3/4]], [[5/8]], [[1/2]]', type:'choice',
+    opts:['[[1/2]] < [[5/8]] < [[3/4]]','[[5/8]] < [[1/2]] < [[3/4]]','[[1/2]] < [[3/4]] < [[5/8]]','[[3/4]] < [[5/8]] < [[1/2]]'], ci:0,
+    bahas:'KPK(4,8,2) = 8 → [[6/8]], [[5/8]], [[4/8]]. Dari terkecil: 4 < 5 < 6 → **[[1/2]] < [[5/8]] < [[3/4]]**.' },
+  { q:'Urutkan dari yang **terkecil**: [[2/5]], [[1/2]], [[3/10]]', type:'choice',
+    opts:['[[3/10]] < [[2/5]] < [[1/2]]','[[2/5]] < [[3/10]] < [[1/2]]','[[1/2]] < [[2/5]] < [[3/10]]','[[3/10]] < [[1/2]] < [[2/5]]'], ci:0,
+    bahas:'KPK(5,2,10) = 10 → [[4/10]], [[5/10]], [[3/10]]. Dari terkecil: 3 < 4 < 5 → **[[3/10]] < [[2/5]] < [[1/2]]**.' },
+  { q:'Urutkan dari yang **terbesar**: [[7/10]], [[4/5]], [[3/4]]', type:'choice',
+    opts:['[[4/5]] > [[3/4]] > [[7/10]]','[[7/10]] > [[4/5]] > [[3/4]]','[[3/4]] > [[4/5]] > [[7/10]]','[[4/5]] > [[7/10]] > [[3/4]]'], ci:0,
+    bahas:'KPK(10,5,4) = 20 → [[14/20]], [[16/20]], [[15/20]]. Dari terbesar: 16 > 15 > 14 → **[[4/5]] > [[3/4]] > [[7/10]]**.' }
+]}
+];
+
+/* ---------------- Kuis : 20 soal pilihan ganda A-D ---------------- */
+const QUIZ = [
+  { q:'Pada pecahan [[5/9]], pembilangnya adalah ...',
+    opts:['5','9','[[5/9]]','14'], ci:0,
+    bahas:'Pembilang ada **di atas** garis pecahan → **5**. Angka 9 di bawah adalah penyebut.' },
+  { q:'Pada pecahan [[3/7]], penyebutnya adalah ...',
+    opts:['3','7','10','37'], ci:1,
+    bahas:'Penyebut ada **di bawah** garis pecahan → **7**, artinya keseluruhan dibagi 7 bagian sama besar.' },
+  { q:'Sebuah lingkaran dibagi menjadi 6 bagian sama besar dan 1 bagian diarsir. Pecahan bagian yang diarsir adalah ...',
+    opts:['[[6/1]]','[[1/6]]','[[1/5]]','[[5/6]]'], ci:1,
+    bahas:'Penyebut = 6 (seluruh bagian), pembilang = 1 (yang diarsir). Jadi **[[1/6]]** — bukan [[6/1]] karena penyebut harus di bawah.' },
+  { q:'Sebuah batang cokelat dibagi menjadi 10 bagian sama besar dan 7 bagian diarsir. Pecahan bagian yang diarsir adalah ...',
+    opts:['[[10/7]]','[[7/3]]','[[7/10]]','[[3/10]]'], ci:2,
+    bahas:'Diarsir 7 dari 10 bagian sama besar → **[[7/10]]**. Bagian yang belum diarsir [[3/10]].' },
+  { q:'Kue ulang tahun dipotong menjadi 8 potong sama besar. Dodi memakan 2 potong. Pecahan bagian kue yang dimakan Dodi adalah ...',
+    opts:['[[3/8]]','[[2/6]]','[[8/2]]','[[2/8]]'], ci:3,
+    bahas:'Dimakan 2 dari 8 potong → **[[2/8]]**. Pecahan ini senilai dengan [[1/4]] karena 2÷2=1 dan 8÷2=4.' },
+  { q:'Bilangan 8 ditulis sebagai pecahan berpenyebut 1, yaitu ...',
+    opts:['[[8/1]]','[[1/8]]','[[8/8]]','[[1/1]]'], ci:0,
+    bahas:'Setiap bilangan bulat n = [[n/1]] karena n ÷ 1 = n. Jadi 8 = **[[8/1]]**.' },
+  { q:'Lengkapi: 6 = [[18/?]]  (isi penyebutnya)',
+    opts:['2','3','4','6'], ci:1,
+    bahas:'18 ÷ 6 = **3**, jadi 6 = [[18/3]]. Cek: 18 ÷ 3 = 6 ✓' },
+  { q:'Lengkapi: [[1/2]] = [[4/?]]  (isi penyebutnya)',
+    opts:['8','2','4','16'], ci:0,
+    bahas:'Pembilang 1 → 4 dikali 4, maka penyebut 2 juga dikali 4 → 2 × 4 = **8**. Jadi [[1/2]] = [[4/8]].' },
+  { q:'Lengkapi: [[3/4]] = [[?/12]]  (isi pembilangnya)',
+    opts:['6','8','9','12'], ci:2,
+    bahas:'Penyebut 4 → 12 dikali 3, maka pembilang 3 × 3 = **9**. Jadi [[3/4]] = [[9/12]].' },
+  { q:'Pasangan pecahan yang **senilai** adalah ...',
+    opts:['[[2/3]] dan [[4/6]]','[[1/2]] dan [[2/5]]','[[3/4]] dan [[4/7]]','[[2/5]] dan [[4/15]]'], ci:0,
+    bahas:'Kali silang [[2/3]] dan [[4/6]] : 2 × 6 = 12 dan 3 × 4 = 12 → sama → **senilai** ✓. Pasangan lain: 1×5=5 ≠ 2×2=4; 3×7=21 ≠ 4×4=16; 2×15=30 ≠ 5×4=20.' },
+  { q:'Ubah [[2 1/3]] menjadi pecahan biasa!',
+    opts:['[[6/3]]','[[5/3]]','[[7/3]]','[[3/7]]'], ci:2,
+    bahas:'(utuh × penyebut) + pembilang = (2 × 3) + 1 = **7**, penyebut tetap → [[7/3]].' },
+  { q:'Ubah [[13/4]] menjadi pecahan campuran!',
+    opts:['[[2 1/4]]','[[3 1/4]]','[[4 1/3]]','[[3 1/3]]'], ci:1,
+    bahas:'13 ÷ 4 = 3 sisa 1 → bagian utuh 3, sisa 1 di atas penyebut 4 → **[[3 1/4]]**.' },
+  { q:'Lengkapi: [[3 2/5]] = [[?/5]]  (isi pembilangnya)',
+    opts:['[[15/5]]','[[16/5]]','[[17/5]]','[[18/5]]'], ci:2,
+    bahas:'(3 × 5) + 2 = **17** → [[17/5]]. Tiga utuh = [[15/5]], ditambah [[2/5]] = [[17/5]].' },
+  { q:'Isi tanda perbandingan: [[3/5]]... [[2/3]]',
+    opts:['>','<','=','+'], ci:1,
+    bahas:'KPK(5,3) = 15 → [[3/5]] = [[9/15]] dan [[2/3]] = [[10/15]]. Karena 9 < 10 maka **<**.' },
+  { q:'Bilangan yang **terbesar** dari [[2/5]], [[3/5]], [[2/7]] adalah ...',
+    opts:['[[2/5]]','[[3/5]]','[[2/7]]','Semua sama besar'], ci:1,
+    bahas:'[[2/5]] dan [[3/5]] penyebutnya sama → banding pembilang: 3 > 2. [[2/7]] kecil karena potongannya lebih halus. Jadi **[[3/5]]** terbesar.' },
+  { q:'Bilangan yang **terkecil** dari [[3/4]], [[5/8]], [[7/12]] adalah ...',
+    opts:['[[3/4]]','[[5/8]]','[[7/12]]','[[5/4]]'], ci:2,
+    bahas:'KPK(4,8,12) = 24 → [[18/24]], [[15/24]], [[14/24]]. Terkecil **[[7/12]]** (14 paling kecil).' },
+  { q:'Urutan dari **terkecil** ke **terbesar** untuk [[1/2]], [[3/4]], [[2/3]] adalah ...',
+    opts:['[[1/2]] < [[3/4]] < [[2/3]]','[[2/3]] < [[1/2]] < [[3/4]]','[[3/4]] < [[2/3]] < [[1/2]]','[[1/2]] < [[2/3]] < [[3/4]]'], ci:3,
+    bahas:'KPK(2,4,3) = 12 → [[6/12]], [[9/12]], [[8/12]]. Urutan naik: 6 < 8 < 9 → **[[1/2]] < [[2/3]] < [[3/4]]**.' },
+  { q:'Urutan dari **terbesar** ke **terkecil** untuk [[4/5]], [[7/10]], [[2/3]] adalah ...',
+    opts:['[[4/5]] > [[2/3]] > [[7/10]]','[[7/10]] > [[4/5]] > [[2/3]]','[[4/5]] > [[7/10]] > [[2/3]]','[[2/3]] > [[7/10]] > [[4/5]]'], ci:2,
+    bahas:'KPK(5,10,3) = 30 → [[24/30]], [[21/30]], [[20/30]]. Urutan turun: 24 > 21 > 20 → **[[4/5]] > [[7/10]] > [[2/3]]**.' },
+  { q:'Lengkapi: 5 = [[?/5]]  (isi pembilangnya)',
+    opts:['1','5','10','25'], ci:3,
+    bahas:'5 × 5 = **25** → 5 = [[25/5]]. Lima utuh, masing-masing terdiri dari 5 sepersatu.' },
+  { q:'Pecahan yang senilai dengan [[5/10]] adalah ...',
+    opts:['[[2/5]]','[[1/2]]','[[5/2]]','[[10/5]]'], ci:1,
+    bahas:'Sederhanakan [[5/10]] : 5÷5 = 1 dan 10÷5 = 2 → **[[1/2]]**. Kali silang juga cocok: 5 × 2 = 10 = 10 × 1 ✓' }
+];
+/* ============================================================
+   P05-ENGINE — QuickChoice + Mesin Latihan (8×5 soal) + Materi 1-4
+   ============================================================ */
+
+const STEP = {}; /* handler stepper: STEP[id](val) */
+
+/* ---------- komponen pilihan cepat (materi) ---------- */
+function quickChoice(container, cfg){
+  if(!container) return;
+  container.innerHTML = `
+    <p class="exq">${rich(cfg.q)}</p>
+    <div class="chiprow">${cfg.opts.map((o,i)=>`<button class="chip qc-opt" data-i="${i}">${rich(o)}</button>`).join('')}</div>
+    <div class="exctl">
+      <button class="btn primary qc-check">✅ Cek Jawaban</button>
+      <button class="btn qc-bahas">💡 Pembahasan</button>
+      <span class="verdict qc-verdict"></span>
+    </div>
+    <div class="bahas hide qc-bbox">${rich(cfg.bahas||'')}</div>`;
+  let sel = null, done = false;
+  const chips = $$('.qc-opt', container);
+  chips.forEach(ch => ch.addEventListener('click', ()=>{
+    if(done) return;
+    FX.click(); sel = +ch.dataset.i;
+    chips.forEach(c=>c.classList.remove('sel')); ch.classList.add('sel');
+  }));
+  $('.qc-check', container).addEventListener('click', ()=>{
+    if(done) return;
+    const v = $('.qc-verdict', container);
+    if(sel===null){ v.className='verdict qc-verdict show no'; v.textContent='Pilih salah satu opsi dulu ya!'; FX.no(); return; }
+    done = true;
+    chips.forEach(c=>c.disabled = true);
+    if(sel===cfg.ci){
+      chips[sel].classList.add('ok');
+      v.className='verdict qc-verdict show good'; v.textContent='🎉 Benar! Kerja bagus!';
+      FX.ok();
+    }else{
+      chips[sel].classList.add('bad'); chips[cfg.ci].classList.add('ok');
+      v.className='verdict qc-verdict show no'; v.textContent='😅 Belum tepat — baca pembahasannya ya!';
+      FX.no();
+    }
+    $('.qc-bbox', container).classList.remove('hide');
+  });
+  $('.qc-bahas', container).addEventListener('click', ()=>{
+    FX.click(); $('.qc-bbox', container).classList.toggle('hide');
+  });
+}
+
+/* ---------- mesin latihan ---------- */
+function updateScore(ti){
+  const st = S.exState[ti] || [];
+  const n = st.filter(s=>s.correct===true).length;
+  const badge = $('#latScore'+(ti+1));
+  if(badge) badge.textContent = `${n} / 5 benar`;
+  if(n===5 && !S.exState[ti]._cheered){
+    S.exState[ti]._cheered = true;
+    FX.fanfare(); confetti(36);
+    toast(`🎉 Luar biasa! Latihan "${TOPICS[ti].title}" tuntas 5/5!`);
+  }
+}
+function refreshTab(ti, qi){
+  const box = $('#ex'+(ti+1)); if(!box) return;
+  const st = S.exState[ti][qi];
+  const tb = $(`.extab[data-q="${qi}"]`, box);
+  if(tb){
+    tb.classList.toggle('done-ok', st.correct===true);
+    tb.classList.toggle('done-bad', st.correct===false);
+    tb.innerHTML = `Soal ${qi+1} ${st.correct===true?'✓':(st.correct===false?'✗':'')}`;
+  }
+}
+function renderExQuestion(body, ti, qi, Q){
+  const no = `**Soal ${qi+1} / 5.** `;
+  if(Q.type === 'input'){
+    body.innerHTML = `
+      <p class="exq">${rich(no+Q.q)}</p>
+      <div class="flex">
+        <input class="f-in ex-in" style="width:min(230px,70vw)" placeholder="${esc(Q.hint||'misal: 3/4')}" autocomplete="off" inputmode="text">
+        <button class="btn primary ex-check">✅ Cek Jawaban</button>
+        <button class="btn ex-bahas">💡 Pembahasan</button>
+        <span class="verdict ex-verdict"></span>
+      </div>
+      <div class="bahas hide ex-bbox">${rich(Q.bahas)}</div>`;
+    const inp = $('.ex-in', body), btn = $('.ex-check', body), v = $('.ex-verdict', body);
+    const doCheck = ()=>{
+      const raw = inp.value.trim();
+      if(!raw){ v.className='verdict ex-verdict show no'; v.textContent='Ketik jawabanmu dulu ya!'; FX.no(); return; }
+      const ok = checkInput(raw, Q.ans, Q.exact);
+      S.exState[ti][qi].attempts++;
+      if(ok){
+        S.exState[ti][qi].correct = true;
+        inp.disabled = true; btn.disabled = true;
+        v.className='verdict ex-verdict show good'; v.textContent='🎉 Benar! Kerja bagus!';
+        FX.ok();
+      }else{
+        S.exState[ti][qi].correct = false;
+        v.className='verdict ex-verdict show no'; v.textContent='😅 Belum tepat — coba lagi atau buka pembahasan!';
+        FX.no();
+      }
+      updateScore(ti); refreshTab(ti, qi);
+    };
+    btn.addEventListener('click', doCheck);
+    inp.addEventListener('keydown', e=>{ if(e.key==='Enter') doCheck(); });
+    $('.ex-bahas', body).addEventListener('click', ()=>{ FX.click(); $('.ex-bbox', body).classList.toggle('hide'); });
+  } else {
+    body.innerHTML = `
+      <p class="exq">${rich(no+Q.q)}</p>
+      <div class="chiprow">${Q.opts.map((o,i)=>`<button class="chip ex-opt" data-i="${i}">${String.fromCharCode(65+i)}. ${rich(o)}</button>`).join('')}</div>
+      <div class="exctl">
+        <button class="btn primary ex-check">✅ Cek Jawaban</button>
+        <button class="btn ex-bahas">💡 Pembahasan</button>
+        <span class="verdict ex-verdict"></span>
+      </div>
+      <div class="bahas hide ex-bbox">${rich(Q.bahas)}</div>`;
+    let sel = null, done = false;
+    const chips = $$('.ex-opt', body), v = $('.ex-verdict', body);
+    chips.forEach(ch=>ch.addEventListener('click', ()=>{
+      if(done) return;
+      FX.click(); sel = +ch.dataset.i;
+      chips.forEach(c=>c.classList.remove('sel')); ch.classList.add('sel');
+    }));
+    $('.ex-check', body).addEventListener('click', ()=>{
+      if(done) return;
+      if(sel===null){ v.className='verdict ex-verdict show no'; v.textContent='Pilih salah satu opsi dulu ya!'; FX.no(); return; }
+      done = true;
+      chips.forEach(c=>c.disabled=true);
+      S.exState[ti][qi].attempts++;
+      if(sel===Q.ci){
+        S.exState[ti][qi].correct = true;
+        chips[sel].classList.add('ok');
+        v.className='verdict ex-verdict show good'; v.textContent='🎉 Benar! Kerja bagus!';
+        FX.ok();
+      }else{
+        S.exState[ti][qi].correct = false;
+        chips[sel].classList.add('bad'); chips[Q.ci].classList.add('ok');
+        v.className='verdict ex-verdict show no'; v.textContent='😅 Belum tepat — baca pembahasannya ya!';
+        FX.no();
+      }
+      updateScore(ti); refreshTab(ti, qi);
+      $('.ex-bbox', body).classList.remove('hide');
+    });
+    $('.ex-bahas', body).addEventListener('click', ()=>{ FX.click(); $('.ex-bbox', body).classList.toggle('hide'); });
+  }
+}
+function buildExercises(){
+  EX.forEach((topic, ti)=>{
+    const box = $('#ex'+(ti+1)); if(!box) return;
+    S.exState[ti] = topic.questions.map(()=>({correct:null, attempts:0}));
+    let cur = 0;
+    const render = ()=>{
+      box.innerHTML = `
+        <div class="extabs">${topic.questions.map((_,qi)=>`
+          <button class="extab" data-q="${qi}">Soal ${qi+1}</button>`).join('')}
+        </div>
+        <div class="exbody"></div>`;
+      renderExQuestion($('.exbody', box), ti, cur, topic.questions[cur]);
+      $$('.extab', box).forEach(tb=>tb.addEventListener('click', ()=>{
+        FX.click(); cur = +tb.dataset.q; render();
+      }));
+    };
+    render();
+    box._rerender = ()=>{ render(); };
+  });
+}
+
+/* ---------- MATERI 1 : Lab pembilang-penyebut ---------- */
+STEP.m1p = v=>{
+  const den = parseInt($('#m1d').textContent,10);
+  if(v>den){ $('#m1p').textContent = den; renderM1(); }
+  else renderM1();
+};
+STEP.m1d = v=>{ renderM1(); };
+function renderM1(){
+  const p = parseInt($('#m1p').textContent,10), d = parseInt($('#m1d').textContent,10);
+  $('#m1fig').innerHTML = pieSVG(p, d, 190) + barSVG(p, d, 260, 84);
+  $('#m1frac').innerHTML = `<span class="frac xl"><span class="fn" style="color:var(--pink)">${p}</span><span class="fd" style="color:var(--blue)">${d}</span></span>`;
+  const kata = p===0 ? 'belum ada bagian yang diambil' : (p===d ? 'seluruh bagian terambil (1 utuh!)' : `${p} bagian diambil`);
+  $('#m1sent').innerHTML = `Lingkaran &amp; batang dibagi <b style="color:var(--blue)">${d}</b> bagian sama besar → <b style="color:var(--blue)">penyebut = ${d}</b>. Yang diarsir <b style="color:var(--pink)">${p}</b> bagian → <b style="color:var(--pink)">pembilang = ${p}</b>. Jadi terbaca: <b>"${p===1?'satu':p} per ${d}"</b> — ${kata}.`;
+}
+
+/* ---------- MATERI 2 : Gambar interaktif ---------- */
+let M2 = { mode:'pie', den:4 };
+function setM2NumLim(){ const sp=$('#m2num'); if(sp) sp.dataset.lim = '0,'+M2.den; }
+STEP.m2num = ()=>renderM2();
+function renderM2(){
+  const n = parseInt($('#m2num').textContent,10);
+  const showNum = $('#m2lbl').checked;
+  const fig = M2.mode==='pie'
+    ? pieSVG(n, M2.den, 200, {numbers:showNum})
+    : barSVG(n, M2.den, 340, 96, {numbers:showNum});
+  $('#m2fig').innerHTML = `<div class="figbox">${fig}</div>`;
+  $('#m2frac').innerHTML = fracHTML(n+'/'+M2.den,'xl');
+  $('#m2sent').innerHTML = `Gambar terbagi <b>${M2.den}</b> bagian sama besar → <b style="color:var(--blue)">penyebut = ${M2.den}</b>;
+    yang diarsir <b>${n}</b> bagian → <b style="color:var(--pink)">pembilang = ${n}</b>. Pecahannya <b>${n}/${M2.den}</b>${(function(){const [a,b]=simp(n,M2.den);return (a!==n&&b>0)?` dan bentuk paling sederhananya <b>${a}/${b}</b>`:'';})()}.`;
+}
+function initM2(){
+  $$('#m2mode .chip').forEach(ch=>ch.addEventListener('click', ()=>{
+    FX.click();
+    $$('#m2mode .chip').forEach(c=>c.classList.remove('sel')); ch.classList.add('sel');
+    M2.mode = ch.dataset.mode; renderM2();
+  }));
+  $$('#m2den .chip').forEach(ch=>ch.addEventListener('click', ()=>{
+    FX.click();
+    $$('#m2den .chip').forEach(c=>c.classList.remove('sel')); ch.classList.add('sel');
+    M2.den = +ch.dataset.den;
+    setM2NumLim();
+    const sp = $('#m2num');
+    if(parseInt(sp.textContent,10) > M2.den) sp.textContent = M2.den;
+    renderM2();
+  }));
+  $('#m2lbl').addEventListener('change', renderM2);
+  $('#m2btnTebak').addEventListener('click', makeTebak);
+  setM2NumLim(); renderM2();
+}
+function makeTebak(){
+  FX.pop();
+  const dens = [2,3,4,5,6,8,10,12];
+  const den = dens[Math.floor(Math.random()*dens.length)];
+  const num = 1 + Math.floor(Math.random()*den);
+  const opts = new Set([`${num}/${den}`]);
+  const cand = [`${Math.min(den,num+1)}/${den}`, `${den}/${num}`, `${num}/${Math.max(2,den-1)}`,
+                `${Math.max(1,num-1)}/${den}`, `${num+1}/${den+1}`, `${den}/${den}`, `1/${den}`];
+  cand.forEach(c=>{ if(opts.size<4 && c!==`${num}/${den}` && parseFrac(c)!==null) opts.add(c); });
+  const arr = Array.from(opts);
+  const correct = `${num}/${den}`;
+  arr.sort(()=>Math.random()-0.5);
+  quickChoice($('#m2quiz'), {
+    q:`Perhatikan gambar! Lingkaran/batang terbagi **${den}** bagian sama besar dan **${num}** bagian diarsir. Pecahan yang tepat adalah ...`,
+    opts: arr.map(o=>'[['+o+']]'), ci: arr.indexOf(correct),
+    bahas:`Seluruh bagian = **${den}** → penyebut. Diarsir **${num}** → pembilang. Jadi **[[${correct}]]**.`
+  });
+  $('#m2quiz').insertAdjacentHTML('afterbegin',
+    `<div class="figwrap mb">${M2.mode==='pie'?pieSVG(num,den,150,{numbers:true}):barSVG(num,den,280,80,{numbers:true})}</div>`);
+}
+
+/* ---------- MATERI 3 : Teka-teki cerita ---------- */
+const STORIES = [
+  { icon:'🍕', story:'Bu Guru memotong <b>1 pizza</b> menjadi <b>8 potong sama besar</b>. Rara makan <b>3 potong</b>. Bagaimana menuliskan pecahan bagian pizza yang dimakan Rara?',
+    steps:[
+      { q:'Langkah 1 — Berapa banyak **seluruh potongan** (penyebut)?', opts:['3','8','11'], ci:1,
+        why:'Pizza utuh dibagi 8 potong sama besar, jadi penyebut = 8.' },
+      { q:'Langkah 2 — Berapa potong yang **dimakan Rara** (pembilang)?', opts:['3','8','5'], ci:0,
+        why:'Rara makan 3 potong → pembilang = 3.' },
+      { q:'Langkah 3 — Jadi, pecahannya ...', opts:['[[8/3]]','[[5/8]]','[[3/8]]'], ci:2,
+        why:'Pembilang di atas (3), penyebut di bawah (8) → [[3/8]]. Dibaca "tiga per delapan".' }
+    ]},
+  { icon:'🍫', story:'Sebatang <b>cokelat</b> dibagi menjadi <b>6 bagian sama besar</b>. Beni diberi <b>2 bagian</b>. Tuliskan pecahan bagian cokelat Beni!',
+    steps:[
+      { q:'Langkah 1 — Berapa banyak **seluruh bagian** (penyebut)?', opts:['2','6','4'], ci:1,
+        why:'Cokelat dibagi 6 bagian sama besar → penyebut = 6.' },
+      { q:'Langkah 2 — Berapa bagian yang **diterima Beni** (pembilang)?', opts:['6','1','2'], ci:2,
+        why:'Beni menerima 2 bagian → pembilang = 2.' },
+      { q:'Langkah 3 — Jadi, pecahannya ...', opts:['[[6/2]]','[[2/6]]','[[4/6]]'], ci:1,
+        why:'2 dari 6 → [[2/6]]. Pecahan ini senilai dengan [[1/3]] (2÷2=1, 6÷2=3).' }
+    ]},
+  { icon:'🎂', story:'Sebuah <b>kue tar</b> dipotong menjadi <b>4 bagian sama besar</b> untuk dijual. Terjual <b>3 bagian</b>. Tuliskan pecahan kue yang sudah terjual!',
+    steps:[
+      { q:'Langkah 1 — Berapa banyak **seluruh potongan** (penyebut)?', opts:['3','4','7'], ci:1,
+        why:'Kue dipotong 4 bagian sama besar → penyebut = 4.' },
+      { q:'Langkah 2 — Berapa bagian yang **terjual** (pembilang)?', opts:['4','3','1'], ci:1,
+        why:'Terjual 3 bagian → pembilang = 3.' },
+      { q:'Langkah 3 — Jadi, pecahannya ...', opts:['[[3/4]]','[[4/3]]','[[1/4]]'], ci:0,
+        why:'3 dari 4 → [[3/4]]. Sisa kue yang belum terjual [[1/4]].' }
+    ]}
+];
+let M3 = { idx:0, prog:[false,false,false] };
+function initM3(){
+  $('#m3next').addEventListener('click', ()=>{
+    FX.click();
+    M3.idx = (M3.idx+1)%STORIES.length; M3.prog = [false,false,false];
+    renderM3();
+  });
+  renderM3();
+}
+function renderM3(){
+  const st = STORIES[M3.idx];
+  const box = $('#m3box');
+  box.innerHTML = `
+    <div class="card hl mb"><p><span style="font-size:26px">${st.icon}</span> &nbsp;${st.story}</p></div>
+    <div class="extabs">${st.steps.map((_,i)=>`<span class="extab ${M3.prog[i]?'done-ok':''}">Langkah ${i+1} ${M3.prog[i]?'✓':''}</span>`).join('')}</div>
+    <div class="grid3" style="gap:14px">${st.steps.map((sp,i)=>`
+      <div class="card" id="m3step${i}">
+        <p class="small mb">${rich(sp.q)}</p>
+        <div class="chiprow">${sp.opts.map((o,j)=>`<button class="chip m3opt" data-s="${i}" data-o="${j}">${rich(o)}</button>`).join('')}</div>
+        <p class="small dim mt m3why hide">${rich(sp.why)}</p>
+      </div>`).join('')}
+    </div>
+    <div class="center mt"><span class="bigverdict" id="m3done"></span></div>`;
+  $$('.m3opt', box).forEach(ch=>ch.addEventListener('click', ()=>{
+    const si = +ch.dataset.s, oi = +ch.dataset.o;
+    const card = $('#m3step'+si);
+    if(M3.prog[si]) return;
+    if(oi === st.steps[si].ci){
+      M3.prog[si] = true; FX.ok();
+      ch.classList.add('ok');
+      $$('.m3opt', card).forEach(c=>c.disabled=true);
+      $('.m3why', card).classList.remove('hide');
+      $$('.extab', box)[si].classList.add('done-ok');
+      $$('.extab', box)[si].innerHTML = `Langkah ${si+1} ✓`;
+      if(M3.prog.every(Boolean)){
+        const d = $('#m3done');
+        d.className='bigverdict show good'; d.textContent='🎉 Teka-teki terpecahkan! Kamu berhasil membentuk pecahan dari cerita!';
+        FX.fanfare();
+      }
+    }else{
+      FX.no(); ch.classList.add('bad');
+      setTimeout(()=>ch.classList.remove('bad'), 500);
+    }
+  }));
+}
+
+/* ---------- MATERI 4 : Lab bilangan bulat ---------- */
+STEP.m4n = ()=>renderM4();
+STEP.m4k = ()=>renderM4();
+function renderM4(){
+  const n = parseInt($('#m4n').textContent,10), k = parseInt($('#m4k').textContent,10);
+  const chain = [];
+  for(let i=1;i<=k;i++) chain.push(`<span class="eqbox">${fracHTML((n*i)+'/'+i,'m')}</span>`);
+  $('#m4chain').innerHTML = `<span style="font-size:1.4em">${n}</span> <span>=</span> ${chain.join('<span>=</span>')}`;
+  const bars = [];
+  const show = Math.min(n,3);
+  for(let i=0;i<show;i++) bars.push(`<div style="width:min(300px,86vw)">${barSVG(k,k,300,58)}</div>`);
+  if(n>3) bars.push(`<span class="small dim">+ ${n-3} batang lagi…</span>`);
+  $('#m4bars').innerHTML = bars.join('');
+  $('#m4sent').innerHTML = `<b>${n}</b> buah utuh, masing-masing dipotong <b>${k}</b> bagian sama besar → seluruhnya <b>${n} × ${k} = ${n*k}</b> bagian.
+    Jadi ${n} = <b>${fracHTML((n*k)+'/'+k,'m')}</b> karena ${n*k} ÷ ${k} = ${n} ✓`;
+}
+/* ============================================================
+   P06-QUIZ — Kuis 20 soal: setup, timer, jawaban siswa,
+   simpan, konfirmasi & pembahasan, hasil lengkap
+   ============================================================ */
+const LETTERS = ['A','B','C','D'];
+let Q = null;
+
+function quizNames(){ return S.names.slice(0, S.nStudents).map((n,i)=> (n && n.trim()) || ('Siswa '+(i+1))); }
+
+/* ---------- setup ---------- */
+function fillQuizSetup(){
+  const list = $('#qNamesList');
+  if(list) list.textContent = quizNames().join('  ·  ');
+}
+function startQuiz(){
+  const m = Math.max(1, Math.min(60, parseInt($('#qMin').value,10) || 10));
+  const s = Math.max(0, Math.min(59, parseInt($('#qSec').value,10) || 0));
+  const names = quizNames();
+  Q = {
+    students: names,
+    answers: Array.from({length:QUIZ.length}, ()=>Array(names.length).fill(null)),
+    saved: Array(QUIZ.length).fill(false),
+    cur: 0, total: m*60+s, left: m*60+s,
+    paused:false, locked:false, timerId:null, reason:null
+  };
+  S.quiz = Q;
+  $('#qSetup').classList.add('hide');
+  $('#qRun').classList.remove('hide');
+  renderQ(); startTimer();
+  FX.fanfare();
+  toast(`🏁 Kuis dimulai! Waktu: ${m} menit ${s} detik`);
+}
+
+/* ---------- timer ---------- */
+function startTimer(){
+  if(Q.timerId) clearInterval(Q.timerId);
+  Q.timerId = setInterval(tickTimer, 1000);
+  drawTimer();
+}
+function tickTimer(){
+  if(!Q || Q.paused || Q.locked) return;
+  Q.left--;
+  if(Q.left <= 10 && Q.left > 0) FX.tick();
+  if(Q.left <= 0){ drawTimer(); timeUp(); return; }
+  drawTimer();
+}
+function drawTimer(){
+  if(!Q) return;
+  const t = Math.max(0, Q.left);
+  const mm = String(Math.floor(t/60)).padStart(2,'0');
+  const ss = String(t%60).padStart(2,'0');
+  $('#qTnum').textContent = `${mm}:${ss}`;
+  const wrap = $('#qTimerWrap');
+  wrap.classList.toggle('hurry', !Q.paused && t<=60 && t>0);
+  $('#qIcon').textContent = Q.paused ? '⏸️' : (t<=60 && t>0 ? '🚨' : '⏱️');
+  $('#qTimerState').textContent = Q.paused ? 'DIJEDA — klik lanjut' : 'waktu tersisa';
+  const C = 201;
+  $('#qRing').style.strokeDashoffset = (C * Math.max(0, 1 - t/Q.total)).toFixed(1);
+  $('#qRing').style.stroke = (t<=60 && !Q.paused) ? '#f87171' : (Q.paused ? '#fbbf24' : '#a78bfa');
+}
+function add15(){
+  if(!Q || Q.locked) return;
+  Q.left += 15; FX.pop(); toast('➕ Waktu ditambah 15 detik!');
+  drawTimer();
+}
+function togglePause(){
+  if(!Q || Q.locked) return;
+  Q.paused = !Q.paused;
+  $('#qPause').textContent = Q.paused ? '▶️ Lanjut' : '⏸️ Jeda';
+  FX.click(); drawTimer();
+}
+function timeUp(){
+  if(!Q || Q.locked) return;
+  Q.locked = true; Q.reason = 'Waktu habis ⏰';
+  clearInterval(Q.timerId);
+  FX.no();
+  confirmBox('⏰ Waktu Habis!',
+    'Waktu pengerjaan kuis sudah habis. Jawaban yang sudah disimpan (dan yang sempat dipilih) akan dikonfirmasi dan dibahas sekarang.',
+    'Lihat Pembahasan', ()=>{ showBahas(); });
+  renderQ();
+}
+
+/* ---------- pengerjaan ---------- */
+function renderQ(){
+  if(!Q) return;
+  const i = Q.cur, q = QUIZ[i];
+  $('#qQnum').textContent = `Soal ${i+1}`;
+  $('#qProgress').textContent = `Soal ${i+1} / ${QUIZ.length}`;
+  const savedN = Q.saved.filter(Boolean).length;
+  $('#qBar').style.width = (savedN/QUIZ.length*100)+'%';
+  $('#qSavedInfo').textContent = Q.saved[i] ? '✔ tersimpan' : '⭕ belum disimpan';
+  $('#qPrev').disabled = i===0 || Q.locked;
+  $('#qNext').disabled = i===QUIZ.length-1 || Q.locked;
+  $('#qQtext').innerHTML = rich(q.q);
+  $('#qOpts').innerHTML = q.opts.map((o,k)=>`
+    <div class="qopt ${Q.saved[i] && k===q.ci ? 'correct':''}"><span class="abc">${LETTERS[k]}</span><span>${rich(o)}</span></div>`).join('');
+  const allAnswered = Q.students.every((_,si)=>Q.answers[i][si]!==null);
+  $('#qHint').textContent = Q.locked ? '— kuis telah diakhiri —'
+    : (Q.saved[i] ? 'Sudah disimpan ✔' : (allAnswered && Q.students.length>0 ? '✨ Semua siswa sudah memilih — klik Simpan!' : ''));
+  $('#qStu').innerHTML = Q.students.map((nm,si)=>`
+    <div class="stucard">
+      <div class="nm">🎓 ${esc(nm)} ${Q.answers[i][si]!==null?`<span class="badge v">memilih ${Q.answers[i][si]}</span>`:'<span class="badge y">belum jawab</span>'}</div>
+      <div class="abcd">${LETTERS.map(L=>`
+        <button class="abcbtn ${Q.answers[i][si]===L?'sel':''}" data-si="${si}" data-l="${L}" ${Q.saved[i]||Q.locked?'disabled':''}>${L}</button>`).join('')}
+        <button class="abcbtn clr" data-si="${si}" data-l="" ${Q.saved[i]||Q.locked?'disabled':''}>✕ kosongkan</button>
+      </div>
+    </div>`).join('');
+  $$('#qStu .abcbtn[data-l]').forEach(b=>b.addEventListener('click', ()=>{
+    if(Q.saved[i] || Q.locked) return;
+    const si = +b.dataset.si, L = b.dataset.l;
+    Q.answers[i][si] = L || null;
+    FX.click();
+    renderQ();
+  }));
+  $('#qSave').disabled = Q.saved[i] || Q.locked;
+  $('#qEnd').disabled = false;
+}
+function saveCurrent(){
+  if(!Q || Q.locked || Q.saved[Q.cur]) return;
+  Q.saved[Q.cur] = true;
+  FX.pop();
+  const nNull = Q.students.filter((_,si)=>Q.answers[Q.cur][si]===null).length;
+  if(nNull>0) toast(`💾 Tersimpan! (${nNull} siswa belum memilih di soal ini)`);
+  else toast('💾 Tersimpan! Semua siswa sudah menjawab soal ini.');
+  if(Q.cur < QUIZ.length-1){
+    Q.cur++; renderQ();
+  }else{
+    renderQ();
+    if(Q.students.every((_,si)=>Q.answers.every(a=>a[si]!==null))){
+      confirmBox('🎉 Semua Siswa Sudah Menjawab!',
+        'Semua soal sudah disimpan dan setiap siswa telah menjawab semua pertanyaan. Lanjut ke konfirmasi jawaban & pembahasan?',
+        'Lihat Pembahasan', ()=>{ showBahas(); });
+    }else{
+      confirmBox('✅ Semua Soal Tersimpan!',
+        'Semua 20 soal sudah disimpan, namun masih ada siswa yang belum menjawab semua soal. Klik <b>Akhiri Kuis</b> untuk membahas sekarang, atau tunggu waktu habis.',
+        'Akhiri Kuis Sekarang', ()=>{ showBahas(); });
+    }
+  }
+}
+function checkLiveCompletion(){
+  if(!Q || Q.locked) return;
+  if(Q.students.every((_,si)=>Q.answers.every(a=>a[si]!==null))){
+    Q.locked = true; Q.reason = 'Semua siswa selesai menjawab 🎉';
+    clearInterval(Q.timerId);
+    FX.fanfare();
+    confirmBox('🎉 Semua Siswa Sudah Menjawab!',
+      'Kerja cepat! Semua siswa telah menjawab seluruh 20 soal. Lanjut ke konfirmasi jawaban & pembahasan?',
+      'Lihat Pembahasan', ()=>{ showBahas(); });
+  }
+}
+function endQuizManual(){
+  if(!Q || Q.locked){ showBahas(); return; }
+  confirmBox('🏁 Akhiri Kuis?',
+    'Kuis akan diakhiri sekarang. Soal yang belum disimpan tetap dinilai berdasarkan pilihan yang sudah tercatat (jika ada). Lanjut ke pembahasan?',
+    'Ya, Akhiri & Bahas', ()=>{ showBahas(); });
+}
+
+/* ---------- pembahasan ---------- */
+function showBahas(){
+  if(!Q){ toast('Kuis belum dimulai — atur dulu di panel kuis.'); return; }
+  Q.locked = true;
+  if(!Q.reason) Q.reason = 'Diakhiri oleh tutor 🏁';
+  if(Q.timerId) clearInterval(Q.timerId);
+  renderBahas();
+  goSlide('s-bahas');
+}
+function renderBahas(){
+  if(!Q) return;
+  const n = Q.students.length;
+  const filled = Q.answers.flat().filter(a=>a!==null).length;
+  const totalCell = QUIZ.length*n;
+  $('#bStatus').textContent = `alasan: ${Q.reason}`;
+  $('#bIntro').innerHTML = `Kuis diakhiri karena <b>${esc(Q.reason)}</b>. Berikut konfirmasi jawaban semua siswa dan pembahasan tiap soal —
+    pilihan hijau adalah kunci jawaban, dan chip nama menunjukkan jawaban tiap siswa.`;
+  $('#bSummary').innerHTML = `
+    <div class="card-h"><span class="icon">🔑</span><h3 class="ct">Kunci Jawaban Cepat</h3>
+      <span class="small dim" style="margin-left:auto">terjawab ${filled} dari ${totalCell} jawaban siswa</span></div>
+    <div class="lcmrow">${QUIZ.map((q,i)=>`<span class="lcmcell" style="color:var(--ok)">Soal ${i+1}: <b>${LETTERS[q.ci]}</b></span>`).join('')}</div>`;
+  $('#bList').innerHTML = QUIZ.map((q,i)=>{
+    const picked = Q.students.map((nm,si)=>{
+      const a = Q.answers[i][si];
+      const cls = a===null ? 'em' : (a===LETTERS[q.ci] ? 'ok' : 'no');
+      const label = a===null ? 'tidak menjawab' : `memilih ${a}`;
+      return `<span class="pk ${cls}">${esc(nm)} — ${label}</span>`;
+    }).join('');
+    return `<div class="card qrev">
+      <div class="qline"><b>Soal ${i+1}.</b> ${rich(q.q)}</div>
+      <div class="grid2" style="gap:8px">${q.opts.map((o,k)=>`
+        <div class="qopt ${k===q.ci?'correct':''}"><span class="abc">${LETTERS[k]}</span><span>${rich(o)}</span></div>`).join('')}</div>
+      <div class="picked">${picked}</div>
+      <div class="bahas">💡 ${rich(q.bahas)}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ---------- hasil ---------- */
+function gradeOf(nilai){
+  if(nilai>=90) return ['Luar Biasa','🌟'];
+  if(nilai>=75) return ['Hebat','🏆'];
+  if(nilai>=60) return ['Bagus','👍'];
+  if(nilai>=40) return ['Terus Berlatih','💪'];
+  return ['Ayo Semangat!','🚀'];
+}
+function renderHasil(){
+  if(!Q){
+    $('#hCards').innerHTML = '<div class="card" style="grid-column:1/-1"><p class="dim">Kuis belum dilakukan. Buka slide <b>Kuis</b> dan mulai dulu ya! 😊</p></div>';
+    $('#hStats').innerHTML = ''; $('#hTable').innerHTML = '<p class="dim small" style="padding:14px">Belum ada data kuis.</p>';
+    return;
+  }
+  const n = Q.students.length;
+  const res = Q.students.map((nm,si)=>{
+    let benar=0, salah=0, kosong=0;
+    QUIZ.forEach((q,i)=>{
+      const a = Q.answers[i][si];
+      if(a===null) kosong++;
+      else if(a===LETTERS[q.ci]) benar++;
+      else salah++;
+    });
+    return { nm, benar, salah, kosong, nilai: Math.round(benar/QUIZ.length*100) };
+  });
+  $('#hDate').textContent = new Date().toLocaleDateString('id-ID',{weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  const sorted = [...res].sort((a,b)=>b.nilai-a.nilai);
+  const medals = {'0':'🥇','1':'🥈','2':'🥉'};
+  $('#hCards').innerHTML = sorted.map((r)=>{
+    const rank = sorted.findIndex(x=>x.nilai===r.nilai && x.nm===r.nm);
+    const [g,e] = gradeOf(r.nilai);
+    const medal = rank<3 ? (medals[String(rank)]+' ') : '';
+    const hue = r.nilai>=75 ? 'var(--ok)' : r.nilai>=40 ? 'var(--warn)' : 'var(--bad)';
+    return `<div class="card center">
+      <p style="font-size:34px">${medal||'🎓'}</p>
+      <h3 class="ct">${esc(r.nm)}</h3>
+      <p style="font-family:var(--disp);font-size:clamp(30px,5vw,44px);font-weight:800;color:${hue}">${r.nilai}</p>
+      <p class="small dim mb">dari 100 · ${r.benar} benar · ${r.salah} salah · ${r.kosong} kosong</p>
+      <span class="badge g">${e} ${g}</span>
+    </div>`;
+  }).join('');
+  const avg = Math.round(res.reduce((s,r)=>s+r.nilai,0)/n);
+  const perQ = QUIZ.map((_,i)=> Q.students.filter((_,si)=>Q.answers[i][si]===LETTERS[QUIZ[i].ci]).length);
+  const minQ = Math.min(...perQ), maxQ = Math.max(...perQ);
+  const hard = perQ.map((c,i)=>[c,i]).filter(x=>x[0]===minQ).map(x=>'Soal '+(x[1]+1));
+  const easy = perQ.map((c,i)=>[c,i]).filter(x=>x[0]===maxQ).map(x=>'Soal '+(x[1]+1));
+  const totalKosong = res.reduce((s,r)=>s+r.kosong,0);
+  $('#hStats').innerHTML = `
+    <div class="card-h"><span class="icon">📊</span><h3 class="ct">Statistik Kelas</h3></div>
+    <div class="grid3" style="gap:12px">
+      <div class="card hl center"><p class="small dim">Rata-rata nilai</p><p style="font-family:var(--disp);font-size:30px;font-weight:800">${avg}</p></div>
+      <div class="card hl center"><p class="small dim">Soal tersulit (benar: ${minQ} siswa)</p><p class="small"><b>${hard.join(', ')}</b></p></div>
+      <div class="card hl center"><p class="small dim">Soal termudah (benar: ${maxQ} siswa)</p><p class="small"><b>${easy.join(', ')}</b></p></div>
+    </div>
+    <p class="small dim mt">Total jawaban kosong: <b>${totalKosong}</b> dari ${QUIZ.length*n} ·
+    Materi tersulit kelas bisa dijadikan bahan pengulangan pada pertemuan berikutnya. ${avg>=75?'Kelas luar biasa! 🎉':'Terus semangat berlatih! 💪'}</p>`;
+  $('#hTable').innerHTML = `<table class="tbl">
+    <thead><tr><th>Siswa</th>${QUIZ.map((_,i)=>`<th>${i+1}</th>`).join('')}<th>Nilai</th></tr></thead>
+    <tbody>${Q.students.map((nm,si)=>`
+      <tr><td><b>${esc(nm)}</b></td>${QUIZ.map((q,i)=>{
+        const a = Q.answers[i][si];
+        const cls = a===null ? 'em' : (a===LETTERS[q.ci] ? 'ok' : 'no');
+        return `<td><span class="rescell ${cls}">${a||'–'}</span></td>`;
+      }).join('')}<td><b>${res[si].nilai}</b></td></tr>`).join('')}
+    </tbody></table>`;
+  if(res.some(r=>r.nilai>=75)){ FX.fanfare(); confetti(60); }
+}
+
+/* ---------- wiring kuis ---------- */
+function initQuiz(){
+  $('#qStart').addEventListener('click', startQuiz);
+  $('#qAdd').addEventListener('click', add15);
+  $('#qPause').addEventListener('click', togglePause);
+  $('#qSave').addEventListener('click', ()=>{ saveCurrent(); checkLiveCompletion(); });
+  $('#qPrev').addEventListener('click', ()=>{ if(Q && Q.cur>0){ Q.cur--; FX.click(); renderQ(); } });
+  $('#qNext').addEventListener('click', ()=>{ if(Q && Q.cur<QUIZ.length-1){ Q.cur++; FX.click(); renderQ(); } });
+  $('#qEnd').addEventListener('click', endQuizManual);
+  $('#bEnd').addEventListener('click', ()=>{ renderHasil(); goSlide('s-hasil'); });
+  $('#bBack').addEventListener('click', ()=>goSlide('s-kuis'));
+  $('#hToBahas').addEventListener('click', ()=>goSlide('s-bahas'));
+  $('#hRetry').addEventListener('click', ()=>{
+    confirmBox('🔄 Ulangi Kuis?', 'Semua jawaban kuis ini akan dihapus dan kuis dimulai lagi dari soal 1 dengan nama siswa yang sama. Lanjutkan?',
+      'Ya, Ulangi', ()=>{
+        if(Q && Q.timerId) clearInterval(Q.timerId);
+        Q = null; S.quiz = null;
+        $('#qRun').classList.add('hide');
+        $('#qSetup').classList.remove('hide');
+        fillQuizSetup();
+        goSlide('s-kuis');
+        toast('Kuis direset — atur waktu lalu mulai lagi! 🔁');
+      });
+  });
+}
+/* ============================================================
+   P07-INIT — Materi 5-8, kesimpulan, refleksi, thanks, navigasi
+   ============================================================ */
+
+/* ---------- MATERI 5 : Lab senilai ---------- */
+let M5A = { n:1, d:2 };
+function initM5(){
+  $$('#m5setA .chip').forEach(ch=>ch.addEventListener('click', ()=>{
+    FX.click();
+    $$('#m5setA .chip').forEach(c=>c.classList.remove('sel')); ch.classList.add('sel');
+    M5A = { n:+ch.dataset.va, d:+ch.dataset.vb };
+    renderM5();
+  }));
+  renderM5();
+}
+STEP.m5n = ()=>renderM5();
+STEP.m5d = ()=>renderM5();
+function renderM5(){
+  const bn = parseInt($('#m5n').textContent,10), bd = parseInt($('#m5d').textContent,10);
+  $('#m5figs').innerHTML = `
+    <div class="figbox"><div class="center"><div>${pieSVG(M5A.n, M5A.d, 150)}</div>
+      <p class="small" style="margin-top:4px">${fracHTML(M5A.n+'/'+M5A.d,'m')}</p></div></div>
+    <div style="font-size:30px;color:var(--txt-dim)">🆚</div>
+    <div class="figbox"><div class="center"><div>${pieSVG(bn, bd, 150)}</div>
+      <p class="small" style="margin-top:4px">${fracHTML(bn+'/'+bd,'m')}</p></div></div>`;
+  const v = $('#m5verdict'), w = $('#m5work');
+  const kiri = M5A.n*bd, kanan = M5A.d*bn;
+  const senilai = kiri === kanan;
+  v.className = 'bigverdict show ' + (senilai?'good':'no');
+  v.textContent = senilai ? '✅ SENILAI!' : '❌ TIDAK SENILAI';
+  w.innerHTML = `Uji kali silang: ${M5A.n} × ${bd} = <b>${kiri}</b> &nbsp;dan&nbsp; ${M5A.d} × ${bn} = <b>${kanan}</b> →
+    ${senilai?'<b>sama</b>, jadi keduanya senilai ✓ — perhatikan, arsiran kedua lingkaran luasnya sama!':'<b>berbeda</b>, jadi keduanya tidak senilai — arsirannya berbeda luas.'}`;
+}
+
+/* ---------- MATERI 6 : Campuran ⇄ biasa ---------- */
+STEP.m6w = ()=>renderM6();
+STEP.m6d = ()=>{ clampM6(); renderM6(); };
+STEP.m6s = ()=>{ clampM6(); renderM6(); };
+STEP.m6pn = ()=>renderM6rev();
+STEP.m6pd = ()=>renderM6rev();
+function clampM6(){
+  const d = parseInt($('#m6d').textContent,10), s = parseInt($('#m6s').textContent,10);
+  if(s>d) $('#m6s').textContent = d;
+}
+function renderM6(){
+  const w = parseInt($('#m6w').textContent,10);
+  const d = parseInt($('#m6d').textContent,10);
+  const s = Math.min(parseInt($('#m6s').textContent,10), d);
+  const pies = [];
+  for(let i=0;i<w;i++) pies.push(pieSVG(d,d,100));
+  pies.push(pieSVG(s,d,100));
+  $('#m6fig').innerHTML = `<div class="figwrap">${pies.map(p=>`<div class="figbox">${p}</div>`).join('')}</div>`;
+  $('#m6eq').innerHTML = `${fracHTML(w+' '+s+'/'+d,'xl')} <span>=</span> ${fracHTML((w*d+s)+'/'+d,'xl')}`;
+  $('#m6work').innerHTML = `Utuh dikalikan penyebut, ditambah sisa: <b>(${w} × ${d}) + ${s} = ${w*d+s}</b>, penyebut tetap <b>${d}</b>.${s===d?' (Sisa = penyebut → sebenarnya sudah 1 utuh lagi!)':''}`;
+}
+function renderM6rev(){
+  const pn = parseInt($('#m6pn').textContent,10), pd = parseInt($('#m6pd').textContent,10);
+  const box = $('#m6rev');
+  if(pn < pd){
+    box.innerHTML = `<div class="eqrow mb">${fracHTML(pn+'/'+pd,'xl')}</div>
+      <p class="small dim">Pembilang <b>lebih kecil</b> dari penyebut → ini <b>pecahan murni</b> (kurang dari 1),
+      tidak perlu diubah menjadi campuran. Naikkan pembilang melewati ${pd} untuk melihat perubahan!</p>`;
+    return;
+  }
+  const q = Math.floor(pn/pd), r = pn % pd;
+  const pies = [];
+  const show = Math.min(q,4);
+  for(let i=0;i<show;i++) pies.push(pieSVG(pd,pd,90));
+  box.innerHTML = `
+    <div class="eqrow mb">${fracHTML(pn+'/'+pd,'l')} <span>=</span> ${r===0?`<b>${q}</b>`:fracHTML(q+' '+r+'/'+pd,'l')}</div>
+    <div class="figwrap mb">${pies.map(p=>`<div class="figbox">${p}</div>`).join('')}${q>4?`<span class="small dim">+ ${q-4} utuh lagi</span>`:''}</div>
+    <p class="small"><b>${pn} ÷ ${pd} = ${q}</b> sisa <b>${r}</b> → bagian utuh <b>${q}</b>, sisa <b>${r}</b> di atas penyebut <b>${pd}</b>.
+    ${r===0?' (Habisdibagi — hasilnya bilangan bulat!)':' Cek: '+pd+'×'+q+'+'+r+' = '+(pd*q+r)+' ✓'}</p>`;
+}
+
+/* ---------- MATERI 7 : Lab perbandingan ---------- */
+function initM7(){ renderM7(); }
+STEP.m7an = ()=>renderM7(); STEP.m7ad = ()=>renderM7();
+STEP.m7bn = ()=>renderM7(); STEP.m7bd = ()=>renderM7();
+function renderM7(){
+  const an = parseInt($('#m7an').textContent,10), ad = parseInt($('#m7ad').textContent,10);
+  const bn = parseInt($('#m7bn').textContent,10), bd = parseInt($('#m7bd').textContent,10);
+  $('#m7fig').innerHTML = `
+    <div style="flex:1;min-width:250px"><p class="small center dim mb">A = ${fracHTML(an+'/'+ad,'m')}</p>${barSVG(an,ad,300,72)}</div>
+    <div style="flex:1;min-width:250px"><p class="small center dim mb">B = ${fracHTML(bn+'/'+bd,'m')}</p>${barSVG(bn,bd,300,72)}</div>`;
+  const kiri = an*bd, kanan = bn*ad;
+  const v = $('#m7verdict'), w = $('#m7work');
+  let hasil = '<', huruf = 'A lebih kecil dari B';
+  if(kiri>kanan){ hasil = '>'; huruf = 'A lebih besar dari B'; }
+  else if(kiri===kanan){ hasil = '='; huruf = 'A sama besar dengan B'; }
+  v.className = 'bigverdict show ' + (kiri===kanan?'good':'no');
+  v.innerHTML = `${fracHTML(an+'/'+ad,'m')} ${hasil} ${fracHTML(bn+'/'+bd,'m')} — ${huruf}`;
+  w.innerHTML = `Kali silang: <b>${an} × ${bd} = ${kiri}</b> dan <b>${bn} × ${ad} = ${kanan}</b> → karena ${kiri} ${hasil} ${kanan}, maka A ${hasil} B.
+    ${an>ad&&bn>bd? 'Keduanya pecahan tidak murni (>1) — perbandingan tetap valid!':''}`;
+  const L = lcm(ad,bd);
+  if(L<=24 && an<=ad && bn<=bd){
+    $('#m7line').innerHTML = numlineSVG([
+      {v:an/ad, label:an+'/'+ad}, {v:bn/bd, label:bn+'/'+bd}
+    ], L);
+  } else {
+    $('#m7line').innerHTML = '';
+  }
+}
+
+/* ---------- MATERI 8 : Game antre ---------- */
+const M8SETS = [
+  [[3,4],[5,6],[2,3],[7,12]],
+  [[2,5],[1,2],[3,10],[7,10]],
+  [[5,8],[3,4],[1,2],[5,6]],
+  [[4,5],[7,10],[3,4],[2,5]]
+];
+let M8 = { set:0, dir:'asc', picked:[] };
+function m8cur(){ return M8SETS[M8.set]; }
+function initM8(){
+  $('#m8asc').addEventListener('click', ()=>{ M8.dir='asc'; m8dirUI(); renderM8(); FX.click(); });
+  $('#m8desc').addEventListener('click', ()=>{ M8.dir='desc'; m8dirUI(); renderM8(); FX.click(); });
+  $('#m8new').addEventListener('click', ()=>{ M8.set=(M8.set+1)%M8SETS.length; M8.picked=[]; $('#m8stepbox').classList.add('hide'); renderM8(); FX.pop(); });
+  $('#m8check').addEventListener('click', checkM8);
+  $('#m8undo').addEventListener('click', ()=>{ M8.picked.pop(); renderM8(); FX.click(); });
+  $('#m8showSteps').addEventListener('click', ()=>{ $('#m8stepbox').classList.toggle('hide'); FX.click(); showM8Steps(); });
+  renderM8();
+}
+function m8dirUI(){
+  $('#m8asc').classList.toggle('sel', M8.dir==='asc');
+  $('#m8desc').classList.toggle('sel', M8.dir==='desc');
+  $('#m8dir').textContent = M8.dir==='asc' ? 'terkecil ke terbesar ⬆' : 'terbesar ke terkecil ⬇';
+}
+function renderM8(){
+  m8dirUI();
+  const set = m8cur();
+  $('#m8pool').innerHTML = set.map((f,i)=> M8.picked.includes(i) ? '' :
+    `<button class="ordcard" data-i="${i}">${fracHTML(f[0]+'/'+f[1],'m')}</button>`).join('') || '<span class="slotph">semua pecahan sudah kamu pakai 🎉</span>';
+  $('#m8slots').innerHTML = M8.picked.length ? M8.picked.map((pi,k)=>
+    `<span class="ordcard mini" data-slot="${k}" title="klik untuk mengeluarkan">${fracHTML(set[pi][0]+'/'+set[pi][1],'m')}</span>`).join('')
+    : '<span class="slotph">klik pecahan di atas untuk mengisi slot…</span>';
+  $$('#m8pool .ordcard').forEach(b=>b.addEventListener('click', ()=>{
+    M8.picked.push(+b.dataset.i); FX.click(); renderM8();
+    if(M8.picked.length===4) checkM8();
+  }));
+  $$('#m8slots .ordcard').forEach(b=>b.addEventListener('click', ()=>{
+    M8.picked.splice(+b.dataset.slot,1); FX.click(); renderM8();
+  }));
+  const v = $('#m8verdict');
+  if(M8.picked.length!==4){ v.className='verdict'; v.textContent=''; }
+}
+function checkM8(){
+  const set = m8cur(), v = $('#m8verdict');
+  if(M8.picked.length!==4){ v.className='verdict show no'; v.textContent='Isi 4 slot dulu ya!'; FX.no(); return; }
+  const vals = M8.picked.map(pi=>set[pi][0]/set[pi][1]);
+  const sorted = [...vals].sort((a,b)=>a-b);
+  const target = M8.dir==='asc' ? sorted : [...sorted].reverse();
+  const ok = vals.every((x,i)=>Math.abs(x-target[i])<1e-12);
+  if(ok){
+    v.className='verdict show good'; v.textContent='🎉 Urutan tepat! Kota pecahan terselamatkan!';
+    FX.ok(); confetti(30);
+    showM8Steps();
+    $('#m8stepbox').classList.remove('hide');
+  }else{
+    v.className='verdict show no'; v.textContent='😅 Urutan belum benar — coba lihat langkah KPK!';
+    FX.no();
+    showM8Steps();
+    $('#m8stepbox').classList.remove('hide');
+  }
+}
+function showM8Steps(){
+  const set = m8cur();
+  const L = set.reduce((acc,f)=>lcm(acc,f[1]), 1);
+  const rows = set.map(f=>{
+    const k = L/f[1];
+    return `<div class="lcmcell">${fracHTML(f[0]+'/'+f[1],'m')} = ${fracHTML((f[0]*k)+'/'+L,'m')} <span class="small dim">(× ${k})</span></div>`;
+  });
+  const asc = [...set].sort((a,b)=> a[0]/a[1] - b[0]/b[1]).map(f=>fracHTML(f[0]+'/'+f[1],'m'));
+  const desc = [...asc].reverse();
+  $('#m8stepbox').innerHTML = `
+    <b>Langkah menyamakan penyebut</b> — KPK dari penyebut ${set.map(f=>f[1]).join(', ')} adalah <b>${L}</b>:
+    <div class="lcmrow mt">${rows.join('')}</div>
+    <p class="mt mb"><b>Urutan naik:</b> ${asc.join(' < ')} &nbsp;·&nbsp; <b>Urutan turun:</b> ${desc.join(' > ')}</p>`;
+}
+
+/* ---------- KESIMPULAN / REFLEKSI / THANKS ---------- */
+const SIMP = [
+  ['🔢','Pembilang di atas, penyebut di bawah. [[3/5]] = 3 diambil dari 5 bagian sama besar.'],
+  ['🍕','Dari gambar: hitung seluruh potongan → penyebut; hitung yang diarsir → pembilang.'],
+  ['📖','Soal cerita: temukan "1 utuh", hitung semua bagian, lalu bagian yang ditanya.'],
+  ['1️⃣','Bilangan bulat n = [[n/1]] dan bisa pula [[(n×k)/k]] — kalikan atas-bawah dengan k.'],
+  ['⚖️','Senilai: kali/bagi atas-bawah dengan bilangan sama; uji dengan kali silang a×d = b×c.'],
+  ['🍰','Campuran → biasa: (utuh × penyebut + sisa). Biasa → campuran: bagi, ambil sisa.'],
+  ['🔍','Membandingkan: samakan penyebut (KPK), kali silang, atau patokan ½ dan 1.'],
+  ['📊','Mengurutkan: samakan penyebut → bandingkan pembilang → susun naik/turun.']
+];
+function buildKesimpulan(){
+  $('#simpGrid').innerHTML = SIMP.map((s,i)=>`
+    <div class="card anim d${(i%6)+1}"><div class="card-h"><span class="icon">${s[0]}</span><span class="badge v">${i+1}</span></div>
+    <p class="small">${rich(s[1])}</p></div>`).join('');
+}
+const STAR_MSG = {1:'Masih butuh teman belajar 🤝',2:'Mulai paham 🌤️',3:'Cukup paham 🙂',4:'Paham, siap lanjut! 😃',5:'Jago banget! 🌟'};
+function buildReflStars(){
+  const names = quizNames();
+  $('#reflStars').innerHTML = names.map((nm,i)=>{
+    const cur = S.refl.stars[i] || 0;
+    return `<div class="nrow" style="gap:12px">
+      <span class="tag" style="min-width:86px">🎓 ${esc(nm)}</span>
+      <span data-refl="${i}">${[1,2,3,4,5].map(k=>`<button class="starbtn ${k<=cur?'on':''}" data-i="${i}" data-k="${k}" aria-label="bintang ${k}">⭐</button>`).join('')}</span>
+      <span class="small dim" id="reflmsg${i}">${cur?STAR_MSG[cur]:''}</span>
+    </div>`;
+  }).join('');
+  $$('#reflStars .starbtn').forEach(b=>b.addEventListener('click', ()=>{
+    const i = +b.dataset.i, k = +b.dataset.k;
+    S.refl.stars[i] = (S.refl.stars[i]===k) ? 0 : k;
+    FX.pop(); buildReflStars();
+  }));
+}
+function renderTyNames(){
+  $('#tyNames').innerHTML = quizNames().map(nm=>`<span class="chip" style="cursor:default">🧑‍🚀 ${esc(nm)}</span>`).join('');
+}
+
+/* ---------- NAVIGASI ---------- */
+const SLIDES = [];
+let curIdx = 0;
+const HOOK = {}, HOOK1 = {}, HOOK1done = {};
+function collectSlides(){ $$('#deck .slide').forEach(s=>SLIDES.push(s)); }
+function goSlide(id){
+  const i = SLIDES.findIndex(s=>s.id===id);
+  if(i>=0) go(i);
+}
+function go(i){
+  i = Math.max(0, Math.min(SLIDES.length-1, i));
+  curIdx = i;
+  SLIDES.forEach((s,k)=>s.classList.toggle('active', k===i));
+  const sc = $('.slide-scroll', SLIDES[i]);
+  if(sc) sc.scrollTop = 0;
+  updateNav();
+  FX.whoosh();
+  const id = SLIDES[i].id;
+  if(HOOK1[id] && !HOOK1done[id]){ HOOK1done[id] = true; HOOK1[id](); }
+  if(HOOK[id]) HOOK[id]();
+}
+function buildMenu(){
+  const m = $('#menu');
+  m.innerHTML = SLIDES.map((s,i)=>`<option value="${i}">${i+1}. ${s.getAttribute('data-title')||'Slide'}</option>`).join('');
+  m.addEventListener('change', ()=>go(+m.value));
+}
+function buildDots(){
+  const d = $('#dots'); if(!d) return;
+  d.innerHTML = SLIDES.map((s,i)=>`<button class="dot" data-i="${i}" title="${s.getAttribute('data-title')}"></button>`).join('');
+  $$('.dot', d).forEach(b=>b.addEventListener('click', ()=>go(+b.dataset.i)));
+}
+function updateNav(){
+  const s = SLIDES[curIdx];
+  $('#cnt').textContent = `${curIdx+1} / ${SLIDES.length}`;
+  $('#prog').style.width = (curIdx/(SLIDES.length-1)*100)+'%';
+  const m = $('#menu'); if(m) m.value = String(curIdx);
+  $$('.dot').forEach((b,i)=>{
+    b.classList.toggle('on', i===curIdx);
+    const idc = SLIDES[i].id;
+    b.classList.toggle('zone2', idc.startsWith('s-lat'));
+    b.classList.toggle('zone3', ['s-kuis','s-bahas','s-hasil'].includes(idc));
+  });
+}
+function replaceTokens(){
+  $$('#deck .slide').forEach(sec=>{
+    if(sec.innerHTML.includes('[[')){
+      sec.innerHTML = sec.innerHTML.replace(/\[\[(.+?)\]\]/g, (_,f)=>fracHTML(f.trim(),'m'));
+    }
+  });
+}
+
+/* ---------- CHROME ---------- */
+function bindChrome(){
+  $('#btnPrev').addEventListener('click', ()=>go(curIdx-1));
+  $('#btnNext').addEventListener('click', ()=>go(curIdx+1));
+  $('#btnStart').addEventListener('click', ()=>go(1));
+  $('#btnSound').addEventListener('click', ()=>{
+    S.muted = !S.muted;
+    $('#btnSound').textContent = S.muted ? '🔇' : '🔊';
+    if(!S.muted) FX.pop();
+    toast(S.muted ? 'Suara dimatikan' : 'Suara dinyalakan');
+  });
+  $('#btnFS').addEventListener('click', ()=>{
+    try{
+      if(!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    }catch(e){}
+  });
+  $('#btnRestart').addEventListener('click', ()=>location.reload());
+  $('#btnToResult').addEventListener('click', ()=>{
+    if(Q){ renderHasil(); goSlide('s-hasil'); }
+    else { toast('Kuis belum pernah dilakukan 😊'); goSlide('s-kuis'); }
+  });
+  $$('.objcard').forEach(c=>c.addEventListener('click', ()=>{
+    c.classList.toggle('on'); FX.pop();
+  }));
+  $('#reflT1').addEventListener('input', e=>{ S.refl.t1 = e.target.value; });
+  $('#reflT2').addEventListener('input', e=>{ S.refl.t2 = e.target.value; });
+  document.addEventListener('keydown', e=>{
+    const t = e.target.tagName;
+    if(t==='INPUT' || t==='TEXTAREA' || t==='SELECT') return;
+    if(e.key==='ArrowRight' || e.key==='PageDown') go(curIdx+1);
+    if(e.key==='ArrowLeft'  || e.key==='PageUp') go(curIdx-1);
+  });
+  let tx=null, ty=null;
+  $('#deck').addEventListener('touchstart', e=>{ tx=e.touches[0].clientX; ty=e.touches[0].clientY; }, {passive:true});
+  $('#deck').addEventListener('touchend', e=>{
+    if(tx===null) return;
+    const dx = e.changedTouches[0].clientX - tx;
+    const dy = e.changedTouches[0].clientY - ty;
+    if(Math.abs(dx)>70 && Math.abs(dx)>Math.abs(dy)*1.5) go(curIdx + (dx<0?1:-1));
+    tx = null;
+  }, {passive:true});
+}
+
+/* ---------- COVER ---------- */
+function renderNameInputs(){
+  const box = $('#nameInputs');
+  box.innerHTML = '';
+  for(let i=0;i<S.nStudents;i++){
+    const row = el(`<div class="nrow"><span class="tag">🎓 Siswa ${i+1}</span></div>`);
+    const inp = document.createElement('input');
+    inp.className = 't-in'; inp.type = 'text'; inp.maxLength = 24;
+    inp.placeholder = 'Siswa '+(i+1); inp.value = S.names[i] || '';
+    inp.addEventListener('input', ()=>{ S.names[i] = inp.value; });
+    row.appendChild(inp);
+    box.appendChild(row);
+  }
+}
+STEP.nsis = v=>{ S.nStudents = v; renderNameInputs(); FX.pop(); };
+
+/* ---------- KONTEN TERJADWAL ---------- */
+function buildApersepsi(){
+  quickChoice($('#aper1'), {
+    q:'**Pemanasan 1.** Pizza dibagi menjadi **8 potong sama besar** dan kamu mendapat **1 potong**. Pecahan bagianmu adalah ...',
+    opts:['[[1/8]]','[[8/1]]','[[1/4]]','[[3/8]]'], ci:0,
+    bahas:'Seluruh pizza = 8 potong sama besar → **penyebut = 8**. Yang kamu dapat 1 potong → **pembilang = 1**. Jadi **[[1/8]]** — dibaca "satu per delapan".'
+  });
+  quickChoice($('#aper2'), {
+    q:'**Pemanasan 2.** Pecahan [[3/4]] dibaca ...',
+    opts:['tiga per empat','empat per tiga','tiga dibagi empat sama dengan satu','tiga koma empat'], ci:0,
+    bahas:'Pecahan dibaca **pembilang dulu, lalu "per", lalu penyebut** → [[3/4]] = "tiga per empat". Angka atas 3 = yang diambil, angka bawah 4 = seluruh bagian.'
+  });
+}
+const QCS = [
+  ['m1qc1', {q:'**Cek cepat!** Pada pecahan [[2/9]] , pembilangnya adalah ...', opts:['2','9','7','20'], ci:0,
+    bahas:'Pembilang selalu di **atas** garis pecahan → **2**. Penyebutnya 9 (di bawah).'}],
+  ['m1qc2', {q:'**Cek cepat!** Angka yang menunjukkan **seluruh bagian sama besar** disebut ...', opts:['Pembilang','Penyebut','Garis pecahan','Hasil bagi'], ci:1,
+    bahas:'**Penyebut** = banyak seluruh bagian (di bawah). Pembilang = banyak bagian yang diambil (di atas).'}],
+  ['m4qc1', {q:'**Cek cepat!** Bilangan 6 sama nilainya dengan ...', opts:['[[6/1]]','[[1/6]]','[[6/6]]','[[3/1]]'], ci:0,
+    bahas:'6 ÷ 1 = 6, jadi 6 = **[[6/1]]**. [[6/6]] nilainya 1, [[1/6]] nilainya seperenam, [[3/1]] nilainya 3.'}],
+  ['m4qc2', {q:'**Cek cepat!** 4 = [[?/3]] → pembilangnya ...', opts:['7','10','12','13'], ci:2,
+    bahas:'Kalikan dengan penyebut: 4 × 3 = **12** → 4 = [[12/3]] karena 12 ÷ 3 = 4 ✓'}],
+  ['m5qc1', {q:'**Cek cepat!** [[3/4]] senilai dengan ...', opts:['[[6/8]]','[[4/3]]','[[8/6]]','[[5/8]]'], ci:0,
+    bahas:'[[3/4]] × 2 atas-bawah = **[[6/8]]** ✓. Uji: 3×8 = 24 = 4×6 ✓'}],
+  ['m5qc2', {q:'**Cek cepat!** Bentuk paling sederhana dari [[6/9]] adalah ...', opts:['[[2/3]]','[[3/2]]','[[1/3]]','[[6/3]]'], ci:0,
+    bahas:'Bagi atas-bawah dengan FPB = 3: 6÷3 = 2, 9÷3 = 3 → **[[2/3]]** ✓'}],
+  ['m6qc1', {q:'**Cek cepat!** Bentuk pecahan biasa dari [[1 1/2]] adalah ...', opts:['[[11/2]]','[[3/2]]','[[2/2]]','[[12/2]]'], ci:1,
+    bahas:'(1 × 2) + 1 = **3** → [[3/2]] . [[11/2]] adalah 5 1/2, bukan 1 1/2!'}],
+  ['m6qc2', {q:'**Cek cepat!** Bentuk campuran dari [[10/3]] adalah ...', opts:['[[1 1/3]]','[[2 1/3]]','[[3 1/3]]','[[3 2/3]]'], ci:2,
+    bahas:'10 ÷ 3 = 3 sisa 1 → **[[3 1/3]]** (3×3=9, sisa 10−9=1).'}],
+  ['m7qc1', {q:'**Cek cepat!** Tanda yang tepat: [[1/2]] ... [[3/7]]', opts:['>','<','='], ci:0,
+    bahas:'Samakan: [[1/2]] = [[7/14]] dan [[3/7]] = [[6/14]] → 7 > 6 → **>**.'}],
+  ['m7qc2', {q:'**Cek cepat!** Mana yang lebih besar?', opts:['[[3/4]]','[[4/5]]','Sama besar'], ci:1,
+    bahas:'[[3/4]] = [[15/20]] , [[4/5]] = [[16/20]] → 16 > 15 → **[[4/5]]** lebih besar. Atau patokan: [[4/5]] lebih dekat ke 1.'}]
+];
+function buildQuickChecks(){ QCS.forEach(([id,cfg])=>quickChoice($('#'+id), cfg)); }
+
+/* ---------- INIT ---------- */
+function init(){
+  collectSlides();
+  replaceTokens();
+  buildMenu(); buildDots();
+  bindSteppers((id,v)=>{ if(STEP[id]) STEP[id](v); });
+  renderNameInputs();
+  buildApersepsi();
+  buildQuickChecks();
+  buildKesimpulan();
+  buildReflStars();
+  buildExercises();
+  initQuiz();
+
+  HOOK1['s-m1'] = renderM1;
+  HOOK1['s-m2'] = initM2;
+  HOOK1['s-m3'] = initM3;
+  HOOK1['s-m4'] = renderM4;
+  HOOK1['s-m5'] = initM5;
+  HOOK1['s-m6'] = ()=>{ clampM6(); renderM6(); renderM6rev(); };
+  HOOK1['s-m7'] = initM7;
+  HOOK1['s-m8'] = initM8;
+  HOOK1['s-thanks'] = ()=>{ confetti(90); FX.fanfare(); };
+  HOOK['s-kuis'] = ()=>{ fillQuizSetup(); if(!Q){ $('#qSetup').classList.remove('hide'); $('#qRun').classList.add('hide'); } };
+  HOOK['s-bahas'] = ()=>{
+    if(Q) renderBahas();
+    else{
+      $('#bStatus').textContent = 'kuis belum dilakukan';
+      $('#bIntro').textContent = 'Kuis belum dimulai. Buka slide Kuis, atur waktu, dan mulai kuisnya dulu — pembahasan akan muncul di sini setelah kuis selesai. 😊';
+      $('#bSummary').innerHTML = ''; $('#bList').innerHTML = '';
+    }
+  };
+  HOOK['s-hasil'] = renderHasil;
+  HOOK['s-refleksi'] = buildReflStars;
+  HOOK['s-thanks'] = renderTyNames;
+
+  bindChrome();
+  SLIDES[0].classList.add('active');
+  updateNav();
+
+  // latar bintang
+  const st = $('#stars');
+  for(let i=0;i<80;i++){
+    const s = el(`<span class="star" style="left:${Math.random()*100}%;top:${Math.random()*100}%;
+      width:${1+Math.random()*2.6}px;height:${1+Math.random()*2.6}px;animation-delay:${(Math.random()*3).toFixed(2)}s;
+      animation-duration:${(2.2+Math.random()*3).toFixed(2)}s"></span>`);
+    st.appendChild(s);
+  }
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
