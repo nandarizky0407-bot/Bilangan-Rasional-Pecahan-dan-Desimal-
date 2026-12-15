@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petualangan Diamond — Bilangan Rasional • Persiapan Masuk SMP</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%8E%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;font-family:'Nunito','Segoe UI','Trebuchet MS',ui-rounded,system-ui,-apple-system,sans-serif;background:linear-gradient(165deg,#1e1b4b 0%,#4c1d95 55%,#7c3aed 100%);color:#1f2937;padding-bottom:44px}
+.bgdeco{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.bgdeco span{position:absolute;font-size:clamp(26px,6vw,52px);opacity:.13;animation:float 9s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-20px) rotate(8deg)}}
+.screen{display:none;position:relative;z-index:1;max-width:920px;margin:0 auto;padding:clamp(14px,3vw,28px)}
+.screen.active{display:block;animation:fadein .4s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card{background:#fff;border-radius:22px;box-shadow:0 12px 34px rgba(0,0,0,.28);padding:clamp(18px,4vw,34px)}
+/* ---------- COVER ---------- */
+.cover{text-align:center}
+.gem-big{font-size:clamp(56px,12vw,88px);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.title{font-size:clamp(1.7rem,6vw,2.6rem);color:#4c1d95;font-weight:900;margin-top:6px}
+.subtitle{font-size:clamp(1rem,3vw,1.2rem);color:#6d28d9;font-weight:800;margin-top:4px}
+.banner-mapel{margin-top:8px;color:#374151;font-weight:700;font-size:clamp(.9rem,2.6vw,1.05rem)}
+.examinfo{margin-top:4px;color:#6b7280;font-size:.85rem;font-weight:700}
+.infoc{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.ichip{background:#ede9fe;color:#5b21b6;border-radius:999px;padding:7px 14px;font-weight:900;font-size:.9rem}
+.nmlabel{display:block;margin:22px auto 8px;font-weight:800;color:#312e81;font-size:1.05rem}
+.namein{width:100%;max-width:420px;font-size:1.2rem;padding:14px 18px;border:3px solid #c4b5fd;border-radius:16px;text-align:center;outline:none;font-family:inherit;font-weight:700;color:#312e81;display:block;margin:0 auto}
+.namein:focus{border-color:#7c3aed;box-shadow:0 0 0 4px rgba(124,58,237,.15)}
+.timelabel{display:block;margin:18px auto 8px;font-weight:800;color:#312e81;font-size:1.05rem}
+.timeopts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.tchip{background:#ede9fe;color:#5b21b6;border:2px solid #c4b5fd;border-radius:999px;padding:8px 16px;font-weight:900;font-size:.95rem;cursor:pointer;font-family:inherit;transition:.15s}
+.tchip:hover{background:#ddd6fe}
+.tchip.sel{background:#7c3aed;color:#fff;border-color:#7c3aed}
+.timein{width:130px;font-size:1.05rem;padding:10px 12px;border:3px solid #c4b5fd;border-radius:14px;text-align:center;font-weight:800;color:#312e81;outline:none;font-family:inherit;margin-top:10px}
+.timein:focus{border-color:#7c3aed;box-shadow:0 0 0 4px rgba(124,58,237,.15)}
+.timehint{margin-top:6px;color:#9ca3af;font-size:.8rem;font-weight:700}
+.btn{border:none;border-radius:16px;font-family:inherit;font-weight:900;color:#fff;cursor:pointer;transition:.15s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.start{display:block;width:100%;max-width:420px;margin:16px auto 0;padding:16px;font-size:clamp(1.05rem,3vw,1.25rem);background:linear-gradient(135deg,#7c3aed,#4f46e5)}
+.rules{text-align:left;background:#f5f3ff;border:2px dashed #a78bfa;border-radius:16px;padding:16px 18px;margin-top:22px}
+.rules h2{font-size:1.15rem;color:#5b21b6;margin-bottom:10px}
+.rules ol{margin-left:20px;display:grid;gap:8px;font-size:.97rem;line-height:1.55;color:#374151}
+.topics{margin-top:16px;font-size:.88rem;color:#6b7280;line-height:1.6}
+/* ---------- HUD ---------- */
+.hud{position:sticky;top:8px;z-index:20;background:rgba(23,20,60,.94);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:10px 12px;box-shadow:0 8px 20px rgba(0,0,0,.35);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.stat{background:rgba(255,255,255,.12);border-radius:12px;padding:8px 12px;color:#fff;font-weight:800;font-size:clamp(.95rem,2.6vw,1.1rem);white-space:nowrap}
+#timer-text{font-variant-numeric:tabular-nums}
+.stat.timer.warn{background:#b45309}
+.stat.timer.danger{background:#b91c1c;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.stat.diam.bump{animation:bump .5s}
+@keyframes bump{30%{transform:scale(1.3)}}
+.stat.who{max-width:190px;overflow:hidden;text-overflow:ellipsis;background:rgba(255,255,255,.18)}
+.mini-btn{border:none;border-radius:12px;padding:10px 13px;font-weight:900;font-size:.95rem;background:#f59e0b;color:#3b2603;cursor:pointer;font-family:inherit;transition:.15s;white-space:nowrap}
+.mini-btn:active{transform:scale(.94)}
+.mini-btn:disabled{opacity:.4;cursor:not-allowed}
+.mini-btn.sq{background:rgba(255,255,255,.15);color:#fff}
+.mini-btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.45);color:#e5e7eb;font-weight:700}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin:14px 2px 2px}
+.dot{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.22)}
+.dot.cur{background:#fbbf24;box-shadow:0 0 0 3px rgba(251,191,36,.35)}
+.dot.ok{background:#22c55e}
+.dot.no{background:#ef4444}
+.timeup-banner{background:#7f1d1d;color:#fecaca;border:1px solid #ef4444;border-radius:12px;padding:10px 14px;margin-top:12px;font-weight:700;font-size:.92rem;animation:fadein .3s}
+/* ---------- QUESTION ---------- */
+.qtext{font-size:clamp(1.05rem,3vw,1.28rem);line-height:1.6;font-weight:600;color:#111827}
+.qtext2{margin-top:14px}
+.qmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.chip{background:var(--c,#7c3aed);color:#fff;font-weight:800;font-size:.8rem;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.chip.muted{background:#e5e7eb;color:#4b5563}
+.qnum{margin-left:auto;font-weight:800;color:#6d28d9;font-size:.95rem;white-space:nowrap}
+.qimg{margin:14px 0;text-align:center}
+.qimg svg{max-width:100%;max-height:400px;height:auto;display:block;margin:0 auto;border:2px solid #e9d5ff;border-radius:14px;background:#fff}
+.eq,.frac{font-family:Georgia,'Times New Roman',serif}
+.frac{display:inline-block;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.2;font-size:.92em}
+.frac .num{display:block;border-bottom:1.6px solid currentColor;padding:0 6px 1px}
+.frac .den{display:block;padding:1px 6px 0}
+.qtable{margin:12px auto;border-collapse:collapse;background:#fff}
+.qtable th{background:#ede9fe;color:#5b21b6;padding:8px 16px;border:1.5px solid #c4b5fd;font-size:.92rem}
+.qtable td{padding:7px 16px;border:1.5px solid #ddd6fe;text-align:center;font-weight:700;color:#312e81;font-family:Georgia,'Times New Roman',serif}
+.qtable td.it{font-style:italic;font-weight:400}
+.qtable td.tanya{color:#e11d48;font-weight:900;font-size:1.35em}
+.colmul{display:inline-block;background:#f8fafc;border:2px solid #94a3b8;border-radius:10px;padding:12px 26px 10px;font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.3rem,4vw,1.7rem);font-weight:700;letter-spacing:.18em;color:#1e293b;text-align:center}
+.colmul .mulrow{text-align:right;padding-right:.4em}
+.colmul .mulrow .tanda{display:inline-block;margin-left:.35em;letter-spacing:0}
+.colmul .line{border-top:2.5px solid #1e293b;margin:4px 0 2px}
+.pattern{margin:14px 0;padding:14px;background:#fdf4ff;border:2px solid #f0abfc;border-radius:14px;font-size:clamp(1.3rem,5vw,1.8rem);letter-spacing:.16em;text-align:center;color:#6b21a8;font-weight:800;word-break:break-word}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:2.5px solid #ddd6fe;border-radius:14px;padding:13px 14px;font-size:clamp(1rem,2.8vw,1.12rem);font-weight:700;color:#312e81;cursor:pointer;transition:.15s;font-family:inherit}
+.opt:hover{border-color:#8b5cf6;background:#f5f3ff}
+.opt .badge{flex:0 0 auto;width:32px;height:32px;border-radius:10px;background:#ede9fe;color:#6d28d9;display:flex;align-items:center;justify-content:center;font-weight:900}
+.opt .oimg{width:56px;height:56px;object-fit:contain;border-radius:10px;border:1px solid #e5e7eb;background:#fff}
+.opt.selected{border-color:#7c3aed;background:#ede9fe}
+.opt.correct{border-color:#16a34a;background:#dcfce7}
+.opt.correct .badge{background:#16a34a;color:#fff}
+.opt.wrongpick{border-color:#dc2626;background:#fee2e2}
+.opt.dim{opacity:.55}
+.opt:disabled{cursor:default}
+.opt.big{justify-content:center;font-size:1.9rem}
+.opt.big .badge{display:none}
+.hint{margin-top:14px;text-align:center;color:#6b7280;font-size:.9rem}
+.actrow{margin-top:18px}
+.btn.check{display:block;width:100%;padding:16px;font-size:clamp(1.05rem,3vw,1.22rem);background:linear-gradient(135deg,#2563eb,#7c3aed)}
+.btn.next{display:block;width:100%;padding:16px;font-size:clamp(1.05rem,3vw,1.22rem);background:linear-gradient(135deg,#059669,#16a34a)}
+.feedback{margin-top:16px;border-radius:14px;padding:14px 16px;font-weight:800;font-size:1.03rem;animation:fadein .3s}
+.feedback.good{background:#dcfce7;color:#14532d;border:2px solid #22c55e}
+.feedback.bad{background:#fee2e2;color:#7f1d1d;border:2px solid #ef4444}
+.pemb{margin-top:12px;background:#fffbeb;border:2px solid #fcd34d;border-radius:14px;padding:14px 16px;animation:fadein .3s}
+.pemb h3{color:#92400e;font-size:1rem;margin-bottom:6px}
+.pemb p{color:#452c0a;line-height:1.75;font-size:.97rem}
+.sparkle{position:fixed;font-size:26px;pointer-events:none;z-index:50;animation:rise 1.1s ease-out forwards}
+@keyframes rise{to{transform:translateY(-110px) scale(1.4) rotate(20deg);opacity:0}}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#f59e0b;color:#3b2603;font-weight:900;padding:10px 18px;border-radius:999px;z-index:70;box-shadow:0 8px 20px rgba(0,0,0,.3);animation:fadein .25s}
+/* ---------- RESULT ---------- */
+.res-head{text-align:center;margin-bottom:18px}
+.res-head .trophy{font-size:clamp(48px,10vw,72px)}
+.res-head h1{font-size:clamp(1.4rem,5vw,2rem);color:#4c1d95;font-weight:900;margin-top:6px}
+.res-head p{color:#6b7280;font-weight:700;margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.statcard{background:#f5f3ff;border:2px solid #ddd6fe;border-radius:14px;padding:12px;text-align:center}
+.statcard .num{font-size:clamp(1.25rem,4vw,1.6rem);font-weight:900;color:#4c1d95}
+.statcard .lbl{font-size:.8rem;color:#6b7280;font-weight:700;margin-top:2px}
+.diambox{background:linear-gradient(135deg,#312e81,#6d28d9);border-radius:18px;color:#fff;text-align:center;padding:20px;margin:16px 0;box-shadow:0 10px 24px rgba(76,29,149,.35)}
+.diambox .lbl{font-weight:800;color:#ddd6fe;font-size:.95rem}
+.diambox .big{font-size:clamp(2.2rem,7vw,3.2rem);font-weight:900;margin:4px 0}
+.diambox .mult{display:inline-block;background:#f59e0b;color:#3b2603;border-radius:999px;padding:6px 18px;font-weight:900;margin:6px 0}
+.diambox .sub{font-size:.95rem;color:#e9d5ff;margin-top:6px;line-height:1.6}
+.review{margin-top:18px}
+.review h2,.kesimpulan h2{font-size:1.2rem;color:#4c1d95;margin-bottom:10px}
+.dots.r .dot{background:#e5e7eb}
+.dots.r .dot.ok{background:#22c55e}
+.dots.r .dot.no{background:#ef4444}
+.wronglist{background:#fef2f2;border:2px solid #fecaca;border-radius:14px;padding:12px 14px;color:#7f1d1d;font-weight:600;margin-top:12px;line-height:1.6}
+.perfectmsg{background:#ecfdf5;border:2px solid #6ee7b7;color:#065f46;border-radius:14px;padding:12px 14px;font-weight:800;margin-top:12px}
+.kesimpulan{margin-top:24px}
+.kintro{color:#475569;font-size:.95rem;line-height:1.6;margin-bottom:4px}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
+.kcard{background:#f8fafc;border:2px solid #e2e8f0;border-left:6px solid var(--c,#7c3aed);border-radius:14px;padding:14px}
+.kcard h3{font-size:1rem;color:#1e293b;margin-bottom:6px}
+.kcard p{font-size:.92rem;line-height:1.62;color:#475569}
+.kcard .soal{margin-top:8px;font-size:.8rem;font-weight:800;color:var(--c,#7c3aed)}
+.btn.again{display:block;width:100%;padding:16px;font-size:1.15rem;margin-top:22px;background:linear-gradient(135deg,#7c3aed,#4f46e5)}
+.note-footer{text-align:center;color:rgba(255,255,255,.8);font-size:.8rem;margin-top:18px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60;display:none}
+</style>
+</head>
+<body>
+<div class="bgdeco" aria-hidden="true">
+  <span style="left:4%;top:6%">💎</span>
+  <span style="left:88%;top:10%;animation-delay:.8s">✨</span>
+  <span style="left:12%;top:38%;animation-delay:1.6s">🧮</span>
+  <span style="left:80%;top:44%;animation-delay:.4s">💎</span>
+  <span style="left:6%;top:72%;animation-delay:2s">✨</span>
+  <span style="left:90%;top:78%;animation-delay:1.2s">📐</span>
+</div>
+
+<!-- ================= SCREEN 1 : COVER ================= -->
+<div id="screen-cover" class="screen active">
+  <div class="card cover">
+    <div class="gem-big">💎</div>
+    <h1 class="title">Petualangan Diamond</h1>
+    <p class="subtitle">Media Latihan Soal Interaktif • Matematika Sekolah Dasar</p>
+    <p class="banner-mapel">🔢 Soal Cerita Operasi Hitung Bilangan Rasional • Persiapan Masuk SMP 🔢</p>
+    <p class="examinfo">Soal Latihan Operasi Hitung Bilangan Rasional SD • 30 Soal Pilihan Ganda (A–D) • Waktu Saran 45 Menit</p>
+    <div class="infoc">
+      <span class="ichip">📊 30 Soal</span>
+      <span class="ichip">✏️ Pilihan Ganda A–D</span>
+      <span class="ichip">⏱️ Waktu Dapat Diatur</span>
+      <span class="ichip">💎 Diamond ×2 &amp; ×3</span>
+    </div>
+    <label class="nmlabel" for="inp-name">👋 Halo! Tulis namamu dulu ya:</label>
+    <input id="inp-name" class="namein" maxlength="30" placeholder="Contoh: Raka" autocomplete="off">
+    <span class="timelabel" id="timelabel">⏱️ Pilih waktu pengerjaan:</span>
+    <div class="timeopts" id="timeopts" role="group" aria-labelledby="timelabel"></div>
+    <input id="inp-time" class="timein" type="number" min="10" max="180" inputmode="numeric" aria-label="Waktu pengerjaan dalam menit">
+    <div class="timehint">Atau ketik sendiri: 10–180 menit (saran untuk 30 soal cerita: 45 menit)</div>
+    <button id="btn-start" class="btn start" disabled>🚀 Mulai Bermain</button>
+    <div class="rules">
+      <h2>📜 Aturan Bermain</h2>
+      <ol>
+        <li>Tulis namamu, atur waktu pengerjaan pada bagian ⏱️ (pilih 30, 45, 60, 90, 120 menit atau ketik sendiri), lalu tekan <b>Mulai Bermain</b> — timer langsung berjalan mundur!</li>
+        <li>Ada <b>30 soal cerita pilihan ganda (A–D)</b> tentang operasi hitung bilangan rasional — pecahan biasa &amp; campuran, desimal, dan persen — sebagai <b>persiapan masuk SMP</b>: pecahan &amp; campuran (soal 4, 7, 9, 13, 17, 19, 21, 23, 25, 29), desimal (2, 5, 8, 10, 12, 15, 16, 20, 22, 26), persen (3, 6, 11, 14, 18, 24, 28, 30), serta soal campuran &amp; perbandingan (1, 27).</li>
+        <li>Kunci suksesnya: <b>samakan penyebut pecahan (KPK)</b> sebelum menjumlah/mengurang, ubah <b>pecahan campuran</b> ke pecahan biasa atau desimal, dan ingat <b>persen = per seratus</b> (25% = 0,25 = 1/4). 🔑</li>
+        <li>Pilih satu jawaban A–D, lalu tekan tombol <b>✔️ Cek Jawaban</b> untuk melihat hasil dan 💡 <b>pembahasan langkah demi langkah</b>.</li>
+        <li>Setiap jawaban <b>benar</b> = kamu mendapat <b>1 💎 diamond</b>.</li>
+        <li>Selesaikan <b>seluruh 30 soal</b> sebelum waktu habis → diamond-mu dijadikan <b>2× lipat</b>! ✨</li>
+        <li>Benar <b>semua</b> sebelum waktu habis → diamond-mu dijadikan <b>3× lipat</b>! 🤩</li>
+        <li>Waktu hampir habis? Tekan tombol <b>+15 Detik</b> untuk menambah waktu 15 detik. ⏰</li>
+        <li>Setiap jawaban benar bernilai <b>1 poin</b>, dan jawaban salah <b>tidak mengurangi poin</b> — jadi jawablah semua soal! Ubah semua bilangan ke bentuk yang sama sebelum menghitung, dan kerjakan dengan jujur! 🍀</li>
+      </ol>
+    </div>
+    <p class="topics">pecahan biasa • pecahan campuran • desimal • persen • perbandingan • persiapan SMP</p>
+  </div>
+  <p class="note-footer">Media Latihan Interaktif • Bilangan Rasional: Pecahan, Desimal &amp; Persen • Persiapan Masuk SMP • Bekerja offline, tanpa internet</p>
+</div>
+
+<!-- ================= SCREEN 2 : QUIZ ================= -->
+<div id="screen-quiz" class="screen">
+  <div class="hud" id="hud">
+    <div class="stat who" id="who">🧑‍🎓 …</div>
+    <div class="stat timer" id="stat-timer">⏱️ <span id="timer-text">45:00</span></div>
+    <button id="btn-plus" class="mini-btn">+15 Detik ⏱️</button>
+    <div class="stat diam" id="stat-diam">💎 <span id="diam-text">0</span></div>
+    <div class="stat" id="stat-prog">📊 1/30</div>
+    <button id="btn-sound" class="mini-btn sq" aria-label="Hidupkan atau matikan suara">🔊</button>
+    <button id="btn-end" class="mini-btn ghost">Akhiri</button>
+  </div>
+  <div id="quiz-alerts"></div>
+  <div class="dots" id="dots"></div>
+  <div class="card qcard" id="qcard"></div>
+</div>
+
+<!-- ================= SCREEN 3 : RESULT ================= -->
+<div id="screen-result" class="screen">
+  <div class="card res" id="res-card"></div>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+const CATS = {
+  pecahan:{l:"Pecahan Biasa & Campuran",c:"#2563eb"},
+  desimal:{l:"Desimal",c:"#e11d48"},
+  persen:{l:"Persen",c:"#ea580c"},
+  campur:{l:"Campuran & Perbandingan",c:"#7c3aed"}
+};
+
+/* ---------- diagram SVG ---------- */
+const QS = [
+{cat:"campur",type:"pg",q:"Pak Hendra memiliki gaji bulanan Rp4.800.000,00. Sebanyak 3/8 bagian digunakan untuk kebutuhan rumah tangga, 0,25 bagian untuk biaya pendidikan anak, 15,5% untuk cicilan, dan sisanya ditabung. Berapa rupiah uang yang ditabung Pak Hendra selama 2,5 bulan?",opts:["Rp1.056.000,00","Rp2.640.000,00","Rp3.744.000,00","Rp3.000.000,00"],a:1,p:"Rumah tangga = 3/8 = 37,5%. Pendidikan = 0,25 = 25%. Cicilan = 15,5%. Total pengeluaran = 37,5% + 25% + 15,5% = 78%. Tabungan per bulan = 22% × Rp4.800.000,00 = Rp1.056.000,00. Tabungan 2,5 bulan = 2,5 × Rp1.056.000,00 = Rp2.640.000,00."},
+{cat:"desimal",type:"pg",q:"Ayah memiliki seutas tali sepanjang 2,5 meter. Tali tersebut digunakan untuk mengikat tumpukan koran sepanjang 1,25 meter. Berapa meter sisa tali Ayah sekarang?",opts:["1,15 meter","1,25 meter","1,35 meter","3,75 meter"],a:1,p:"Sisa tali = 2,5 − 1,25 = 1,25 meter. Tulis koma sejajar (2,50 − 1,25) supaya tidak salah tempat."},
+{cat:"persen",type:"pg",q:"Di dalam kelas terdapat 40 siswa. Sebanyak 25% dari seluruh siswa mengikuti ekstrakurikuler pramuka. Berapa banyak siswa yang mengikuti ekstrakurikuler pramuka?",opts:["8 siswa","10 siswa","15 siswa","25 siswa"],a:1,p:"Banyak siswa pramuka = 25% × 40 = 1/4 × 40 = 10 siswa. Cara cepat: 25% = seperempat, jadi 40 ÷ 4 = 10 siswa."},
+{cat:"pecahan",type:"pg",q:"Kakak memiliki 1 1/2 liter susu cair di kulkas. Adik meminum 2/5 liter susu tersebut pada pagi hari. Berapa liter sisa susu cair di kulkas?",opts:["1 1/10 liter","1 1/5 liter","9/10 liter","1 3/10 liter"],a:0,p:"Sisa susu = 1 1/2 − 2/5 = 3/2 − 2/5 = 15/10 − 4/10 = 11/10 = 1 1/10 liter. Penyebut disamakan dengan KPK dari 2 dan 5, yaitu 10."},
+{cat:"desimal",type:"pg",q:"Setiap hari, Rani menempuh jarak 1,45 km untuk berangkat ke sekolah dan 1,45 km untuk pulang ke rumah. Berapa kilometer total jarak yang ditempuh Rani selama 5 hari sekolah?",opts:["7,25 km","12,50 km","14,50 km","15,25 km"],a:2,p:"Jarak pulang-pergi 1 hari = 1,45 + 1,45 = 2,90 km. Total jarak selama 5 hari = 2,90 × 5 = 14,50 km."},
+{cat:"persen",type:"pg",q:"Harga sebuah tas sekolah adalah Rp150.000,00. Toko memberikan diskon sebesar 20% untuk pembelian tas tersebut. Berapa rupiah uang yang harus dibayar setelah mendapat diskon?",opts:["Rp30.000,00","Rp120.000,00","Rp125.000,00","Rp130.000,00"],a:1,p:"Besar diskon = 20% × Rp150.000,00 = Rp30.000,00. Harga bayar = Rp150.000,00 − Rp30.000,00 = Rp120.000,00. Cara cepat: 80% × Rp150.000,00 = Rp120.000,00."},
+{cat:"pecahan",type:"pg",q:"Nenek memiliki persediaan beras sebanyak 3 3/4 kg. Beras tersebut akan dimasukkan ke dalam beberapa kantong plastik kecil yang masing-masing berisi 3/4 kg. Berapa banyak kantong plastik yang dibutuhkan Nenek?",opts:["3 kantong","4 kantong","5 kantong","6 kantong"],a:2,p:"Banyak kantong = 3 3/4 ÷ 3/4 = 15/4 × 4/3 = 5 kantong. Membagi pecahan = mengalikan dengan kebalikan (pembilang dan penyebut bertukar tempat)."},
+{cat:"desimal",type:"pg",q:"Sebuah botol berisi 1,8 liter jus jeruk. Jus tersebut dituangkan secara merata ke dalam 6 gelas berukuran sama. Berapa liter isi jus jeruk pada setiap gelas?",opts:["0,03 liter","0,3 liter","0,4 liter","3,0 liter"],a:1,p:"Isi setiap gelas = 1,8 ÷ 6 = 0,3 liter. Cek: 0,3 × 6 = 1,8 ✔"},
+{cat:"pecahan",type:"pg",q:"Dalam keranjang terdapat 60 buah mangga. Sebanyak 2/5 bagian dari mangga tersebut masih mentah, sedangkan sisanya sudah matang. Berapa banyak mangga yang sudah matang?",opts:["24 buah","30 buah","36 buah","40 buah"],a:2,p:"Bagian mangga matang = 1 − 2/5 = 3/5 bagian. Banyak mangga matang = 3/5 × 60 = 36 buah."},
+{cat:"desimal",type:"pg",q:"Pak Budi memanen 25,5 kg rambutan. Sebanyak 10,25 kg diberikan kepada tetangga, lalu Pak Budi memetik lagi 5,75 kg dari kebunnya. Berapa kilogram rambutan Pak Budi sekarang?",opts:["20,0 kg","21,0 kg","21,5 kg","30,0 kg"],a:1,p:"Sisa rambutan = 25,5 − 10,25 + 5,75 = 15,25 + 5,75 = 21,0 kg. Kerjakan dari kiri ke kanan sesuai urutan kejadian."},
+{cat:"persen",type:"pg",q:"Hasil ulangan matematika Budi mendapat nilai 80 dari skor maksimal 100. Berapa persen ketuntasan nilai ulangan Budi?",opts:["8%","20%","80%","85%"],a:2,p:"Persentase nilai = 80/100 × 100% = 80%. Skor maksimal selalu menjadi penyebut."},
+{cat:"desimal",type:"pg",q:"Sebidang tanah berbentuk persegi panjang memiliki panjang 12,5 meter dan lebar 8,4 meter. Berapa meter persegi luas tanah tersebut?",opts:["100,5 m²","104,0 m²","105,0 m²","108,5 m²"],a:2,p:"Luas tanah = panjang × lebar = 12,5 × 8,4 = 105,0 m². Hitung 125 × 84 = 10.500, lalu geser koma 2 tempat."},
+{cat:"pecahan",type:"pg",q:"Ibu membuat 4 loyang kue bolu. Setiap loyang membutuhkan 3/8 kg tepung terigu. Berapa kilogram total tepung terigu yang diperlukan Ibu?",opts:["1 1/4 kg","1 1/2 kg","1 3/4 kg","2 kg"],a:1,p:"Total tepung = 4 × 3/8 = 12/8 = 3/2 = 1 1/2 kg. Kalikan pembilangnya saja (4 × 3), sederhanakan, lalu ubah ke bentuk campuran."},
+{cat:"persen",type:"pg",q:"Siti memiliki uang saku Rp20.000,00. Sebanyak 35% dari uang tersebut ditabung, 0,4 bagian dibelikan alat tulis, dan sisanya untuk membeli makanan. Berapa rupiah uang yang digunakan Siti untuk membeli makanan?",opts:["Rp4.000,00","Rp5.000,00","Rp6.000,00","Rp7.000,00"],a:1,p:"Uang ditabung = 35% × Rp20.000,00 = Rp7.000,00. Uang alat tulis = 0,4 × Rp20.000,00 = Rp8.000,00. Sisa untuk makanan = Rp20.000,00 − (Rp7.000,00 + Rp8.000,00) = Rp5.000,00."},
+{cat:"desimal",type:"pg",q:"Paman membeli 2 1/4 kg jeruk dan 1,5 kg apel. Berapa kilogram berat seluruh buah yang dibeli Paman?",opts:["3,25 kg","3,50 kg","3,75 kg","4,25 kg"],a:2,p:"Ubah ke desimal: 2 1/4 = 2,25 kg. Berat seluruh buah = 2,25 + 1,5 = 3,75 kg."},
+{cat:"desimal",type:"pg",q:"Sebuah tangki air berisi 45,6 liter air. Air tersebut dialirkan melalui keran sehingga setiap menit berkurang 3,8 liter. Dalam berapa menit air di dalam tangki tersebut akan habis?",opts:["11 menit","12 menit","13 menit","14 menit"],a:1,p:"Waktu hingga habis = 45,6 ÷ 3,8 = 456 ÷ 38 = 12 menit. Cek: 3,8 × 12 = 45,6 ✔"},
+{cat:"pecahan",type:"pg",q:"Andi membaca sebuah buku cerita selama tiga hari. Hari pertama ia membaca 1/3 bagian buku, hari kedua ia membaca 2/5 bagian buku. Berapa bagian buku yang dibaca Andi pada hari ketiga hingga selesai?",opts:["3/15 bagian","4/15 bagian","7/15 bagian","11/15 bagian"],a:1,p:"Bagian hari pertama & kedua = 1/3 + 2/5 = 5/15 + 6/15 = 11/15. Bagian hari ketiga = 1 − 11/15 = 4/15 bagian."},
+{cat:"persen",type:"pg",q:"Jumlah penduduk di sebuah desa adalah 800 orang. Sebanyak 45% penduduknya bekerja sebagai petani, 30% sebagai pedagang, dan sisanya bekerja sebagai pegawai. Berapa banyak penduduk yang bekerja sebagai pegawai?",opts:["160 orang","200 orang","240 orang","360 orang"],a:1,p:"Persentase pegawai = 100% − (45% + 30%) = 25%. Banyak pegawai = 25% × 800 = 1/4 × 800 = 200 orang."},
+{cat:"pecahan",type:"pg",q:"Dina memiliki pita sepanjang 4 1/2 meter. Pita tersebut dipotong menjadi 3 bagian yang sama panjang untuk menghias kado. Berapa meter panjang setiap potongan pita Dina?",opts:["1 1/4 meter","1 1/2 meter","1 3/4 meter","2 1/2 meter"],a:1,p:"Panjang tiap potongan = 4 1/2 ÷ 3 = 9/2 × 1/3 = 3/2 = 1 1/2 meter."},
+{cat:"desimal",type:"pg",q:"Harga 1 kg mangga adalah Rp16.000,00. Jika Ibu membeli 2,75 kg mangga, berapa rupiah uang yang harus dibayarkan Ibu?",opts:["Rp42.000,00","Rp44.000,00","Rp46.000,00","Rp48.000,00"],a:1,p:"Harga bayar = 2,75 × Rp16.000,00 = Rp44.000,00. Hitung 275 × 160 = 44.000, lalu geser koma 2 tempat."},
+{cat:"pecahan",type:"pg",q:"Sebuah toko buku memiliki persediaan 240 buku tulis. Pada hari Senin terjual 15% dari persediaan, dan pada hari Selasa terjual 1/4 dari persediaan awal. Berapa sisa buku tulis di toko tersebut sekarang?",opts:["96 buku","124 buku","144 buku","156 buku"],a:2,p:"Terjual Senin = 15% × 240 = 36 buku. Terjual Selasa = 1/4 × 240 = 60 buku. Sisa buku = 240 − (36 + 60) = 240 − 96 = 144 buku."},
+{cat:"desimal",type:"pg",q:"Jarak rumah Edo ke taman kota adalah 3 3/5 km. Edo sudah bersepeda sejauh 1,85 km. Berapa kilometer sisa jarak yang harus ditempuh Edo untuk sampai di taman kota?",opts:["1,65 km","1,75 km","1,85 km","2,15 km"],a:1,p:"Jarak total = 3 3/5 = 3,6 km. Sisa jarak = 3,60 − 1,85 = 1,75 km."},
+{cat:"pecahan",type:"pg",q:"Pak Rahmat memiliki kebun seluas 600 m². Sebanyak 0,35 bagian ditanami jagung, 2/5 bagian ditanami singkong, dan sisanya dibuat kolam ikan. Berapa meter persegi luas kolam ikan Pak Rahmat?",opts:["120 m²","150 m²","210 m²","240 m²"],a:1,p:"Luas jagung = 0,35 × 600 = 210 m². Luas singkong = 2/5 × 600 = 240 m². Luas kolam ikan = 600 − (210 + 240) = 150 m²."},
+{cat:"persen",type:"pg",q:"Berat badan Lani pada bulan lalu adalah 32,5 kg. Bulan ini berat badannya naik sebesar 4%. Berapa kilogram berat badan Lani sekarang?",opts:["33,5 kg","33,8 kg","34,0 kg","36,5 kg"],a:1,p:"Kenaikan berat = 4% × 32,5 = 0,04 × 32,5 = 1,3 kg. Berat badan sekarang = 32,5 + 1,3 = 33,8 kg."},
+{cat:"pecahan",type:"pg",q:"Ibu membeli 5 botol minyak goreng. Setiap botol berisi 1 1/5 liter minyak. Semua minyak tersebut dituangkan ke dalam jerigen yang sudah berisi 2,4 liter minyak. Berapa liter total minyak goreng di dalam jerigen sekarang?",opts:["7,4 liter","8,0 liter","8,4 liter","9,0 liter"],a:2,p:"Minyak dari 5 botol = 5 × 1 1/5 = 5 × 6/5 = 6 liter. Total minyak di jerigen = 6 + 2,4 = 8,4 liter."},
+{cat:"desimal",type:"pg",q:"Sebuah sepeda motor menempuh jarak 48 km dengan menghabiskan 1,2 liter bensin. Berapa kilometer jarak yang dapat ditempuh sepeda motor tersebut jika menggunakan 3,5 liter bensin?",opts:["120 km","135 km","140 km","150 km"],a:2,p:"Jarak per liter = 48 ÷ 1,2 = 40 km/liter. Jarak untuk 3,5 liter = 3,5 × 40 = 140 km."},
+{cat:"campur",type:"pg",q:"Uang tabungan Dani berbanding uang tabungan Riko adalah 3 : 5. Jika jumlah tabungan mereka berdua adalah Rp320.000,00, berapa rupiah besar tabungan Dani?",opts:["Rp100.000,00","Rp120.000,00","Rp160.000,00","Rp200.000,00"],a:1,p:"Jumlah perbandingan = 3 + 5 = 8 bagian. Tabungan Dani = 3/8 × Rp320.000,00 = Rp120.000,00."},
+{cat:"persen",type:"pg",q:"Pak Hendra memanen 1,2 ton padi. Sebanyak 65% dari hasil panen dijual ke koperasi, sedangkan sisanya disimpan di lumbung. Berapa kilogram padi yang disimpan Pak Hendra di lumbung? (1 ton = 1.000 kg)",opts:["350 kg","420 kg","480 kg","780 kg"],a:1,p:"Total panen = 1,2 × 1.000 = 1.200 kg. Persentase disimpan = 100% − 65% = 35%. Padi disimpan = 35% × 1.200 = 420 kg."},
+{cat:"pecahan",type:"pg",q:"Kakek mempunyai kayu sepanjang 6 2/5 meter. Kayu tersebut dipotong 1,6 meter untuk membuat rak, lalu sisanya dipotong menjadi 4 bagian sama panjang. Berapa meter panjang setiap potongan kayu terakhir?",opts:["1,2 meter","1,4 meter","1,6 meter","2,0 meter"],a:0,p:"Panjang awal = 6 2/5 = 6,4 meter. Sisa setelah dipotong rak = 6,4 − 1,6 = 4,8 meter. Panjang tiap potongan akhir = 4,8 ÷ 4 = 1,2 meter."},
+{cat:"persen",type:"pg",q:"Sebuah baju seharga Rp120.000,00 mendapat diskon 25%. Karena membayar menggunakan kartu anggota, pembeli mendapat tambahan potongan harga sebesar 10% dari harga setelah diskon pertama. Berapa rupiah harga akhir baju tersebut?",opts:["Rp78.000,00","Rp81.000,00","Rp84.000,00","Rp90.000,00"],a:1,p:"Diskon pertama = 25% × Rp120.000,00 = Rp30.000,00. Harga setelah diskon pertama = Rp90.000,00. Diskon kedua = 10% × Rp90.000,00 = Rp9.000,00. Harga akhir = Rp90.000,00 − Rp9.000,00 = Rp81.000,00."}
+];
+
+const KESIMPULAN = [
+{i:"🍰",t:"Pecahan Biasa &amp; Campuran",d:"Sebelum menjumlah atau mengurang, samakan penyebut dengan KPK: 1 1/2 − 2/5 → 15/10 − 4/10 = 11/10. Pecahan campuran diubah dulu ke pecahan biasa (1 1/2 = 3/2) atau desimal (2 1/4 = 2,25). Pembagian pecahan = kalikan dengan kebalikan: 3 3/4 ÷ 3/4 = 15/4 × 4/3 = 5.",s:"Soal 4, 7, 9, 13, 17, 19, 21, 23, 25, 29"},
+{i:"🔢",t:"Desimal",d:"Saat menjumlah dan mengurang, koma ditulis lurus (2,50 − 1,25). Saat mengali, hitung tanpa koma dulu lalu geser koma sebanyak angka di belakang koma: 12,5 × 8,4 = 105,0. Pembagian desimal bisa dijadikan bilangan bulat: 45,6 ÷ 3,8 = 456 ÷ 38 = 12. Selalu cek jawaban dengan perkalian balik.",s:"Soal 2, 5, 8, 10, 12, 15, 16, 20, 22, 26"},
+{i:"💯",t:"Persen",d:"Persen artinya per seratus: 25% = 25/100 = 0,25 = 1/4. Untuk soal cerita, hitung persen × jumlah (25% × 40 = 10). Diskon = potongan harga dari harga awal; sisa = 100% − persen yang terpakai. Kalau ada dua diskon berturut-turut, diskon kedua dihitung dari harga setelah diskon pertama, bukan dari harga awal!",s:"Soal 3, 6, 11, 14, 18, 24, 28, 30"},
+{i:"🔀",t:"Campuran &amp; Perbandingan",d:"Satu soal bisa memuat beberapa bentuk sekaligus: 3/8 + 0,25 + 15,5% — ubah semuanya ke satu bentuk dulu (37,5% + 25% + 15,5% = 78%). Perbandingan 3 : 5 berarti jumlah bagian 3 + 5 = 8, dan bagian seseorang = perbandingannya ÷ jumlah bagian × total.",s:"Soal 1, 27"},
+{i:"🧠",t:"Strategi Persiapan SMP",d:"Tulis yang diketahui dari cerita, ubah semua bilangan ke bentuk yang sama (semua pecahan, semua desimal, atau semua persen), hitung bertahap dari kiri, lalu cek dengan perkiraan. Kenali hubungan tiga bentuk: 0,5 = 5/10 = 50%. Salah tidak mengurangi poin — kerjakan semua soal dengan jujur dan teliti!",s:"Seluruh 30 soal"}
+];
+
+/* ================= LOGIKA PERMAINAN ================= */
+const GOOD = ["Hebat! 🎉","Keren! 🌟","Mantap! 👍","Pintar sekali! 💪","Wah, tepat! 😃","Correct! ✅"];
+const BAD  = ["Belum tepat, semangat! 🔁","Hampir! Baca pembahasannya ya 🙏","Tidak apa-apa, belajar dari pembahasan! 💡","Coba perhatikan lagi ya 🙂"];
+const TOTAL = 30;
+
+let MENIT = 45, S = null, audioCtx = null, soundOn = true;
+
+function initAudio(){ if(!audioCtx){ try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){} } }
+function tone(f, t0, dur, type, vol){
+  if(!audioCtx || !soundOn) return;
+  try{
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type || 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(vol || .16, audioCtx.currentTime + t0);
+    g.gain.exponentialRampToValueAtTime(.001, audioCtx.currentTime + t0 + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(audioCtx.currentTime + t0); o.stop(audioCtx.currentTime + t0 + dur + .05);
+  }catch(e){}
+}
+const sfx = {
+  ok(){ tone(660,0,.12); tone(880,.12,.2); },
+  no(){ tone(220,0,.25,'square',.07); },
+  gem(){ tone(1568,0,.12,'triangle',.1); tone(2093,.1,.18,'triangle',.08); },
+  click(){ tone(500,0,.06,'sine',.07); },
+  win(){ [523,659,784,1047].forEach((f,i)=>tone(f,i*.15,.3,'triangle',.13)); }
+};
+
+function fmtDur(sec){
+  const m = Math.floor(sec/60), s = Math.round(sec%60);
+  if(m > 0) return m + " menit " + s + " detik";
+  return s + " detik";
+}
+function toast(txt){
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = txt;
+  document.body.appendChild(t); setTimeout(()=>t.remove(), 1400);
+}
+function sparkles(){
+  const card = $('#qcard'), r = card.getBoundingClientRect();
+  const chars = ['💎','✨','💎','⭐','✨'];
+  for(let i=0;i<5;i++){
+    const sp = document.createElement('span'); sp.className = 'sparkle';
+    sp.textContent = chars[i];
+    sp.style.left = (r.left + r.width*.25 + Math.random()*r.width*.5) + 'px';
+    sp.style.top  = (r.top  + r.height*.4) + 'px';
+    sp.style.animationDelay = (i*.08) + 's';
+    document.body.appendChild(sp); setTimeout(()=>sp.remove(), 1300);
+  }
+}
+function updateDiamonds(){
+  $('#diam-text').textContent = S.diamonds;
+  const el = $('#stat-diam');
+  el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+}
+function buildDots(){
+  $('#dots').innerHTML = QS.map((q,i)=>'<span class="dot" title="Soal '+(i+1)+'"></span>').join('');
+}
+function drawTimer(){
+  const m = Math.floor(S.left/60), s = S.left%60;
+  $('#timer-text').textContent = m + ':' + String(s).padStart(2,'0');
+  const el = $('#stat-timer');
+  el.classList.toggle('warn', S.left <= 300 && S.left > 60);
+  el.classList.toggle('danger', S.left <= 60);
+}
+function tick(){
+  if(!S || S.done) return;
+  S.left--;
+  if(S.left <= 0){ S.left = 0; S.timeUp = true; clearInterval(S.timerId); onTimeUp(); }
+  drawTimer();
+}
+function onTimeUp(){
+  $('#btn-plus').disabled = true;
+  $('#quiz-alerts').innerHTML = '<div class="timeup-banner">⏰ WAKTU HABIS! Kamu masih bisa melanjutkan soal, tetapi bonus diamond ×2/×3 tidak berlaku lagi. Diamond dari jawaban benar tetap kamu dapatkan. Tetap semangat! 💪</div>';
+  tone(180,0,.4,'square',.1); tone(150,.4,.4,'square',.08);
+}
+
+/* ---------- pemilih waktu & mulai ---------- */
+const PRESETS = [30, 45, 60, 90, 120];
+const inp = $('#inp-name'), btnStart = $('#btn-start'), inpTime = $('#inp-time');
+inpTime.value = MENIT;
+
+function renderTimeChips(){
+  $('#timeopts').innerHTML = PRESETS.map(v =>
+    '<button type="button" class="tchip' + (v === MENIT ? ' sel' : '') + '" data-m="' + v + '">' + v + ' menit</button>').join('');
+  $$('#timeopts .tchip').forEach(b => b.addEventListener('click', ()=>{
+    MENIT = parseInt(b.dataset.m, 10);
+    inpTime.value = MENIT;
+    $$('#timeopts .tchip').forEach(x => x.classList.toggle('sel', x === b));
+    updateStartBtn(); sfx.click();
+  }));
+}
+function updateStartBtn(){
+  const v = parseInt(inpTime.value, 10);
+  const okTime = !isNaN(v) && v >= 10 && v <= 180;
+  if(okTime) MENIT = v;
+  $$('#timeopts .tchip').forEach(x => x.classList.toggle('sel', parseInt(x.dataset.m,10) === MENIT && okTime));
+  btnStart.disabled = inp.value.trim().length === 0 || !okTime;
+}
+renderTimeChips();
+inp.addEventListener('input', updateStartBtn);
+inp.addEventListener('keydown', e=>{ if(e.key === 'Enter' && !btnStart.disabled) start(); });
+inpTime.addEventListener('input', updateStartBtn);
+btnStart.addEventListener('click', start);
+
+function start(){
+  initAudio();
+  S = {
+    name: inp.value.trim().replace(/\s+/g,' ').slice(0,30),
+    minutes: MENIT,
+    i: 0, diamonds: 0, results: [], durations: [],
+    left: MENIT * 60, timeUp: false, uses15: 0, finalLeft: null,
+    t0: Date.now(), qStart: Date.now(), done: false, chosen: null, checked: false, timerId: null
+  };
+  $('#who').textContent = '🧑‍🎓 ' + S.name;
+  $('#quiz-alerts').innerHTML = '';
+  $('#btn-plus').disabled = false;
+  $('#screen-cover').classList.remove('active');
+  $('#screen-result').classList.remove('active');
+  $('#screen-quiz').classList.add('active');
+  buildDots();
+  renderQ();
+  drawTimer();
+  clearInterval(S.timerId);
+  S.timerId = setInterval(tick, 1000);
+  window.scrollTo({top:0});
+}
+
+/* ---------- render soal ---------- */
+function renderQ(){
+  const q = QS[S.i], cat = CATS[q.cat];
+  S.chosen = null; S.checked = false; S.qStart = Date.now();
+  $$('#dots .dot').forEach((d,idx)=>d.classList.toggle('cur', idx === S.i));
+  $('#stat-prog').textContent = '📊 ' + (S.i+1) + '/' + TOTAL;
+
+  let html = '<div class="qmeta">' +
+    '<span class="chip" style="--c:' + cat.c + '">' + cat.l + '</span>' +
+    '<span class="chip muted">Pilihan Ganda • A–' + 'ABCD'[q.opts.length-1] + '</span>' +
+    '<span class="qnum">Soal ' + (S.i+1) + ' / ' + TOTAL + '</span></div>' +
+    '<div class="qtext">' + q.q + '</div>';
+  if(q.svg) html += '<div class="qimg">' + q.svg + '</div>';
+  if(q.extra) html += q.extra;
+  if(q.q2) html += '<div class="qtext qtext2">' + q.q2 + '</div>';
+
+  html += '<div class="opts">' + q.opts.map((o,idx)=>
+      '<button class="opt" data-i="' + idx + '"><span class="badge">' + 'abcd'[idx] + '</span><span class="otxt">' + o + '</span></button>').join('') + '</div>' +
+      '<div class="hint">👆 Pilih satu jawaban, lalu tekan Cek Jawaban</div>' +
+    '<div class="actrow"><button id="btn-check" class="btn check" disabled>✔️ Cek Jawaban</button></div>' +
+    '<div id="fb"></div>' +
+    '<div class="actrow" id="nextrow" hidden><button id="btn-next" class="btn next">' +
+    (S.i === TOTAL-1 ? '🏆 Lihat Hasil' : 'Soal Berikutnya ➜') + '</button></div>';
+
+  $('#qcard').innerHTML = html;
+
+  $$('#qcard .opt').forEach(b=>{
+    b.addEventListener('click', ()=>pick(parseInt(b.dataset.i,10), b));
+  });
+  $('#btn-check').addEventListener('click', tryCheck);
+  $('#btn-next').addEventListener('click', ()=>{
+    sfx.click();
+    if(S.i === TOTAL-1){ finish(); }
+    else { S.i++; renderQ(); window.scrollTo({top:0, behavior:'smooth'}); }
+  });
+}
+
+function pick(i, btn){
+  if(S.checked) return;
+  S.chosen = i;
+  $$('#qcard .opt').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  $('#btn-check').disabled = false;
+  sfx.click();
+}
+
+/* ---------- cek jawaban ---------- */
+function tryCheck(){
+  if(!S || S.checked) return;
+  const q = QS[S.i];
+  if(S.chosen === null) return;
+  const ok = S.chosen === q.a;
+  S.checked = true;
+  const dur = Math.max(1, Math.round((Date.now() - S.qStart)/1000));
+  S.durations.push(dur);
+  S.results.push({ok: ok, chosen: S.chosen});
+
+  if(S.i === TOTAL-1){
+    clearInterval(S.timerId);
+    S.finalLeft = S.left;
+    $('#btn-plus').disabled = true;
+  }
+  if(ok){
+    S.diamonds++;
+    sfx.ok(); setTimeout(()=>sfx.gem(), 150);
+    updateDiamonds(); sparkles();
+  } else {
+    sfx.no();
+  }
+
+  $$('#qcard .opt').forEach(b=>{
+    b.disabled = true;
+    const idx = parseInt(b.dataset.i,10);
+    if(idx === q.a) b.classList.add('correct');
+    else if(!ok && idx === S.chosen) b.classList.add('wrongpick');
+    else b.classList.add('dim');
+  });
+  $('#btn-check').disabled = true;
+
+  const rightText = '<b>' + 'abcd'[q.a] + '. ' + q.opts[q.a] + '</b>';
+  let fb;
+  if(ok){
+    fb = '<div class="feedback good">' + GOOD[Math.floor(Math.random()*GOOD.length)] + ' Jawabanmu benar, +1 💎 diamond!</div>';
+  } else {
+    fb = '<div class="feedback bad">' + BAD[Math.floor(Math.random()*BAD.length)] + ' Jawaban yang benar: ' + rightText + '</div>';
+  }
+  fb += '<div class="pemb"><h3>💡 Pembahasan</h3><p>' + q.p + '</p></div>';
+  $('#fb').innerHTML = fb;
+  $$('#dots .dot')[S.i].classList.remove('cur');
+  $$('#dots .dot')[S.i].classList.add(ok ? 'ok' : 'no');
+  $('#nextrow').hidden = false;
+}
+
+/* ---------- tombol HUD ---------- */
+$('#btn-plus').addEventListener('click', ()=>{
+  if(!S || S.timeUp || S.done) return;
+  S.left += 15; S.uses15++;
+  drawTimer(); sfx.click();
+  toast('⏱️ +15 detik ditambahkan! (dipakai ' + S.uses15 + '×)');
+});
+$('#btn-sound').addEventListener('click', function(){
+  soundOn = !soundOn;
+  this.textContent = soundOn ? '🔊' : '🔇';
+  if(soundOn){ initAudio(); sfx.click(); }
+});
+$('#btn-end').addEventListener('click', ()=>{
+  if(!S || S.done) return;
+  if(confirm('Akhiri latihan sekarang dan lihat hasil? Soal yang belum dijawab akan dianggap kosong (poin 0).')) finish();
+});
+
+/* ---------- selesai & hasil ---------- */
+function finish(){
+  if(!S || S.done) return;
+  S.done = true; clearInterval(S.timerId);
+  if(S.finalLeft === null) S.finalLeft = S.left;
+  const answered = S.results.length;
+  const correct = S.results.filter(r=>r.ok).length;
+  const wrong = answered - correct;
+  const kosong = TOTAL - answered;
+  const elapsed = Math.max(1, Math.round((Date.now() - S.t0)/1000));
+  const avg = answered ? S.durations.reduce((a,b)=>a+b,0) / answered : 0;
+  const tuntas = answered === TOTAL;
+  const inTime = tuntas && S.finalLeft > 0;
+  const mult = inTime ? (correct === TOTAL ? 3 : 2) : 1;
+  const total = S.diamonds * mult;
+  const nilai = Math.round(correct / TOTAL * 100);
+  const poin = correct;
+  const salahNo = S.results.map((r,i)=>r.ok ? null : (i+1)).filter(Boolean);
+  const multMsg = mult === 3
+    ? '🤩 LUAR BIASA, ' + S.name + '! Semua jawaban benar dan selesai sebelum waktu habis. Diamond-mu dijadikan 3 kali lipat!'
+    : mult === 2
+    ? '✨ Hebat, ' + S.name + '! Kamu menyelesaikan seluruh 30 soal sebelum waktu habis, jadi diamond-mu dijadikan 2 kali lipat!'
+    : (S.timeUp
+      ? '⏰ Waktu sudah habis sebelum seluruh soal selesai, sehingga bonus ×2/×3 tidak berlaku. Jangan menyerah — coba lagi dan kejar bonusnya!'
+      : '📝 Kamu mengakhiri latihan sebelum menyelesaikan seluruh soal. Kerjakan seluruh 30 soal sebelum waktu habis untuk mendapat bonus ×2/×3!');
+
+  let dotsHtml = S.results.map((r,i)=>'<span class="dot ' + (r.ok?'ok':'no') + '" title="Soal ' + (i+1) + '"></span>').join('');
+  for(let i=S.results.length;i<TOTAL;i++) dotsHtml += '<span class="dot" title="Soal ' + (i+1) + ' (tidak dijawab)"></span>';
+
+  let review;
+  if(wrong === 0 && tuntas){
+    review = '<div class="perfectmsg">🎉 Luar biasa! Seluruh ' + TOTAL + ' soal jawabanmu benar. Kamu sudah siap menghadapi matematika SMP!</div>';
+  } else if(wrong === 0){
+    review = '<div class="perfectmsg">🎉 Semua soal yang kamu kerjakan benar! Masih ada ' + kosong + ' soal yang belum dijawab — setiap jawaban benar bernilai 1 poin, jadi kerjakan semuanya!</div>';
+  } else {
+    review = '<div class="wronglist">📚 Soal yang masih salah: <b>' + salahNo.join(', ') + '</b>' +
+      (kosong > 0 ? ' • Soal yang belum dijawab: <b>' + Array.from({length:kosong},(_,k)=>answered+k+1).join(', ') + '</b>' : '') +
+      '.<br>👉 Baca kembali pembahasan pada soal-soal tersebut, lalu minta gurumu menjelaskan bagian yang masih sulit.</div>';
+  }
+
+  const KCOL = {"Pecahan Biasa & Campuran":"#2563eb","Desimal":"#e11d48","Persen":"#ea580c","Campuran & Perbandingan":"#7c3aed","Strategi Persiapan SMP":"#d97706"};
+  const kcards = KESIMPULAN.map(k=>
+    '<div class="kcard" style="--c:' + (KCOL[k.t] || '#7c3aed') + '">' +
+    '<h3>' + esc(k.i) + ' ' + esc(k.t) + '</h3><p>' + esc(k.d) + '</p><div class="soal">' + esc(k.s) + '</div></div>').join('');
+
+  $('#res-card').innerHTML =
+    '<div class="res-head"><div class="trophy">' + (mult === 3 ? '🏆' : correct >= 24 ? '🥇' : '🎓') + '</div>' +
+    '<h1>Hasil Latihan: ' + S.name + '</h1>' +
+    '<p>Operasi Hitung Bilangan Rasional • Persiapan Masuk SMP</p></div>' +
+
+    '<div class="stats">' +
+    '<div class="statcard"><div class="num">✅ ' + correct + '</div><div class="lbl">Jawaban Benar</div></div>' +
+    '<div class="statcard"><div class="num">❌ ' + wrong + '</div><div class="lbl">Jawaban Salah (0 poin)</div></div>' +
+    '<div class="statcard"><div class="num">⚪ ' + kosong + '</div><div class="lbl">Tidak Dijawab (0 poin)</div></div>' +
+    '<div class="statcard"><div class="num">' + (tuntas ? TOTAL + '/' + TOTAL : answered + '/' + TOTAL) + '</div><div class="lbl">Soal Dikerjakan</div></div>' +
+    '<div class="statcard"><div class="num">' + poin + '</div><div class="lbl">Poin (setiap jawaban benar = 1)</div></div>' +
+    '<div class="statcard"><div class="num">' + nilai + '</div><div class="lbl">Nilai (0–100)</div></div>' +
+    '<div class="statcard"><div class="num">⏱️ ' + fmtDur(elapsed) + '</div><div class="lbl">Total Waktu Pengerjaan</div></div>' +
+    '<div class="statcard"><div class="num">⏱️ ' + fmtDur(avg) + '</div><div class="lbl">Rata-rata Waktu per Soal</div></div>' +
+    '<div class="statcard"><div class="num">⏰ ' + fmtDur(S.finalLeft) + '</div><div class="lbl">Sisa Waktu (dari ' + S.minutes + ' menit)</div></div>' +
+    '<div class="statcard"><div class="num">➕ ' + S.uses15 + '×</div><div class="lbl">Tombol +15 Detik Digunakan</div></div>' +
+    '</div>' +
+
+    '<div class="diambox">' +
+    '<div class="lbl">💎 PEROLEHAN DIAMOND 💎</div>' +
+    '<div class="big">💎 ' + total + '</div>' +
+    '<div class="mult">' + (mult === 3 ? 'BONUS SEMPURNA ×3' : mult === 2 ? 'BONUS TEPAT WAKTU ×2' : 'TANPA BONUS') + '</div>' +
+    '<div class="sub">Diamond dari jawaban benar: <b>' + S.diamonds + '</b> × ' + mult + ' = <b>' + total + ' diamond</b><br>' + multMsg + '</div>' +
+    '</div>' +
+
+    '<div class="review"><h2>📝 Hasil Pengerjaan</h2>' +
+    '<div class="dots r">' + dotsHtml + '</div>' + review + '</div>' +
+
+    '<div class="kesimpulan"><h2>📚 Kesimpulan Materi</h2>' +
+    '<p class="kintro">Ini ringkasan materi bilangan rasional sebagai persiapan masuk SMP. Bacalah kembali bagian yang masih terasa sulit, lalu berlatihlah lagi supaya makin mahir menghitung pecahan, desimal, dan persen.</p>' +
+    '<div class="kgrid">' + kcards + '</div></div>' +
+
+    '<button id="btn-again" class="btn again">🔄 Ulangi Latihan</button>' +
+    '<p class="note-footer">Media Latihan Interaktif • Bilangan Rasional: Pecahan Biasa &amp; Campuran, Desimal, Persen • Persiapan Masuk SMP</p>';
+
+  $('#btn-again').addEventListener('click', ()=>location.reload());
+  $('#screen-quiz').classList.remove('active');
+  $('#screen-result').classList.add('active');
+  window.scrollTo({top:0});
+  sfx.win();
+  if(mult === 3) confetti(160);
+  else if(correct >= 20) confetti(90);
+}
+
+/* ---------- konfeti ---------- */
+function confetti(n){
+  const c = $('#confetti'), ctx = c.getContext('2d');
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  c.style.display = 'block';
+  const colors = ['#fbbf24','#f472b6','#34d399','#60a5fa','#c084fc','#f87171'];
+  const parts = Array.from({length:n},()=>({
+    x: Math.random()*c.width, y: -20 - Math.random()*c.height*.4,
+    w: 6+Math.random()*8, h: 8+Math.random()*10,
+    vy: 2+Math.random()*3.2, vx: -1.5+Math.random()*3,
+    rot: Math.random()*Math.PI, vr: -.1+Math.random()*.2,
+    col: colors[(Math.random()*colors.length)|0]
+  }));
+  let frames = 0;
+  (function loop(){
+    ctx.clearRect(0,0,c.width,c.height);
+    parts.forEach(p=>{
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = p.col; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore();
+    });
+    frames++;
+    if(frames < 300){ requestAnimationFrame(loop); } else { c.style.display = 'none'; }
+  })();
+}
+
+/* ---------- keyboard ---------- */
+document.addEventListener('keydown', e=>{
+  if(!S || S.done || !$('#screen-quiz').classList.contains('active')) return;
+  if(e.key === 'Enter'){
+    const tag = e.target && e.target.tagName ? e.target.tagName : '';
+    if(tag === 'INPUT' || tag === 'BUTTON') return;
+    if(!S.checked){ tryCheck(); }
+    else { const nb = $('#btn-next'); if(nb && !$('#nextrow').hidden) nb.click(); }
+  } else {
+    const map = {'1':0,'2':1,'3':2,'4':3,'a':0,'b':1,'c':2,'d':3};
+    const k = e.key.toLowerCase();
+    if(k in map){ const b = $$('#qcard .opt')[map[k]]; if(b) b.click(); }
+  }
+});
+</script>
+</body>
+</html>
