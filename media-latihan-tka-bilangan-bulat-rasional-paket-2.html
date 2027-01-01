@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media Latihan TKA Matematika SMP — Bilangan Bulat dan Rasional (Paket 2)</title>
+<style>
+:root{
+  --blue:#1e5aa8; --blue-d:#123a6d; --blue-l:#eaf1fb;
+  --green:#1f9d61; --green-l:#e6f6ee;
+  --red:#d64550; --red-l:#fdeaea;
+  --amber:#e8930c; --purple:#7c4dbc; --purple-l:#f1e9fb;
+  --ink:#22314a; --mut:#64748b; --line:#dbe4f0;
+  --bg:#eef3fa; --card:#fff; --rad:14px;
+  --shadow:0 2px 10px rgba(18,58,109,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+#app{max-width:900px;margin:0 auto;padding:16px 14px 46px}
+.hidden{display:none!important}
+.card{background:var(--card);border-radius:var(--rad);box-shadow:var(--shadow);padding:18px;margin:14px 0}
+h1,h2,h3,h4{margin:0 0 8px;line-height:1.3}
+p{margin:0 0 8px}
+button{font-family:inherit;touch-action:manipulation}
+/* ---------- fractions ---------- */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 3px;font-size:.82em;font-weight:600}
+.frac .ftop{padding:0 5px 2px}
+.frac .fbot{border-top:1.6px solid currentColor;padding:2px 5px 0}
+/* ---------- cover ---------- */
+.cover-hero{background:linear-gradient(135deg,#0f3260,#1e5aa8 55%,#2e7cd0);border-radius:18px;color:#fff;padding:28px 22px;text-align:center;box-shadow:var(--shadow)}
+.cover-hero .kicker{letter-spacing:.14em;font-weight:800;font-size:clamp(.66rem,2.4vw,.8rem);opacity:.92;text-transform:uppercase}
+.cover-hero h1{font-size:clamp(1.35rem,4.6vw,2.05rem);margin:8px 0 4px}
+.cover-hero p.sub{margin:8px auto 0;max-width:600px;opacity:.94;font-size:clamp(.85rem,3vw,.95rem)}
+.meta-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.meta-chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);padding:4px 12px;border-radius:999px;font-size:.78rem;font-weight:600}
+.field{margin-bottom:16px}
+.field>label{display:block;font-weight:800;margin:0 0 7px;font-size:.95rem}
+.field .hint{font-size:.8rem;color:var(--mut);margin-top:6px}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:42px;height:42px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:1.25rem;font-weight:800;color:var(--blue);cursor:pointer}
+.stepper button:active{transform:scale(.94)}
+.stepper .stval{min-width:76px;text-align:center;font-weight:800;font-size:1.1rem;background:var(--blue-l);border-radius:10px;padding:9px 10px}
+input[type=text],input[type=number]{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:#fff;color:var(--ink)}
+input:focus{outline:2px solid rgba(30,90,168,.35);border-color:var(--blue)}
+.name-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.chip-btn{padding:6px 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:.85rem;color:var(--blue);font-weight:700}
+.chip-btn.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.howto{background:var(--blue-l);border:1px solid #c6d9f2;border-radius:12px;padding:14px 16px}
+.howto ol{margin:6px 0 0;padding-left:20px}
+.howto li{margin:7px 0;font-size:.9rem}
+.howto b{color:var(--blue-d)}
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:12px;border:none;font-weight:800;font-size:1rem;cursor:pointer;transition:.15s;color:var(--ink)}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:#174a8e}
+.btn-big{font-size:1.1rem;padding:15px 28px;width:100%}
+.btn-outline{background:#fff;border:1.6px solid var(--blue);color:var(--blue)}
+.btn-outline:hover{background:var(--blue-l)}
+.btn-danger{background:var(--red);color:#fff}
+.btn-danger:hover{background:#b93540}
+.btn-ghost{background:#eef2f8;border:1.5px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{background:#e2e9f3}
+.btn:active{transform:scale(.98)}
+/* ---------- quiz header ---------- */
+.qz-top{position:sticky;top:0;z-index:50;background:linear-gradient(135deg,#0f3260,#1e5aa8);color:#fff;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 3px 12px rgba(15,50,96,.28);border-radius:0 0 16px 16px}
+.qz-top .who .nm{font-weight:800;font-size:1.05rem}
+.qz-top .who .rl{font-size:.74rem;opacity:.85}
+.timer-wrap{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.timer-box{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);border-radius:12px;padding:6px 14px;text-align:center}
+.timer-box .tlabel{font-size:.62rem;letter-spacing:.12em;opacity:.85;font-weight:700}
+.timer-box .tval{font-family:ui-monospace,Consolas,monospace;font-weight:800;font-size:1.35rem;line-height:1.05}
+.timer-box.danger{background:rgba(214,69,80,.4);border-color:#ffb4ba;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.72}}
+.btn-plus1{background:var(--amber);color:#fff;border:none;border-radius:12px;padding:11px 15px;font-weight:800;cursor:pointer;font-size:.88rem;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.btn-plus1:hover{background:#c67d06}
+.btn-plus1:active{transform:scale(.94)}
+/* ---------- question ---------- */
+.qmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.badge{padding:4px 12px;border-radius:999px;font-size:.73rem;font-weight:800}
+.b-pg{background:var(--blue-l);color:var(--blue)}
+.b-bs{background:var(--green-l);color:var(--green)}
+.b-pgk{background:var(--purple-l);color:var(--purple)}
+.b-bag{background:#eef2f8;color:var(--mut);border:1px solid var(--line)}
+.b-status{margin-left:auto;font-size:.78rem;font-weight:800;color:var(--mut)}
+.b-status.done{color:var(--green)}
+.qnum{font-size:.78rem;font-weight:800;color:var(--blue);letter-spacing:.08em;text-transform:uppercase}
+.qtext{font-size:1.05rem;margin:4px 0 6px}
+.qhint{font-size:.82rem;color:var(--mut);margin:0 0 10px;font-style:italic}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;border:1.6px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;margin:9px 0;font-size:1rem;transition:.12s;color:var(--ink)}
+.opt:hover{border-color:var(--blue);background:#f6f9fe}
+.opt .ltr{flex:0 0 30px;height:30px;border-radius:50%;background:#eef2f8;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--blue);font-size:.9rem}
+.opt .otxt{flex:1}
+.opt.sel{border-color:var(--blue);background:var(--blue-l);box-shadow:0 0 0 2px rgba(30,90,168,.18)}
+.opt.sel .ltr{background:var(--blue);color:#fff}
+.bs-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:#fff}
+.bs-row .st-lab{flex:0 0 auto;width:27px;height:27px;border-radius:8px;background:var(--blue-l);color:var(--blue);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.bs-row .st-txt{flex:1 1 230px;font-size:.98rem}
+.bs-btns{display:flex;gap:8px}
+.bs-btn{padding:9px 18px;border-radius:10px;border:1.6px solid var(--line);background:#fff;font-weight:800;cursor:pointer;color:var(--mut);font-size:.9rem}
+.bs-btn:hover{border-color:var(--blue)}
+.bs-btn.sel-true{background:var(--green);border-color:var(--green);color:#fff}
+.bs-btn.sel-false{background:var(--red);border-color:var(--red);color:#fff}
+.pgk-row{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;border:1.6px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;margin:9px 0;font-size:1rem;color:var(--ink);transition:.12s}
+.pgk-row:hover{border-color:var(--purple);background:#faf7fe}
+.pgk-row .ck{flex:0 0 26px;height:26px;border-radius:8px;border:2px solid #b9c6da;display:flex;align-items:center;justify-content:center;color:transparent;font-weight:900;margin-top:2px;font-size:.95rem}
+.pgk-row.sel{border-color:var(--purple);background:var(--purple-l);box-shadow:0 0 0 2px rgba(124,77,188,.15)}
+.pgk-row.sel .ck{background:var(--purple);border-color:var(--purple);color:#fff}
+.pgk-row .st-txt{flex:1}
+/* ---------- navigator ---------- */
+.navrow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.navrow .btn{flex:1 1 180px}
+.navgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
+.ng{height:42px;border-radius:10px;border:1.5px solid var(--line);background:#f4f7fb;font-weight:800;font-size:.9rem;cursor:pointer;color:var(--ink)}
+.ng:hover{border-color:var(--blue)}
+.ng.ans{background:var(--green);border-color:var(--green);color:#fff}
+.ng.ok{background:var(--green);border-color:var(--green);color:#fff}
+.ng.bad{background:var(--red);border-color:var(--red);color:#fff}
+.ng.skip{background:#cfd8e6;border-color:#b6c2d4;color:#41506b}
+.ng.cur{outline:3px solid var(--blue);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:.76rem;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+.prog{font-size:.85rem;font-weight:800;color:var(--blue-d);margin-bottom:10px}
+.actrow{display:flex;gap:10px;flex-wrap:wrap}
+.actrow .btn{flex:1 1 210px}
+/* ---------- analysis ---------- */
+.score-card{text-align:center}
+.an-title{font-size:1.15rem;font-weight:800}
+.an-sub{font-size:.85rem;color:var(--mut)}
+.score-flex{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin:12px 0}
+.donut{width:150px;height:150px;flex:0 0 auto}
+.donut .bgc{fill:none;stroke:#e3ebf6;stroke-width:13}
+.donut .fgc{fill:none;stroke:var(--blue);stroke-width:13;stroke-linecap:round}
+.donut text{font-weight:800;fill:var(--ink)}
+.score-big .lab{font-size:.76rem;color:var(--mut);font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.score-big .num{font-size:clamp(2.7rem,9vw,3.7rem);font-weight:900;color:var(--blue);line-height:1.05}
+.score-formula{font-size:.88rem;color:var(--ink);background:#f4f7fb;border:1px solid var(--line);border-radius:10px;padding:8px 14px;display:inline-block;margin-top:4px}
+.stat-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0 6px}
+.stat{flex:1 1 130px;border-radius:12px;padding:12px;text-align:center;max-width:220px}
+.stat .n{font-size:1.5rem;font-weight:900;line-height:1.1}
+.stat .t{font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.st-g{background:var(--green-l);color:var(--green)}
+.st-r{background:var(--red-l);color:var(--red)}
+.st-s{background:#eef2f8;color:var(--mut)}
+.qchips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+.qchip{width:42px;height:38px;border-radius:9px;border:none;font-weight:800;cursor:pointer;font-size:.9rem;transition:.12s}
+.qchip:hover{transform:translateY(-2px)}
+.qchip.g{background:var(--green);color:#fff}
+.qchip.r{background:var(--red);color:#fff}
+.qchip.s{background:#cfd8e6;color:#41506b}
+.empty-note{font-size:.85rem;color:var(--mut);font-style:italic}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.tb{width:100%;border-collapse:collapse;font-size:.9rem;min-width:520px}
+.tb th{background:var(--blue-d);color:#fff;padding:9px 10px;text-align:left;font-size:.82rem}
+.tb td{border:1px solid var(--line);padding:9px 10px}
+.tb tr:nth-child(even) td{background:#f7fafd}
+.tb .best td{background:#fff8e3!important;font-weight:700}
+.bar{height:10px;background:#e3ebf6;border-radius:999px;overflow:hidden;min-width:110px}
+.bar-fill{height:100%;background:var(--blue);border-radius:999px}
+.pemb{background:var(--blue-l);border:1px solid #c6d9f2;border-left:5px solid var(--blue);border-radius:10px;padding:12px 15px;margin-top:16px;text-align:left}
+.pemb h4{color:var(--blue);margin-bottom:6px;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+.pemb p{margin:0;font-size:.95rem}
+/* ---------- review ---------- */
+.rev-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.rev-top .tt{font-weight:800;font-size:1.02rem}
+.mark{font-size:.7rem;font-weight:800;padding:3px 9px;border-radius:999px;letter-spacing:.02em;white-space:nowrap}
+.mk-key{background:var(--blue-l);color:var(--blue);border:1px solid #b8d0ef}
+.mk-good{background:var(--green);color:#fff}
+.mk-bad{background:var(--red);color:#fff}
+.opt.good{border-color:var(--green);background:var(--green-l)}
+.opt.bad{border-color:var(--red);background:var(--red-l)}
+.opt.keymark{border-style:dashed;border-color:var(--blue);background:var(--blue-l)}
+.bs-row.good{border-color:var(--green);background:var(--green-l)}
+.bs-row.bad{border-color:var(--red);background:var(--red-l)}
+.pgk-row.good{border-color:var(--green);background:var(--green-l)}
+.pgk-row.bad{border-color:var(--red);background:var(--red-l)}
+.pgk-row.miss{border-style:dashed;border-color:var(--blue);background:var(--blue-l)}
+.pgk-row.miss .ck{border-color:var(--blue);color:var(--blue)}
+.rev-ans{margin-top:6px}
+.result-banner{border-radius:12px;padding:10px 14px;font-weight:800;margin-bottom:12px;font-size:.92rem}
+.rb-good{background:var(--green-l);color:var(--green);border:1px solid #b5e3cb}
+.rb-bad{background:var(--red-l);color:var(--red);border:1px solid #f3c2c6}
+.rb-skip{background:#eef2f8;color:var(--mut);border:1px solid var(--line)}
+/* ---------- modal & toast ---------- */
+#modal-back{position:fixed;inset:0;background:rgba(15,30,55,.55);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal{background:#fff;border-radius:16px;max-width:440px;width:100%;padding:24px;box-shadow:0 10px 40px rgba(0,0,0,.28);text-align:center}
+.modal h3{margin-bottom:8px}
+.modal .warn{background:var(--amber-l);border:1px solid #f2d19b;border-radius:10px;padding:9px 12px;font-size:.88rem;color:#8a5a06;margin-top:10px}
+.modal .mbtns{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;justify-content:center}
+.modal .mbtns .btn{flex:1 1 150px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#132a4d;color:#fff;padding:11px 20px;border-radius:999px;font-weight:700;font-size:.9rem;opacity:0;pointer-events:none;transition:.25s;z-index:120;max-width:92vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ---------- resume card ---------- */
+.resume-card{border:2px dashed var(--blue);background:var(--blue-l);border-radius:14px;padding:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.resume-card .rt{flex:1 1 260px;font-size:.9rem}
+.resume-card .rt b{color:var(--blue-d)}
+.resume-card .btn{flex:0 0 auto}
+@media(max-width:640px){
+  #app{padding:10px 10px 34px}
+  .card{padding:14px}
+  .actrow .btn,.navrow .btn{flex:1 1 100%}
+  .qz-top{border-radius:0;padding:8px 10px}
+  .timer-box .tval{font-size:1.12rem}
+  .bs-btns{flex:1 1 100%}
+  .bs-btn{flex:1}
+  .b-status{margin-left:0;flex-basis:100%}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ COVER ============ -->
+  <section id="screen-cover">
+    <div class="cover-hero">
+      <div class="kicker">Tes Kemampuan Akademik (TKA) &bull; Matematika SMP &bull; Paket 2</div>
+      <h1>Media Latihan Interaktif<br>Bilangan Bulat &amp; Bilangan Rasional &mdash; Paket 2</h1>
+      <p class="sub">Paket 2 — 30 soal penalaran kontekstual beserta analisis hasil dan pembahasan lengkap di akhir latihan.</p>
+      <div class="meta-chips">
+        <span>📝 10 Pilihan Ganda</span>
+        <span>✅ 10 Benar / Salah</span>
+        <span>☑️ 10 Pilihan Ganda Kompleks</span>
+        <span>⏱ Timer + tombol +1 menit</span>
+      </div>
+    </div>
+
+    <div id="resume-card" class="resume-card hidden" style="margin-top:16px">
+      <div class="rt" id="resume-text"></div>
+      <button class="btn btn-primary" data-act="resume">Lanjutkan Sesi</button>
+      <button class="btn btn-ghost" data-act="discard">Hapus &amp; Mulai Baru</button>
+    </div>
+
+    <div class="card">
+      <h2>🐧 Data Peserta &amp; Waktu</h2>
+      <div class="field">
+        <label>Jumlah siswa yang akan berlatih (1–4)</label>
+        <div class="stepper">
+          <button type="button" data-act="stuMinus" aria-label="Kurangi jumlah siswa">−</button>
+          <div class="stval" id="stu-val">1 siswa</div>
+          <button type="button" data-act="stuPlus" aria-label="Tambah jumlah siswa">+</button>
+        </div>
+        <div class="hint">Klik − / + untuk mengatur jumlah siswa. Setiap siswa mengerjakan soal yang sama secara bergantian di perangkat ini.</div>
+      </div>
+      <div class="field">
+        <label>Nama siswa</label>
+        <div class="name-grid" id="name-wrap"></div>
+      </div>
+      <div class="field" style="margin-bottom:4px">
+        <label>Waktu mengerjakan (menit)</label>
+        <input type="number" id="dur-input" min="1" max="300" value="45" inputmode="numeric">
+        <div class="presets">
+          <button type="button" class="chip-btn" data-act="preset" data-min="30">30 menit</button>
+          <button type="button" class="chip-btn on" data-act="preset" data-min="45">45 menit</button>
+          <button type="button" class="chip-btn" data-act="preset" data-min="60">60 menit</button>
+          <button type="button" class="chip-btn" data-act="preset" data-min="90">90 menit</button>
+        </div>
+        <div class="hint">Waktu berjalan mundur saat latihan dimulai. Jika waktu kurang, gunakan tombol <b>+1 Menit</b> di layar soal — bisa diklik berkali-kali.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📖 Cara Penggunaan</h2>
+      <div class="howto">
+        <ol>
+          <li>Atur <b>jumlah siswa (1–4)</b> lalu tulis <b>nama setiap siswa</b>.</li>
+          <li>Tentukan <b>waktu mengerjakan</b> dalam menit.</li>
+          <li>Klik tombol <b>Mulai Latihan</b>. Soal muncul satu per satu, dimulai dari siswa pertama.</li>
+          <li>Jawab dengan <b>menekan opsi jawaban</b>: pilihan ganda cukup pilih satu (A–D); soal benar/salah pilih <b>Benar</b> atau <b>Salah</b> di setiap pernyataan; pilihan ganda kompleks <b>centang semua pernyataan yang benar</b> (jawaban benar dapat 2, 3, atau 4 pernyataan) — klik lagi untuk membatalkan centang.</li>
+          <li>Gunakan tombol <b>← Sebelumnya / Berikutnya →</b> atau <b>petak nomor soal</b> untuk berpindah soal.</li>
+          <li>Klik <b>Simpan Jawaban</b> agar jawaban tersimpan di perangkat (jawaban juga tersimpan otomatis setiap kali kamu memilih). Jika halaman tertutup, sesi dapat dilanjutkan.</li>
+          <li>Jika waktu hampir habis, klik <b>+1 Menit</b> (boleh berkali-kali). Klik <b>Akhiri Ujian</b> bila sudah selesai; waktu habis akan mengakhiri ujian secara otomatis.</li>
+          <li>Setelah ujian berakhir, muncul <b>analisis hasil</b>: skor, daftar soal benar, soal salah, dan yang tidak dijawab. Klik nomor soal untuk melihat <b>pembahasan</b>, lalu lanjut ke siswa berikutnya.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card" style="text-align:center">
+      <button class="btn btn-primary btn-big" data-act="start">🚀 Mulai Latihan</button>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section id="screen-quiz" class="hidden">
+    <div class="qz-top">
+      <div class="who">
+        <div class="nm" id="who-nm"></div>
+        <div class="rl" id="who-role"></div>
+      </div>
+      <div class="timer-wrap">
+        <div class="timer-box" id="timer-box">
+          <div class="tlabel">SISA WAKTU</div>
+          <div class="tval" id="timer-val">45:00</div>
+        </div>
+        <button class="btn-plus1" data-act="plusMinute">⏱ +1 Menit</button>
+      </div>
+    </div>
+    <div id="quiz-body"></div>
+  </section>
+
+  <!-- ============ ANALYSIS ============ -->
+  <section id="screen-analysis" class="hidden">
+    <div id="analysis-body"></div>
+  </section>
+
+  <!-- ============ REVIEW / PEMBAHASAN ============ -->
+  <section id="screen-review" class="hidden">
+    <div id="review-body"></div>
+  </section>
+
+  <!-- ============ RECAP ============ -->
+  <section id="screen-recap" class="hidden">
+    <div id="recap-body"></div>
+  </section>
+
+</div>
+<div id="toast"></div>
+<div id="modal-back" class="hidden"><div class="modal" id="modal-box"></div></div>
+<script>
+'use strict';
+/* ================= HELPER PECAHAN ================= */
+const F = (n, d) => `<span class="frac"><span class="ftop">${n}</span><span class="fbot">${d}</span></span>`;
+const MIX = (w, n, d) => `${w}<span class="frac"><span class="ftop">${n}</span><span class="fbot">${d}</span></span>`;
+
+/* ================= BANK SOAL (dari naskah PDF Paket 2) ================= */
+const QUESTIONS = [
+  /* ---------- BAGIAN A: PILIHAN GANDA (1-10) ---------- */
+  { n:1, t:'pg', text:`Suhu di sebuah kota pegunungan pada pukul 04.00 adalah −6 °C. Setelah matahari terbit, suhu naik 4 °C setiap 30 menit selama 2 jam. Menjelang sore, turun hujan deras sehingga suhu turun 3 °C setiap jam selama 3 jam. Berapakah suhu kota tersebut sekarang?`,
+    opts:['−1 °C','1 °C','3 °C','5 °C'], key:1,
+    pemb:`2 jam = 120 menit → (120 ÷ 30) × 4 = +16 °C. Sore turun 3 × 3 = −9 °C. Suhu akhir = −6 + 16 − 9 = <b>1 °C</b>. Jawaban: <b>B</b>.` },
+
+  { n:2, t:'pg', text:`Dalam sebuah olimpiade matematika terdapat 50 soal. Setiap jawaban benar diberi skor +5, jawaban salah diberi skor −2, dan tidak dijawab diberi skor 0. Nadine menjawab 36 soal benar dan 4 soal tidak dijawab. Berapakah total skor yang diperoleh Nadine?`,
+    opts:['150','160','164','172'], key:1,
+    pemb:`Benar = 36, kosong = 4, maka salah = 50 − 36 − 4 = 10. Skor = (36 × 5) + (10 × −2) + 0 = 180 − 20 = <b>160</b>. Jawaban: <b>B</b>.` },
+
+  { n:3, t:'pg', text:`Sebuah robot penjelajah bawah air berada pada kedalaman 35 meter di bawah permukaan laut. Robot tersebut naik 14 meter untuk menghindari bangkai kapal, kemudian menyelam kembali sejauh 22 meter. Jika permukaan laut dinyatakan sebagai 0 meter, di posisi manakah robot itu berada sekarang?`,
+    opts:['−43 meter','−41 meter','−27 meter','−13 meter'], key:0,
+    pemb:`Posisi awal −35 m, naik 14 m (+14), menyelam 22 m (−22). Posisi akhir = −35 + 14 − 22 = <b>−43 meter</b>. Jawaban: <b>A</b>.` },
+
+  { n:4, t:'pg', text:`Bibi memiliki ${MIX('6',3,4)} liter minyak goreng. Sebanyak 2,5 liter digunakan untuk menggoreng kerupuk dan ${MIX('1',3,4)} liter diberikan kepada tetangga. Sisa minyak goreng dimasukkan ke dalam botol kecil berkapasitas 0,5 liter. Banyak botol kecil yang terisi penuh adalah …`,
+    opts:['4 botol','5 botol','6 botol','7 botol'], key:1,
+    pemb:`Sisa minyak = 6,75 − 2,5 − 1,75 = 2,5 liter. Banyak botol = 2,5 ÷ 0,5 = <b>5 botol</b>. Jawaban: <b>B</b>.` },
+
+  { n:5, t:'pg', text:`Pak Arman memiliki kebun seluas 900 m². Sebanyak ${F(2,5)} bagian ditanami mangga, ${F(1,3)} bagian ditanami rambutan, dan sisanya ditanami sayur-sayuran. Berapa m² luas kebun yang ditanami sayur-sayuran?`,
+    opts:['180 m²','210 m²','240 m²','300 m²'], key:2,
+    pemb:`Mangga + rambutan = ${F(2,5)} + ${F(1,3)} = ${F(11,15)}. Sayur = ${F(4,15)} × 900 = <b>240 m²</b>. Jawaban: <b>C</b>.` },
+
+  { n:6, t:'pg', text:`Harga sebuah tas sekolah adalah Rp240.000,00. Toko memberikan diskon sebesar 25%. Karena membayar menggunakan kartu pelajar, Fajar mendapat potongan tambahan sebesar ${F(1,10)} dari harga setelah diskon. Berapakah harga akhir yang harus dibayar Fajar?`,
+    opts:['Rp156.000,00','Rp162.000,00','Rp170.000,00','Rp180.000,00'], key:1,
+    pemb:`Setelah diskon 25%: 75% × Rp240.000 = Rp180.000. Potongan tambahan ${F(1,10)} × 180.000 = Rp18.000. Bayar = <b>Rp162.000,00</b>. Jawaban: <b>B</b>.` },
+
+  { n:7, t:'pg', text:`Hasil dari operasi hitung 3,6 − ${MIX('1',1,5)} × 1,5 + (−0,4) adalah …`,
+    opts:['1,0','1,4','1,8','2,2'], key:1,
+    pemb:`Perkalian dahulu: 1,2 × 1,5 = 1,8. Maka 3,6 − 1,8 + (−0,4) = <b>1,4</b>. Jawaban: <b>B</b>.` },
+
+  { n:8, t:'pg', text:`Bus jurusan A berangkat setiap 15 menit, bus jurusan B setiap 20 menit, dan bus jurusan C setiap 30 menit. Jika ketiga bus berangkat bersamaan dari terminal pada pukul 07.15, pada pukul berapakah ketiga bus akan berangkat bersamaan lagi?`,
+    opts:['08.00','08.15','08.30','08.45'], key:1,
+    pemb:`KPK dari 15, 20, dan 30 adalah 60 menit (1 jam). 07.15 + 01.00 = pukul <b>08.15</b>. Jawaban: <b>B</b>.` },
+
+  { n:9, t:'pg', text:`Panitia OSIS menyediakan 36 buku tulis, 54 pulpen, dan 72 pensil untuk hadiah lomba. Semua barang akan dikemas ke dalam beberapa paket hadiah dengan jumlah dan jenis barang yang sama banyak di setiap paket. Berapa jumlah maksimal paket hadiah yang dapat dibuat?`,
+    opts:['9 paket','12 paket','18 paket','24 paket'], key:2,
+    pemb:`FPB dari 36, 54, dan 72 adalah 18. Jadi maksimal ada <b>18 paket</b> hadiah. Jawaban: <b>C</b>.` },
+
+  { n:10, t:'pg', text:`Empat siswa mencatat waktu berenang gaya bebas sejauh 50 meter. Gilang 34,25 detik; Hendra ${MIX('34',1,2)} detik; Irfan 34,15 detik; dan Joko ${MIX('34',1,5)} detik. Urutan perenang dari yang <b>paling cepat</b> hingga paling lambat adalah …`,
+    opts:['Irfan, Joko, Gilang, Hendra','Irfan, Gilang, Joko, Hendra','Joko, Irfan, Gilang, Hendra','Hendra, Gilang, Joko, Irfan'], key:0,
+    pemb:`Ubah ke desimal: Gilang 34,25 ; Hendra 34,50 ; Irfan 34,15 ; Joko 34,20. Tercepat (terkecil): Irfan, Joko, Gilang, Hendra. Jawaban: <b>A</b>.` },
+
+  /* ---------- BAGIAN B: BENAR / SALAH (11-20) ---------- */
+  { n:11, t:'bs', text:`Suhu di lemari pendingin A adalah −8 °C, lemari B adalah 4 °C, dan lemari C adalah −15 °C. Tentukan Benar atau Salah setiap pernyataan berikut.`,
+    st:[
+      {x:`Selisih suhu lemari B dan lemari A adalah 12 °C.`, k:true},
+      {x:`Lemari A lebih dingin daripada lemari C.`, k:false},
+      {x:`Selisih suhu lemari B dan lemari C adalah 19 °C.`, k:true}
+    ],
+    pemb:`a. 4 − (−8) = 12 °C → <b>Benar</b>. b. −8 &gt; −15, jadi lemari A lebih hangat daripada C → <b>Salah</b>. c. 4 − (−15) = 19 °C → <b>Benar</b>.` },
+
+  { n:12, t:'bs', text:`Saldo awal rekening Dira sebesar Rp400.000,00. Ia menerima transfer sebesar Rp150.000,00, lalu membayar listrik sebesar Rp275.000,00 dan biaya admin Rp10.000,00. Tentukan Benar atau Salah setiap pernyataan berikut.`,
+    st:[
+      {x:`Saldo Dira setelah menerima transfer adalah Rp550.000,00.`, k:true},
+      {x:`Total pengeluaran Dira adalah Rp285.000,00.`, k:true},
+      {x:`Saldo akhir rekening Dira adalah Rp275.000,00.`, k:false}
+    ],
+    pemb:`a. 400.000 + 150.000 = 550.000 → <b>Benar</b>. b. 275.000 + 10.000 = 285.000 → <b>Benar</b>. c. Saldo akhir = 550.000 − 285.000 = 265.000 → <b>Salah</b>.` },
+
+  { n:13, t:'bs', text:`Seutas tali sepanjang 6,2 meter dipotong menjadi 3 bagian. Potongan pertama panjangnya ${MIX('2',1,4)} meter dan potongan kedua 1,85 meter. Tentukan Benar atau Salah setiap pernyataan berikut.`,
+    st:[
+      {x:`Panjang potongan pertama sama dengan 2,25 meter.`, k:true},
+      {x:`Panjang potongan ketiga adalah 2,1 meter.`, k:true},
+      {x:`Potongan kedua adalah yang paling panjang.`, k:false}
+    ],
+    pemb:`a. ${MIX('2',1,4)} = 2,25 m → <b>Benar</b>. b. 6,2 − 2,25 − 1,85 = 2,1 m → <b>Benar</b>. c. Potongan pertama (2,25 m) yang paling panjang → <b>Salah</b>.` },
+
+  { n:14, t:'bs', text:`Dalam kuis IPA terdapat 30 soal dengan aturan skor: benar +3, salah −1, dan kosong 0. Lala menjawab 22 soal benar dan 5 soal salah, sisanya kosong. Tentukan Benar atau Salah setiap pernyataan berikut.`,
+    st:[
+      {x:`Banyak soal yang tidak dijawab Lala adalah 3 soal.`, k:true},
+      {x:`Skor yang diperoleh Lala adalah 61.`, k:true},
+      {x:`Jika semua soal kosong dijawab benar, skor Lala menjadi 70.`, k:true}
+    ],
+    pemb:`a. 30 − 22 − 5 = 3 soal → <b>Benar</b>. b. (22 × 3) + (5 × −1) = 66 − 5 = 61 → <b>Benar</b>. c. 61 + (3 × 3) = 70 → <b>Benar</b>.` },
+
+  { n:15, t:'bs', text:`Sebuah tandon air berkapasitas 1.600 liter saat ini terisi ${F(5,8)} bagian. Kemudian air digunakan untuk menyiram kebun sebanyak 20% dari isi tandon saat ini. Tentukan Benar atau Salah setiap pernyataan berikut.`,
+    st:[
+      {x:`Volume air mula-mula di tandon adalah 1.000 liter.`, k:true},
+      {x:`Volume air yang dipakai menyiram kebun adalah 320 liter.`, k:false},
+      {x:`Sisa air di dalam tandon sekarang adalah 800 liter.`, k:true}
+    ],
+    pemb:`a. ${F(5,8)} × 1.600 = 1.000 L → <b>Benar</b>. b. 20% × 1.000 = 200 L, bukan 320 L → <b>Salah</b>. c. 1.000 − 200 = 800 L → <b>Benar</b>.` },
+
+  { n:16, t:'bs', text:`Sebuah apartemen memiliki lantai 1 sampai 25 di atas tanah dan basement B1 (−1) hingga B4 (−4), dengan lobi dasar sebagai 0. Tentukan Benar atau Salah setiap pernyataan berikut.`,
+    st:[
+      {x:`Dari lantai B3 naik 9 lantai akan tiba di lantai 6.`, k:true},
+      {x:`Jarak dari lantai 10 turun ke lantai B2 adalah 11 lantai.`, k:false},
+      {x:`Dari lantai 3 turun 7 lantai akan tiba di lantai B4.`, k:true}
+    ],
+    pemb:`a. −3 + 9 = 6 → <b>Benar</b>. b. 10 − (−2) = 12 lantai, bukan 11 → <b>Salah</b>. c. 3 − 7 = −4 atau B4 → <b>Benar</b>.` },
+
+  { n:17, t:'bs', text:`Sebuah pizza dibagi menjadi beberapa potong. Kakak memakan ${F(3,8)} bagian, Adik memakan ${F(1,4)} bagian, dan Ibu memakan ${F(1,8)} bagian. Tentukan Benar atau Salah setiap pernyataan berikut.`,
+    st:[
+      {x:`Total pizza yang sudah dimakan adalah ${F(3,4)} bagian.`, k:true},
+      {x:`Sisa pizza yang belum dimakan adalah ${F(1,4)} bagian.`, k:true},
+      {x:`Porsi pizza yang dimakan Adik lebih banyak daripada Kakak.`, k:false}
+    ],
+    pemb:`a. ${F(3,8)} + ${F(2,8)} + ${F(1,8)} = ${F(6,8)} = ${F(3,4)} → <b>Benar</b>. b. Sisa = ${F(1,4)} → <b>Benar</b>. c. Adik (2/8) &lt; Kakak (3/8) → <b>Salah</b>.` },
+
+  { n:18, t:'bs', text:`Diketahui tiga buah bilangan rasional: X = 0,45 ; Y = ${F(2,5)} ; dan Z = 48%. Tentukan Benar atau Salah setiap pernyataan berikut.`,
+    st:[
+      {x:`Nilai Y dalam bentuk desimal adalah 0,4.`, k:true},
+      {x:`Nilai X adalah yang paling besar di antara ketiganya.`, k:false},
+      {x:`Urutan dari terkecil ke terbesar adalah Y, X, Z.`, k:true}
+    ],
+    pemb:`X = 0,45 ; Y = 0,40 ; Z = 0,48. a. Y = 0,4 → <b>Benar</b>. b. Yang paling besar adalah Z (0,48) → <b>Salah</b>. c. Urutan terkecil–terbesar: Y, X, Z → <b>Benar</b>.` },
+
+  { n:19, t:'bs', text:`Di sebuah kelas terdapat 36 siswa. Sebanyak ${F(1,3)} bagian mengikuti ekstrakurikuler Pramuka, 25% mengikuti PMR, dan sisanya mengikuti Paskibra. Tentukan Benar atau Salah setiap pernyataan berikut.`,
+    st:[
+      {x:`Banyak siswa yang mengikuti Pramuka adalah 12 orang.`, k:true},
+      {x:`Banyak siswa yang mengikuti PMR adalah 9 orang.`, k:true},
+      {x:`Banyak siswa yang mengikuti Paskibra adalah 16 orang.`, k:false}
+    ],
+    pemb:`Pramuka = ${F(1,3)} × 36 = 12 → <b>Benar</b>. PMR = 25% × 36 = 9 → <b>Benar</b>. Paskibra = 36 − 12 − 9 = 15 orang (bukan 16) → <b>Salah</b>.` },
+
+  { n:20, t:'bs', text:`Seorang pesepeda mula-mula berada di ketinggian 420 mdpl. Ia menanjak sejauh 260 meter, lalu turun 150 meter untuk beristirahat di sebuah pos. Tentukan Benar atau Salah setiap pernyataan berikut.`,
+    st:[
+      {x:`Ketinggian tertinggi yang dicapai adalah 680 mdpl.`, k:true},
+      {x:`Ketinggian pos istirahat adalah 530 mdpl.`, k:true},
+      {x:`Perubahan ketinggian dari awal ke pos adalah naik 120 meter.`, k:false}
+    ],
+    pemb:`a. 420 + 260 = 680 mdpl → <b>Benar</b>. b. 680 − 150 = 530 mdpl → <b>Benar</b>. c. 530 − 420 = +110 m (bukan 120 m) → <b>Salah</b>.` },
+
+  /* ---------- BAGIAN C: PILIHAN GANDA KOMPLEKS (21-30) ---------- */
+  { n:21, t:'pgk', text:`Suhu ruang pendingin mula-mula −20 °C. Ketika mesin dimatikan selama 4 jam, suhu naik 3 °C setiap jam. Manakah pernyataan yang benar?`,
+    st:['Total kenaikan suhu adalah 12 °C.','Suhu akhir ruang pendingin adalah −8 °C.','Suhu akhir masih di bawah 0 °C.','Suhu akhir berada di atas titik beku air.'],
+    key:[0,1,2],
+    pemb:`Naik = 4 × 3 = 12 °C. Suhu akhir = −20 + 12 = <b>−8 °C</b> (masih di bawah 0 °C). Pernyataan 1, 2, dan 3 benar; pernyataan 4 salah. Pernyataan benar: <b>1, 2, dan 3</b>.` },
+
+  { n:22, t:'pgk', text:`Di antara bilangan rasional berikut, manakah yang memiliki nilai <b>tepat sama dengan</b> 0,6?`,
+    st:[F(3,5), '60%', F(9,15), F(12,20)],
+    key:[0,1,2,3],
+    pemb:`Semua bernilai 0,6: ${F(3,5)} = 0,6 ; 60% = 0,6 ; ${F(9,15)} = ${F(3,5)} = 0,6 ; ${F(12,20)} = ${F(3,5)} = 0,6. Jadi <b>semua pernyataan (1, 2, 3, dan 4) benar</b>.` },
+
+  { n:23, t:'pgk', text:`Bu Rina memiliki 50 kg gula pasir. Sebanyak 15,5 kg dijual kepada warung A dan ${F(1,5)} dari sisanya dijual kepada warung B. Centang semua pernyataan yang benar!`,
+    st:['Sisa gula setelah dijual ke warung A adalah 34,5 kg.','Gula yang dibeli warung B adalah 6,9 kg.','Total gula yang terjual lebih dari 25 kg.','Sisa akhir gula Bu Rina adalah 27,6 kg.'],
+    key:[0,1,3],
+    pemb:`Sisa awal = 50 − 15,5 = 34,5 kg. Warung B = 34,5 ÷ 5 = 6,9 kg. Total terjual = 15,5 + 6,9 = 22,4 kg (&lt;25). Sisa akhir = 34,5 − 6,9 = 27,6 kg. Pernyataan 1, 2, dan 4 benar; pernyataan 3 salah. Pernyataan benar: <b>1, 2, dan 4</b>.` },
+
+  { n:24, t:'pgk', text:`Sebuah kapal selam berada pada kedalaman −90 meter. Kapal naik 35 meter, lalu turun kembali 55 meter. Centang semua pernyataan yang benar!`,
+    st:['Posisi kapal setelah naik adalah −55 meter.','Posisi akhir kapal adalah −110 meter.','Posisi akhir kapal lebih dalam dibanding posisi mula-mula.','Jarak posisi akhir kapal dari permukaan laut adalah 110 meter.'],
+    key:[0,1,2,3],
+    pemb:`Naik: −90 + 35 = −55 m. Turun: −55 − 55 = −110 m (lebih dalam dari −90 m), jarak dari permukaan laut 110 m. Jadi <b>semua pernyataan (1, 2, 3, dan 4) benar</b>.` },
+
+  { n:25, t:'pgk', text:`Seorang koki menyiapkan ${MIX('1',1,2)} kg daging sapi, 0,75 kg kentang, dan 0,5 kg wortel. Manakah pernyataan yang benar?`,
+    st:['Total berat seluruh bahan adalah 2,75 kg.','Berat daging lebih berat daripada gabungan kentang dan wortel.','Selisih berat kentang dan wortel adalah 0,25 kg.','Gabungan berat kentang dan wortel adalah 1,25 kg.'],
+    key:[0,1,2,3],
+    pemb:`Total = 1,5 + 0,75 + 0,5 = 2,75 kg. Kentang + wortel = 1,25 kg (&lt; 1,5 kg daging). Selisih = 0,75 − 0,5 = 0,25 kg. Jadi <b>semua pernyataan (1, 2, 3, dan 4) benar</b>.` },
+
+  { n:26, t:'pgk', text:`Sebuah tim basket mendapat poin +2 untuk menang, +1 untuk seri, dan −1 untuk kalah. Dari 12 pertandingan, tim tersebut menang 7 kali dan seri 3 kali. Centang semua pernyataan yang benar!`,
+    st:['Tim tersebut kalah sebanyak 2 kali.','Poin dari kemenangan saja adalah 14 poin.','Total poin yang diperoleh tim tersebut adalah 15 poin.','Poin dari seri dan kalah jika dijumlahkan adalah +1 poin.'],
+    key:[0,1,2,3],
+    pemb:`Kalah = 12 − 7 − 3 = 2 kali. Menang = 7 × 2 = 14 poin. Total = 14 + 3 − 2 = 15 poin. Seri + kalah = +3 − 2 = +1. Jadi <b>semua pernyataan (1, 2, 3, dan 4) benar</b>.` },
+
+  { n:27, t:'pgk', text:`Bilangan bulat negatif manakah yang nilainya terletak di antara −20 dan −12?`,
+    st:['−19','−15','−13','−11'],
+    key:[0,1,2],
+    pemb:`Bilangan bulat di antara −20 dan −12 adalah −19 sampai −13. Bilangan −11 berada di luar rentang. Pernyataan benar: <b>1, 2, dan 3</b>.` },
+
+  { n:28, t:'pgk', text:`Seorang petani memanen 300 kg jeruk. Sebanyak 30% dijual ke pasar induk, ${F(2,5)} bagian dijual ke toko buah, dan sisanya dibagikan kepada kerabat. Centang semua pernyataan yang benar!`,
+    st:['Jeruk yang dijual ke pasar induk adalah 90 kg.','Jeruk yang dijual ke toko buah adalah 120 kg.','Jeruk yang dibagikan kepada kerabat adalah 90 kg.','Bagian jeruk untuk kerabat adalah 30% dari total panen.'],
+    key:[0,1,2,3],
+    pemb:`Pasar = 30% × 300 = 90 kg. Toko buah = 40% × 300 = 120 kg. Kerabat = 30% × 300 = 90 kg. Jadi <b>semua pernyataan (1, 2, 3, dan 4) benar</b>.` },
+
+  { n:29, t:'pgk', text:`Diketahui dua bilangan rasional M = −${F(1,2)} dan N = ${F(1,4)}. Centang semua pernyataan yang benar tentang operasi M dan N!`,
+    st:[`M + N = −${F(1,4)}`, `N − M = ${F(3,4)}`, `M × N = −${F(1,8)}`, 'M ÷ N = −2'],
+    key:[0,1,2,3],
+    pemb:`M + N = −${F(2,4)} + ${F(1,4)} = −${F(1,4)} ; N − M = ${F(1,4)} + ${F(2,4)} = ${F(3,4)} ; M × N = −${F(1,8)} ; M ÷ N = (−${F(1,2)}) × 4 = −2. Jadi <b>semua pernyataan (1, 2, 3, dan 4) benar</b>.` },
+
+  { n:30, t:'pgk', text:`Untuk membuat 1 bungkus roti dibutuhkan 0,15 kg mentega. Sebuah pabrik menerima pesanan 40 bungkus roti. Di gudang saat ini tersedia ${MIX('5',1,4)} kg mentega. Centang semua pernyataan yang benar!`,
+    st:['Total mentega yang dibutuhkan adalah 6 kg.','Persediaan mentega di gudang belum mencukupi.','Kekurangan mentega adalah 0,75 kg.','Persediaan mentega di gudang berlebih sebanyak 0,75 kg.'],
+    key:[0,1,2],
+    pemb:`Butuh = 40 × 0,15 = 6 kg. Tersedia = 5,25 kg (belum mencukupi). Kekurangan = 6 − 5,25 = 0,75 kg. Pernyataan 1, 2, dan 3 benar; pernyataan 4 salah. Pernyataan benar: <b>1, 2, dan 3</b>.` }
+];
+const N_TOTAL = QUESTIONS.length;
+const BAGIAN = q => q.n <= 10 ? 'A' : (q.n <= 20 ? 'B' : 'C');
+const TYPE_LABEL = { pg:'Pilihan Ganda', bs:'Benar / Salah', pgk:'Pilihan Ganda Kompleks' };
+
+/* ================= STATE & SESI ================= */
+const SKEY = 'tkaBBRp2_media_v1';
+let S = null;              // sesi aktif
+let savedS = null;         // sesi tersimpan untuk dilanjutkan
+let timerId = null, tickCount = 0, toastTid = null;
+let coverNames = ['', '', '', ''];
+let stuCount = 1;
+
+const $ = s => document.querySelector(s);
+const pad2 = v => String(v).padStart(2, '0');
+const fmtScore = s => (s % 1 === 0 ? String(s) : s.toFixed(1).replace('.', ','));
+
+function saveSession(){ try{ localStorage.setItem(SKEY, JSON.stringify(S)); }catch(e){} }
+function clearSession(){ try{ localStorage.removeItem(SKEY); }catch(e){} }
+
+function showScreen(name){
+  ['cover','quiz','analysis','review','recap'].forEach(id =>
+    $('#screen-' + id).classList.toggle('hidden', id !== name));
+}
+
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTid);
+  toastTid = setTimeout(() => t.classList.remove('show'), 2300);
+}
+
+function showModal({ title, body, buttons, lock }){
+  const box = $('#modal-box');
+  box.innerHTML = `<h3>${title}</h3><div>${body}</div>
+    <div class="mbtns">${buttons.map((b,i) =>
+      `<button class="btn ${b.c||'btn-primary'}" data-mbtn="${i}">${b.t}</button>`).join('')}</div>`;
+  box.dataset.lock = lock ? '1' : '';
+  $('#modal-back').classList.remove('hidden');
+  box.querySelectorAll('.mbtns .btn').forEach((el, i) => {
+    el.addEventListener('click', () => { if(!buttons[i].keep) hideModal(); buttons[i].fn && buttons[i].fn(); });
+  });
+}
+function hideModal(){ $('#modal-back').classList.add('hidden'); }
+
+/* ================= COVER ================= */
+function renderNameInputs(){
+  const wrap = $('#name-wrap');
+  wrap.innerHTML = '';
+  for(let i = 0; i < stuCount; i++){
+    const d = document.createElement('div');
+    d.innerHTML = `<input type="text" maxlength="30" placeholder="Nama Siswa ${i+1}" value="${coverNames[i] || ''}" data-ni="${i}" aria-label="Nama siswa ${i+1}">`;
+    const inp = d.firstChild;
+    inp.addEventListener('input', e => { coverNames[i] = e.target.value; });
+    wrap.appendChild(inp);
+  }
+  $('#stu-val').textContent = stuCount + ' siswa';
+}
+function renderCover(){
+  renderNameInputs();
+  const card = $('#resume-card');
+  if(savedS){
+    const nm = savedS.students[savedS.cur] ? savedS.students[savedS.cur].name : 'Siswa';
+    const fase = { quiz:'sedang mengerjakan soal', analysis:'melihat analisis hasil', review:'melihat pembahasan', recap:'melihat rekap akhir' }[savedS.phase] || '';
+    const sisa = savedS.phase === 'quiz' ? ` — sisa waktu ${pad2(Math.floor(savedS.remaining/60))}:${pad2(savedS.remaining%60)}` : '';
+    $('#resume-text').innerHTML = `💾 Sesi tersimpan ditemukan: <b>${nm}</b> (Siswa ${savedS.cur+1}/${savedS.students.length}) ${fase}${sisa}. Lanjutkan tanpa mengulang dari awal?`;
+    card.classList.remove('hidden');
+  } else {
+    card.classList.add('hidden');
+  }
+}
+function updatePresetChips(){
+  const val = $('#dur-input').value;
+  document.querySelectorAll('.chip-btn[data-min]').forEach(b =>
+    b.classList.toggle('on', b.dataset.min === String(val)));
+}
+function startSession(){
+  const dur = Math.min(300, Math.max(1, parseInt($('#dur-input').value, 10) || 45));
+  const names = [];
+  for(let i = 0; i < stuCount; i++) names.push(coverNames[i].trim() || ('Siswa ' + (i+1)));
+  S = { v:1, durationMin:dur, cur:0, remaining:dur*60, elapsed:0, q:1, phase:'quiz',
+        students: names.map(n => ({ name:n, answers:{}, result:null })) };
+  saveSession();
+  showScreen('quiz'); renderQuiz(); startTimer();
+  window.scrollTo(0, 0);
+  toast('🎯 Selamat berlatih, ' + S.students[0].name + '!');
+}
+
+/* ================= QUIZ ================= */
+function startTimer(){
+  stopTimer(); tickCount = 0;
+  timerId = setInterval(tick, 1000);
+  updateTimerUI();
+}
+function stopTimer(){ if(timerId){ clearInterval(timerId); timerId = null; } }
+function tick(){
+  S.remaining--;
+  S.elapsed = (S.elapsed || 0) + 1;
+  if(S.remaining <= 0){ S.remaining = 0; updateTimerUI(); stopTimer(); autoFinish(); return; }
+  updateTimerUI();
+  if(++tickCount % 5 === 0) saveSession();
+}
+function updateTimerUI(){
+  const el = $('#timer-val');
+  if(el) el.textContent = pad2(Math.floor(S.remaining/60)) + ':' + pad2(S.remaining%60);
+  const box = $('#timer-box');
+  if(box) box.classList.toggle('danger', S.remaining < 300);
+}
+function plusMinute(){
+  S.remaining += 60;
+  updateTimerUI(); saveSession();
+  toast('⏱ +1 menit ditambahkan — sisa waktu ' + pad2(Math.floor(S.remaining/60)) + ':' + pad2(S.remaining%60));
+}
+
+function getAns(qn){ return S.students[S.cur].answers[qn]; }
+function answeredCount(){ return QUESTIONS.filter(q => isAnswered(q, getAns(q.n))).length; }
+
+function renderQuiz(){
+  showScreen('quiz');
+  $('#who-nm').textContent = S.students[S.cur].name;
+  $('#who-role').textContent = `Siswa ${S.cur+1} dari ${S.students.length} • ${N_TOTAL} soal • ${S.durationMin} menit`;
+  renderQuizBody();
+}
+function renderQuizBody(keepScroll){
+  const y = window.scrollY;
+  const q = QUESTIONS[S.q - 1];
+  const a = getAns(q.n);
+  const bag = BAGIAN(q);
+
+  let status, done;
+  if(q.t === 'pg'){ done = a && a.c != null; status = done ? 'Sudah dijawab ✓' : 'Belum dijawab'; }
+  else if(q.t === 'bs'){
+    const cnt = a && a.v ? a.v.filter(v => v === true || v === false).length : 0;
+    done = cnt === q.st.length;
+    status = cnt === 0 ? 'Belum dijawab' : `${cnt}/${q.st.length} pernyataan terisi ${done ? '✓' : ''}`;
+  } else {
+    const cnt = a && a.k ? a.k.filter(Boolean).length : 0;
+    done = cnt > 0;
+    status = cnt === 0 ? 'Belum dicentang' : `${cnt} pernyataan dicentang`;
+  }
+
+  let ansHtml = '';
+  if(q.t === 'pg'){
+    ansHtml = q.opts.map((o, i) => `
+      <button type="button" class="opt ${a && a.c === i ? 'sel' : ''}" data-act="pickPG" data-i="${i}">
+        <span class="ltr">${'ABCD'[i]}</span><span class="otxt">${o}</span>
+      </button>`).join('');
+  } else if(q.t === 'bs'){
+    ansHtml = q.st.map((st, i) => {
+      const v = a && a.v ? a.v[i] : null;
+      return `<div class="bs-row">
+        <span class="st-lab">${'abc'[i]}</span>
+        <span class="st-txt">${st.x}</span>
+        <span class="bs-btns">
+          <button type="button" class="bs-btn ${v === true ? 'sel-true' : ''}" data-act="pickBS" data-i="${i}" data-v="1">Benar</button>
+          <button type="button" class="bs-btn ${v === false ? 'sel-false' : ''}" data-act="pickBS" data-i="${i}" data-v="0">Salah</button>
+        </span>
+      </div>`;
+    }).join('');
+  } else {
+    ansHtml = q.st.map((st, i) => {
+      const c = a && a.k ? !!a.k[i] : false;
+      return `<button type="button" class="pgk-row ${c ? 'sel' : ''}" data-act="pickPGK" data-i="${i}">
+        <span class="ck">✓</span><span class="st-txt">${st}</span>
+      </button>`;
+    }).join('');
+  }
+
+  const navBtns = QUESTIONS.map(q2 => {
+    const ansd = isAnswered(q2, getAns(q2.n));
+    return `<button type="button" class="ng ${ansd ? 'ans' : ''} ${q2.n === q.n ? 'cur' : ''}" data-act="jump" data-n="${q2.n}" aria-label="Soal ${q2.n}">${q2.n}</button>`;
+  }).join('');
+
+  $('#quiz-body').innerHTML = `
+    <div class="card">
+      <div class="qmeta">
+        <span class="badge b-pg ${q.t === 'bs' ? '' : q.t === 'pgk' ? '' : ''}" style="${q.t === 'bs' ? 'background:var(--green-l);color:var(--green)' : q.t === 'pgk' ? 'background:var(--purple-l);color:var(--purple)' : ''}">${TYPE_LABEL[q.t]}</span>
+        <span class="badge b-bag">Bagian ${bag}</span>
+        <span class="qnum">Soal ${q.n} / ${N_TOTAL}</span>
+        <span class="b-status ${done ? 'done' : ''}">${status}</span>
+      </div>
+      <div class="qtext">${q.text}</div>
+      <div class="rev-ans">
+        ${q.t === 'bs' ? '<p class="qhint">Pilih Benar atau Salah untuk setiap pernyataan (a, b, c).</p>' : ''}
+        ${q.t === 'pgk' ? '<p class="qhint">Klik untuk mencentang — pilih semua pernyataan yang benar (jawaban benar dapat 2, 3, atau 4 pernyataan). Klik lagi untuk membatalkan.</p>' : ''}
+        ${ansHtml}
+      </div>
+    </div>
+    <div class="card">
+      <div class="prog">Navigasi Soal — terjawab ${answeredCount()} dari ${N_TOTAL}</div>
+      <div class="navrow">
+        <button type="button" class="btn btn-outline" data-act="prev" ${q.n === 1 ? 'disabled' : ''}>← Sebelumnya</button>
+        <button type="button" class="btn btn-outline" data-act="next" ${q.n === N_TOTAL ? 'disabled' : ''}>Berikutnya →</button>
+      </div>
+      <div class="navgrid">${navBtns}</div>
+      <div class="legend">
+        <span><i style="background:var(--green)"></i>Sudah dijawab</span>
+        <span><i style="background:#f4f7fb;border:1.5px solid var(--line)"></i>Belum dijawab</span>
+        <span><i style="background:transparent;border:2.5px solid var(--blue)"></i>Soal aktif</span>
+      </div>
+    </div>
+    <div class="card actrow">
+      <button type="button" class="btn btn-primary" data-act="saveAns">💾 Simpan Jawaban</button>
+      <button type="button" class="btn btn-danger" data-act="endExam">🏁 Akhiri Ujian</button>
+    </div>`;
+
+  if(keepScroll) window.scrollTo(0, y);
+}
+
+function pickPG(i){
+  const st = S.students[S.cur];
+  const a = st.answers[S.q] || {};
+  a.c = (a.c === i) ? null : i;
+  st.answers[S.q] = a;
+  saveSession(); renderQuizBody(true);
+}
+function pickBS(i, vstr){
+  const st = S.students[S.cur];
+  const a = st.answers[S.q] || { v:[null, null, null] };
+  if(!a.v) a.v = [null, null, null];
+  const val = vstr === '1';
+  a.v[i] = (a.v[i] === val) ? null : val;
+  st.answers[S.q] = a;
+  saveSession(); renderQuizBody(true);
+}
+function pickPGK(i){
+  const st = S.students[S.cur];
+  const a = st.answers[S.q] || { k:[false, false, false, false] };
+  if(!a.k) a.k = [false, false, false, false];
+  a.k[i] = !a.k[i];
+  st.answers[S.q] = a;
+  saveSession(); renderQuizBody(true);
+}
+function moveQ(d){ S.q = Math.min(N_TOTAL, Math.max(1, S.q + d)); renderQuizBody(); window.scrollTo({ top:0, behavior:'smooth' }); }
+function jumpQ(n){ S.q = n; renderQuizBody(); window.scrollTo({ top:0, behavior:'smooth' }); }
+
+function saveAnsBtn(){
+  saveSession();
+  toast(`✓ Jawaban tersimpan — ${answeredCount()} dari ${N_TOTAL} soal terjawab`);
+}
+function endExamBtn(){
+  const filled = answeredCount(), kosong = N_TOTAL - filled;
+  showModal({
+    title:'🏁 Akhiri Ujian?',
+    body:`<p>Jawaban terisi: <b>${filled}</b> dari ${N_TOTAL} soal.</p>` +
+         (kosong > 0 ? `<div class="warn">⚠️ Masih ada <b>${kosong}</b> soal belum dijawab. Soal yang tidak dijawab dihitung sebagai salah.</div>` : '<p>Jawabanmu akan langsung dianalisis.</p>'),
+    buttons:[
+      { t:'Batal', c:'btn-ghost' },
+      { t:'Ya, Akhiri & Nilai', c:'btn-danger', fn:() => finishStudent() }
+    ]
+  });
+}
+function autoFinish(){
+  showModal({
+    title:'⏰ Waktu Habis!',
+    body:'<p>Waktu mengerjakan sudah habis. Jawaban yang sudah terisi akan dinilai sekarang.</p>',
+    buttons:[{ t:'Lihat Hasil Analisis', fn:() => finishStudent() }],
+    lock:true
+  });
+}
+</script>
+
+<script>
+/* ================= PENILAIAN ================= */
+function isAnswered(q, a){
+  if(!a) return false;
+  if(q.t === 'pg') return a.c != null;
+  if(q.t === 'bs') return Array.isArray(a.v) && a.v.some(v => v === true || v === false);
+  return Array.isArray(a.k) && a.k.some(Boolean);
+}
+function isCorrect(q, a){
+  if(!isAnswered(q, a)) return false;
+  if(q.t === 'pg') return Number(a.c) === q.key;
+  if(q.t === 'bs') return q.st.every((st, i) => a.v[i] === st.k);
+  return q.st.every((_, i) => !!a.k[i] === q.key.includes(i));
+}
+function gradeStudent(){
+  const benar = [], salah = [], kosong = [];
+  QUESTIONS.forEach(q => {
+    const a = getAns(q.n);
+    if(!isAnswered(q, a)) kosong.push(q.n);
+    else if(isCorrect(q, a)) benar.push(q.n);
+    else salah.push(q.n);
+  });
+  const bag = { A:{ b:0, t:0 }, B:{ b:0, t:0 }, C:{ b:0, t:0 } };
+  QUESTIONS.forEach(q => {
+    const b = BAGIAN(q); bag[b].t++;
+    if(benar.includes(q.n)) bag[b].b++;
+  });
+  return { benar, salah, kosong, score: benar.length / N_TOTAL * 100,
+           bagA:bag.A, bagB:bag.B, bagC:bag.C, usedSec: (S.elapsed || 0) };
+}
+
+function finishStudent(){
+  stopTimer(); hideModal();
+  const res = gradeStudent();
+  res.usedSec = Math.max(0, res.usedSec);
+  S.students[S.cur].result = res;
+  S.phase = 'analysis';
+  saveSession();
+  renderAnalysis();
+  window.scrollTo(0, 0);
+}
+
+/* ================= ANALISIS ================= */
+function donutSvg(score){
+  const C = 2 * Math.PI * 52;
+  const col = score >= 70 ? 'var(--green)' : (score >= 50 ? 'var(--amber)' : 'var(--red)');
+  return `<svg class="donut" viewBox="0 0 120 120" role="img" aria-label="Skor ${fmtScore(score)}">
+    <circle class="bgc" cx="60" cy="60" r="52"/>
+    ${score > 0 ? `<circle class="fgc" cx="60" cy="60" r="52" stroke="${col}"
+      stroke-dasharray="${(C*score/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)"/>` : ''}
+    <text x="60" y="66" text-anchor="middle" font-size="24">${fmtScore(score)}</text>
+  </svg>`;
+}
+function chipList(list, cls){
+  if(!list.length) return '<div class="empty-note">Tidak ada.</div>';
+  return `<div class="qchips">${list.map(n =>
+    `<button type="button" class="qchip ${cls}" data-act="revQ" data-n="${n}" title="Lihat soal ${n} & pembahasan">${n}</button>`).join('')}</div>`;
+}
+function renderAnalysis(){
+  showScreen('analysis');
+  const st = S.students[S.cur], r = st.result;
+  const allDone = S.students.every(x => x.result);
+  const mm = pad2(Math.floor(r.usedSec/60)) + ':' + pad2(r.usedSec%60);
+
+  $('#analysis-body').innerHTML = `
+    <div class="card score-card">
+      <div class="an-title">📊 Analisis Hasil — ${st.name}</div>
+      <div class="an-sub">Siswa ${S.cur+1} dari ${S.students.length} • waktu dipakai ${mm}</div>
+      <div class="score-flex">
+        ${donutSvg(r.score)}
+        <div class="score-big">
+          <div class="lab">Skor Akhir</div>
+          <div class="num">${fmtScore(r.score)}</div>
+        </div>
+      </div>
+      <div class="score-formula">Skor = ${r.benar.length} soal benar ÷ ${N_TOTAL} soal × 100 = <b>${fmtScore(r.score)}</b></div>
+      <div class="stat-row">
+        <div class="stat st-g"><div class="n">${r.benar.length}</div><div class="t">Soal Benar</div></div>
+        <div class="stat st-r"><div class="n">${r.salah.length}</div><div class="t">Soal Salah</div></div>
+        <div class="stat st-s"><div class="n">${r.kosong.length}</div><div class="t">Tidak Dijawab</div></div>
+      </div>
+      <div class="table-scroll" style="margin-top:10px">
+        <table class="tb">
+          <tr><th>Bagian</th><th>Jenis Soal</th><th>Benar</th><th>Dari</th></tr>
+          <tr><td><b>A</b></td><td>Pilihan Ganda (1–10)</td><td>${r.bagA.b}</td><td>${r.bagA.t}</td></tr>
+          <tr><td><b>B</b></td><td>Benar / Salah (11–20)</td><td>${r.bagB.b}</td><td>${r.bagB.t}</td></tr>
+          <tr><td><b>C</b></td><td>Pilihan Ganda Kompleks (21–30)</td><td>${r.bagC.b}</td><td>${r.bagC.t}</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🟢 Soal Benar (${r.benar.length})</h3>
+      ${chipList(r.benar, 'g')}
+      <h3 style="margin-top:16px">🔴 Soal Salah (${r.salah.length})</h3>
+      ${chipList(r.salah, 'r')}
+      <h3 style="margin-top:16px">⚪ Tidak Dijawab (${r.kosong.length})</h3>
+      ${chipList(r.kosong, 's')}
+      <p class="hint" style="color:var(--mut);font-size:.82rem;margin-top:10px">Klik nomor soal untuk membuka soal, jawabanmu, dan pembahasannya.</p>
+      <div class="actrow" style="margin-top:8px">
+        <button type="button" class="btn btn-outline" data-act="revQ" data-n="${(r.salah[0] || r.kosong[0] || 1)}">🔍 Lihat Pembahasan Soal</button>
+      </div>
+    </div>
+
+    <div class="card actrow">
+      ${allDone
+        ? `<button type="button" class="btn btn-primary" data-act="goRecap">📋 Rekap Semua Siswa</button>`
+        : `<button type="button" class="btn btn-primary" data-act="nextStu">➡️ Lanjut ke Siswa ${S.cur+2}: “${S.students[S.cur+1].name}”</button>`}
+    </div>`;
+}
+
+/* ================= PEMBAHASAN ================= */
+function openReview(n){ S.phase = 'review'; S.reviewN = Math.min(N_TOTAL, Math.max(1, n || 1)); saveSession(); renderReview(); window.scrollTo(0, 0); }
+function backToAnalysis(){ S.phase = 'analysis'; saveSession(); renderAnalysis(); window.scrollTo(0, 0); }
+
+function renderReview(){
+  showScreen('review');
+  const st = S.students[S.cur], r = st.result;
+  const q = QUESTIONS[S.reviewN - 1];
+  const a = st.answers[q.n];
+  const stat = r.benar.includes(q.n) ? ['benar', 'Jawabanmu BENAR 🎉', 'rb-good']
+             : r.salah.includes(q.n) ? ['salah', 'Jawabanmu BELUM TEPAT', 'rb-bad']
+             : ['kosong', 'Soal ini tidak kamu jawab', 'rb-skip'];
+
+  let ansHtml = '';
+  if(q.t === 'pg'){
+    ansHtml = q.opts.map((o, i) => {
+      const picked = a && a.c != null && Number(a.c) === i;
+      const isKey = i === q.key;
+      const cls = 'opt' + (picked && isKey ? ' good' : picked ? ' bad' : isKey ? ' keymark' : '');
+      const tags = (picked ? `<span class="mark ${isKey ? 'mk-good' : 'mk-bad'}">Jawabanmu</span> ` : '') +
+                   (isKey ? `<span class="mark mk-key">Kunci: ${'ABCD'[i]}</span>` : '');
+      return `<div class="${cls}"><span class="ltr">${'ABCD'[i]}</span><span class="otxt">${o} &nbsp;${tags}</span></div>`;
+    }).join('');
+    if(!a || a.c == null) ansHtml += '<p class="empty-note" style="margin-top:10px">Kamu tidak memilih jawaban pada soal ini.</p>';
+  } else if(q.t === 'bs'){
+    ansHtml = q.st.map((s, i) => {
+      const v = a && a.v ? a.v[i] : null;
+      const ok = v === s.k;
+      const cls = 'bs-row' + (v == null ? '' : ok ? ' good' : ' bad');
+      const mine = v == null ? '<span class="mark" style="background:#eef2f8;color:var(--mut)">Kosong</span>'
+                 : `<span class="mark ${ok ? 'mk-good' : 'mk-bad'}">Jawabanmu: ${v ? 'Benar' : 'Salah'}</span>`;
+      return `<div class="${cls}">
+        <span class="st-lab">${'abc'[i]}</span>
+        <span class="st-txt">${s.x}</span>
+        <span class="bs-btns">${mine}<span class="mark mk-key">Kunci: ${s.k ? 'Benar' : 'Salah'}</span></span>
+      </div>`;
+    }).join('');
+  } else {
+    ansHtml = q.st.map((s, i) => {
+      const checked = a && a.k ? !!a.k[i] : false;
+      const isKey = q.key.includes(i);
+      const cls = 'pgk-row' + (checked && isKey ? ' good' : checked && !isKey ? ' bad' : !checked && isKey ? ' miss' : '');
+      const tags = checked ? (isKey ? '<span class="mark mk-good">✓ Pilihanmu — Benar</span>'
+                                    : '<span class="mark mk-bad">✗ Pilihanmu — Salah</span>')
+                          : (isKey ? '<span class="mark mk-key">Kunci — seharusnya dicentang</span>' : '');
+      return `<div class="${cls}"><span class="ck">${checked ? '✓' : ''}</span><span class="st-txt">${s} &nbsp;${tags}</span></div>`;
+    }).join('');
+    if(!a || !(a.k || []).some(Boolean)) ansHtml += '<p class="empty-note" style="margin-top:10px">Kamu tidak mencentang pernyataan apa pun pada soal ini.</p>';
+  }
+
+  const navBtns = QUESTIONS.map(q2 => {
+    const cls = r.benar.includes(q2.n) ? 'ok' : r.salah.includes(q2.n) ? 'bad' : 'skip';
+    return `<button type="button" class="ng ${cls} ${q2.n === q.n ? 'cur' : ''}" data-act="revQ" data-n="${q2.n}" aria-label="Soal ${q2.n}">${q2.n}</button>`;
+  }).join('');
+
+  $('#review-body').innerHTML = `
+    <div class="rev-top">
+      <button type="button" class="btn btn-ghost" data-act="backAnal">← Kembali ke Analisis</button>
+      <span class="tt">🔍 Pembahasan — ${st.name}</span>
+    </div>
+    <div class="card">
+      <div class="result-banner ${stat[2]}">${stat[1]}</div>
+      <div class="qmeta">
+        <span class="badge b-pg" style="${q.t === 'bs' ? 'background:var(--green-l);color:var(--green)' : q.t === 'pgk' ? 'background:var(--purple-l);color:var(--purple)' : ''}">${TYPE_LABEL[q.t]}</span>
+        <span class="badge b-bag">Bagian ${BAGIAN(q)}</span>
+        <span class="qnum">Soal ${q.n} / ${N_TOTAL}</span>
+      </div>
+      <div class="qtext">${q.text}</div>
+      <div class="rev-ans">${ansHtml}</div>
+      <div class="pemb"><h4>Pembahasan</h4><p>${q.pemb}</p></div>
+    </div>
+    <div class="card">
+      <div class="prog">Navigasi Pembahasan — soal ${q.n} dari ${N_TOTAL}</div>
+      <div class="navrow">
+        <button type="button" class="btn btn-outline" data-act="revPrev" ${q.n === 1 ? 'disabled' : ''}>← Sebelumnya</button>
+        <button type="button" class="btn btn-outline" data-act="revNext" ${q.n === N_TOTAL ? 'disabled' : ''}>Berikutnya →</button>
+      </div>
+      <div class="navgrid">${navBtns}</div>
+      <div class="legend">
+        <span><i style="background:var(--green)"></i>Benar</span>
+        <span><i style="background:var(--red)"></i>Salah</span>
+        <span><i style="background:#cfd8e6"></i>Tidak dijawab</span>
+      </div>
+    </div>`;
+}
+function moveReview(d){ S.reviewN = Math.min(N_TOTAL, Math.max(1, S.reviewN + d)); renderReview(); window.scrollTo({ top:0, behavior:'smooth' }); }
+
+/* ================= REKAP ================= */
+function renderRecap(){
+  showScreen('recap');
+  const allDone = S.students.every(x => x.result);
+  const rows = S.students.map((st, i) => {
+    const r = st.result;
+    const score = r ? r.score : 0;
+    return `<tr class="${r && r.score === Math.max(...S.students.filter(x=>x.result).map(x=>x.result.score)) ? 'best' : ''}">
+      <td>${i+1}</td><td><b>${st.name}</b></td>
+      <td>${r ? r.benar.length : '-'}</td><td>${r ? r.salah.length : '-'}</td><td>${r ? r.kosong.length : '-'}</td>
+      <td><b>${r ? fmtScore(score) : '-'}</b></td>
+      <td><div class="bar"><div class="bar-fill" style="width:${score}%;background:${score >= 70 ? 'var(--green)' : score >= 50 ? 'var(--amber)' : 'var(--red)'}"></div></div></td>
+      <td><button type="button" class="btn btn-outline" style="padding:7px 14px;font-size:.85rem" data-act="viewStu" data-i="${i}" ${r ? '' : 'disabled'}>Analisis</button></td>
+    </tr>`;
+  }).join('');
+  const scores = S.students.filter(x => x.result).map(x => x.result.score);
+  const avg = scores.length ? scores.reduce((a,b)=>a+b,0)/scores.length : 0;
+
+  $('#recap-body').innerHTML = `
+    <div class="cover-hero" style="padding:22px">
+      <div class="kicker">Latihan Selesai 🎉</div>
+      <h1 style="font-size:clamp(1.2rem,4vw,1.7rem)">Rekap Hasil Semua Siswa</h1>
+      <p class="sub">Materi: Bilangan Bulat dan Bilangan Rasional (Paket 2) • ${N_TOTAL} soal • waktu ${S.durationMin} menit/siswa</p>
+    </div>
+    <div class="card">
+      <div class="table-scroll">
+        <table class="tb">
+          <tr><th>No</th><th>Nama Siswa</th><th>Benar</th><th>Salah</th><th>Kosong</th><th>Skor</th><th>Grafik</th><th>Detail</th></tr>
+          ${rows}
+        </table>
+      </div>
+      ${scores.length > 1 ? `<p style="margin-top:12px;font-size:.92rem;color:var(--mut)">Rata-rata skor: <b>${fmtScore(avg)}</b> • Tertinggi: <b>${fmtScore(Math.max(...scores))}</b></p>` : ''}
+      <p class="hint" style="color:var(--mut);font-size:.82rem;margin-top:6px">Baris kuning = skor tertinggi. Klik <b>Analisis</b> untuk membuka rincian dan pembahasan per siswa.</p>
+    </div>
+    <div class="card actrow">
+      <button type="button" class="btn btn-ghost" data-act="restart">🔄 Mulai Sesi Baru</button>
+    </div>`;
+}
+
+/* ================= EVENT DELEGATION ================= */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if(!el) return;
+  const act = el.dataset.act;
+  switch(act){
+    case 'stuMinus': stuCount = Math.max(1, stuCount - 1); renderNameInputs(); break;
+    case 'stuPlus':  stuCount = Math.min(4, stuCount + 1); renderNameInputs(); break;
+    case 'preset':   $('#dur-input').value = el.dataset.min; updatePresetChips(); break;
+    case 'start':    startSession(); break;
+    case 'resume': {
+      if(!savedS) return;
+      S = savedS; savedS = null; saveSession();
+      if(S.phase === 'quiz'){ showScreen('quiz'); renderQuiz(); startTimer(); }
+      else if(S.phase === 'analysis'){ showScreen('analysis'); renderAnalysis(); }
+      else if(S.phase === 'review'){ showScreen('review'); renderReview(); }
+      else if(S.phase === 'recap'){ showScreen('recap'); renderRecap(); }
+      window.scrollTo(0, 0);
+      break;
+    }
+    case 'discard':  clearSession(); savedS = null; renderCover(); toast('Sesi lama dihapus. Silakan mulai baru.'); break;
+    case 'pickPG':   pickPG(Number(el.dataset.i)); break;
+    case 'pickBS':   pickBS(Number(el.dataset.i), el.dataset.v); break;
+    case 'pickPGK':  pickPGK(Number(el.dataset.i)); break;
+    case 'prev':     moveQ(-1); break;
+    case 'next':     moveQ(1); break;
+    case 'jump':     jumpQ(Number(el.dataset.n)); break;
+    case 'saveAns':  saveAnsBtn(); break;
+    case 'endExam':  endExamBtn(); break;
+    case 'plusMinute': plusMinute(); break;
+    case 'nextStu': {
+      S.cur++; const st = S.students[S.cur];
+      st.answers = {}; S.remaining = S.durationMin * 60; S.elapsed = 0; S.q = 1; S.phase = 'quiz';
+      saveSession(); showScreen('quiz'); renderQuiz(); startTimer(); window.scrollTo(0, 0);
+      toast('🎯 Giliran ' + st.name + '!');
+      break;
+    }
+    case 'goRecap':  S.phase = 'recap'; saveSession(); renderRecap(); window.scrollTo(0, 0); break;
+    case 'revQ':     openReview(Number(el.dataset.n)); break;
+    case 'revPrev':  moveReview(-1); break;
+    case 'revNext':  moveReview(1); break;
+    case 'backAnal': backToAnalysis(); break;
+    case 'viewStu':  S.cur = Number(el.dataset.i); S.phase = 'analysis'; saveSession(); showScreen('analysis'); renderAnalysis(); window.scrollTo(0, 0); break;
+    case 'restart':
+      showModal({
+        title:'🔄 Mulai Sesi Baru?',
+        body:'<p>Semua data sesi ini (nama, jawaban, skor) akan dihapus dari perangkat.</p>',
+        buttons:[{ t:'Batal', c:'btn-ghost' }, { t:'Ya, Hapus & Mulai', c:'btn-danger', fn:() => { clearSession(); S = null; savedS = null; showScreen('cover'); renderCover(); window.scrollTo(0, 0); } }]
+      });
+      break;
+  }
+});
+$('#modal-back').addEventListener('click', e => {
+  if(e.target === $('#modal-back') && !$('#modal-box').dataset.lock) hideModal();
+});
+document.addEventListener('keydown', e => {
+  if(!S) return;
+  if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+  if(S.phase === 'quiz' && $('#screen-quiz').classList.contains('hidden') === false){
+    if(e.key === 'ArrowLeft') moveQ(-1);
+    if(e.key === 'ArrowRight') moveQ(1);
+  }
+});
+window.addEventListener('beforeunload', e => {
+  if(S && S.phase === 'quiz'){ e.preventDefault(); e.returnValue = ''; }
+});
+
+/* ================= BOOT ================= */
+(function(){
+  try{
+    const raw = localStorage.getItem(SKEY);
+    if(raw){
+      const s = JSON.parse(raw);
+      if(s && s.v === 1 && Array.isArray(s.students) && s.students.length) savedS = s;
+    }
+  }catch(e){ savedS = null; }
+  renderCover();
+  updatePresetChips();
+  $('#dur-input').addEventListener('input', updatePresetChips);
+})();
+</script>
+</body>
+</html>
